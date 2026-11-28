@@ -7879,7 +7879,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p>The schema intentionally limits accepted scope. The clarification example passes structural checks but fails the catalog-label check. Only atorvastatin 20 mg product 60505257908 and lisinopril 10 mg product 68180098003 are enabled. Other products require review. Brand/generic substitutions are not automatic.</p>
+<p>The schema intentionally limits accepted scope. The clarification example passes structural checks but fails the catalog-label check. Medication support uses structured reference and calculation checks described below. Pharmacy identifiers must match verified location details. Brand/generic substitutions are not automatic.</p>
 <h2 id="Output-fields-and-handling">Output fields and handling<a class="anchor-link" href="#Output-fields-and-handling">¶</a></h2><table>
 <thead>
 <tr>
@@ -7962,6 +7962,173 @@ python<span class="w"> </span>scripts/cost_engine.py<span class="w"> </span>--pr
 python<span class="w"> </span>scripts/prepare_cost_handoff.py
 </pre></div>
 <p>The final command regenerates examples, validates their schemas, and runs the separately derived arithmetic checks. The project requirements include <code>jsonschema</code> for schema validation. No language-model API is required. The JSON examples can be read without running Python; reproducing the calculations requires the prepared database from the original package.</p>
+<h2 id="Selected-profile-connection-%E2%80%94-November-28,-2026">Selected-profile connection — November 28, 2026<a class="anchor-link" href="#Selected-profile-connection-%E2%80%94-November-28,-2026">¶</a></h2><p>Medication eligibility now uses structured drug-reference checks rather than a two-product list. Conventional oral tablets require a verified medication identifier/product pair, cached RxTerms description, complete pricing and payment rules, and an unambiguous dispensing fee. A brand name alone does not establish the CMS dispensing-fee category. If brand and generic fees differ and no reviewed classification exists, the estimate is unavailable. Special negotiated-drug rules, insulin, vaccines, mail order, subsidies and higher-spending cases remain outside the implemented calculation scope. This is broader prototype support, not independent validation.</p>
+<p>The original profiles are preserved in <code>evidence/selected_profiles/</code>. Both contained pharmacy identifiers inconsistent with their written addresses. Working copies preserve the intended street locations and use identifiers verified against the official National Plan and Provider Enumeration System and the loaded CMS pharmacy network:</p>
+<ul>
+<li>Profile 008: 555 Michigan St NE Ste 100, Grand Rapids; pharmacy number <code>101649723263</code> (National Provider Identifier <code>1649723263</code>). The original identifier pointed to a different Walgreens location. The current registry name is Walgreens Specialty Pharmacy #16475.</li>
+<li>Profile 026: Auburn Hills Pharmacy, 3089 E Walton Blvd; pharmacy number <code>101639576135</code> (National Provider Identifier <code>1639576135</code>). The original identifier pointed to Costco.</li>
+</ul>
+<p>Registry labels reflect the retrieval date; network participation is checked against the frozen CMS snapshot. The engine rejects conflicting pharmacy details instead of silently correcting them. The verified directory can extend beyond the original 20 locations. These corrected profiles are development examples, not untouched evaluation cases.</p>
+<p><strong>Results:</strong> Profile 008 produces estimates for 8 of 12 plans. Two lack a unique matching product price and two have unresolved dispensing-fee classification. Profile 026 produces no complete estimates: six plans lack a unique Farxiga price match and six require unimplemented selected-drug pricing rules. Missing estimates remain null with reasons; they are never zero-dollar estimates. No medication was substituted or dropped to obtain a result.</p>
+<p>Saved originals, connected inputs, complete responses, correction audit and summary are in <code>evidence/selected_profiles/</code>. Official lookup responses and retrieval URLs are in <code>data/reference/weekend/</code>; verified locations are in <code>data/reference/pharmacy_verified.json</code>. Run <code>python scripts/connect_selected_profiles.py</code> from this folder to reproduce the connection and results using cached references.</p>
+<p><strong>Next work:</strong> independently check price construction and deductible-crossing calculations; resolve dispensing-fee classifications and selected-drug rules; validate higher-spending calculations before enabling them. New medication references can be prepared with <code>medication_details(rxcui, allow_network=True)</code> from <code>intake_data</code>; calculations use cached references and still apply all eligibility checks. More cached references alone do not prove calculation accuracy.</p>
+<h3 id="Saved-plan-results">Saved plan results<a class="anchor-link" href="#Saved-plan-results">¶</a></h3><p>These are unvalidated prototype estimates under the documented assumptions.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Plan</th>
+<th style="text-align:right">Annual total</th>
+<th>Unavailable reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MI_SYN_008</td>
+<td>Wellcare Classic (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>dispensing fee classification unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>Wellcare Value Script (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>dispensing fee classification unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>Prescription Blue Select (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>Prescription Blue Premium (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>SilverScript Choice (PDP)</td>
+<td style="text-align:right">$1570.10</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>HealthSpring Assurance Rx (PDP)</td>
+<td style="text-align:right">$624.25</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>HealthSpring Extra Rx (PDP)</td>
+<td style="text-align:right">$1228.50</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>Humana Basic Rx Plan (PDP)</td>
+<td style="text-align:right">$626.25</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>Humana Premier Rx Plan (PDP)</td>
+<td style="text-align:right">$1788.20</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>Humana Value Rx Plan (PDP)</td>
+<td style="text-align:right">$612.80</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>AARP Medicare Rx Saver from UHC (PDP)</td>
+<td style="text-align:right">$799.14</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_008</td>
+<td>AARP Medicare Rx Preferred from UHC (PDP)</td>
+<td style="text-align:right">$1172.70</td>
+<td>—</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Wellcare Classic (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Wellcare Value Script (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Prescription Blue Select (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Prescription Blue Premium (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>SilverScript Choice (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>selected drug rules unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>HealthSpring Assurance Rx (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>selected drug rules unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>HealthSpring Extra Rx (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>selected drug rules unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Humana Basic Rx Plan (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>selected drug rules unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Humana Premier Rx Plan (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>selected drug rules unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>Humana Value Rx Plan (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>selected drug rules unresolved</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>AARP Medicare Rx Saver from UHC (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+<tr>
+<td>MI_SYN_026</td>
+<td>AARP Medicare Rx Preferred from UHC (PDP)</td>
+<td style="text-align:right">Unavailable</td>
+<td>missing or ambiguous drug price</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
@@ -8021,6 +8188,54 @@ python<span class="w"> </span>scripts/prepare_cost_handoff.py
 <h2 id="Conclusions-and-limits">Conclusions and limits<a class="anchor-link" href="#Conclusions-and-limits">¶</a></h2><p>All four checks matched; no arithmetic discrepancy was found in these cases. They reuse the same data snapshot and were prepared alongside the software, so they are not an external audit. The three connected cases cover one plan and two products, not all plans or medications.</p>
 <p>Still unverified: the prescription-price construction, fixed-copay treatment on a fill that crosses the deductible, other payment-rule interpretations, and agreement with Medicare Plan Finder. Higher-spending annual coverage rules remain unimplemented. Unsupported products and missing 60-/90-day rules remain flagged. No additional medication products were enabled in this review.</p>
 <p>Detailed inputs and results are saved in <code>handoff/calculation_checks.json</code>; <code>scripts/prepare_cost_handoff.py</code> reproduces the checks. A pass requires matching expected annual amounts and deductible payments, not merely a successful program run.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e565869f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Pharmacy-connection-across-all-30-profiles-%E2%80%94-November-28,-2026">Pharmacy connection across all 30 profiles — November 28, 2026<a class="anchor-link" href="#Pharmacy-connection-across-all-30-profiles-%E2%80%94-November-28,-2026">¶</a></h2><p>All 30 of Taylor's pharmacy selections were checked against saved official provider-registry responses and the frozen CMS network. <strong>24 profiles now have verified connections; 6 remain blocked.</strong> Nineteen of the 24 connected profiles needed a corrected identifier. The shared DuckDB directory now contains <strong>46 locations</strong>, including the original entries, and <code>load_catalogs()</code> reads the same supplemented directory. This is not a complete Michigan directory.</p>
+<p>Use <code>evidence/all_profile_pharmacies/connected_profiles.json</code> for all 30 working profiles. Unresolved profiles have <code>pharmacy_location: null</code> and a <code>pharmacy_connection</code> reason, requiring clarification before calculation. <code>ready_profiles.json</code> contains only the 24 profiles with connected pharmacies; “ready” refers to pharmacy validation, not medication support or cost validity. Original profiles are preserved in <code>original_profiles.json</code>. Medication lists and quantities were not changed.</p>
+<p>The connection does not imply every pharmacy is in every plan's network. <code>plan_network_checks.json</code> records actual plan membership, retail, preferred status and in-area flags. The cost engine still checks these per plan. <code>pharmacy_audit.json</code> records each original selection, verified record and correction reason. Lookup evidence is in <code>data/reference/weekend/all_pharmacies/</code>. Registry names are current to retrieval; participation comes from the frozen CMS snapshot.</p>
+<h3 id="Locations-still-requiring-clarification-or-data">Locations still requiring clarification or data<a class="anchor-link" href="#Locations-still-requiring-clarification-or-data">¶</a></h3><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MI_SYN_012</td>
+<td>No official pharmacy match found for CVS #07385 at 200 Renaissance Center. Original identifier identifies a different pharmacy.</td>
+</tr>
+<tr>
+<td>MI_SYN_013</td>
+<td>The address has Puremed Pharmacy, but the profile names A and M Pharmacy. An ownership/name change was not verified; confirm intended pharmacy.</td>
+</tr>
+<tr>
+<td>MI_SYN_015</td>
+<td>Central Pharmacy-East appears at 4248 Richfield Rd, not the stated 3097 N Genesee Rd. Confirm intended location.</td>
+</tr>
+<tr>
+<td>MI_SYN_018</td>
+<td>Alma Family Pharmacy at the written address is verified as provider 1356713259, but that identifier has no rows in the loaded CMS network snapshot. Do not substitute the original unrelated identifier.</td>
+</tr>
+<tr>
+<td>MI_SYN_028</td>
+<td>Anderson Pharmacy is listed at 1108 Marquette ST, while the profile says AVE. Confirm the street before replacing the identifier.</td>
+</tr>
+<tr>
+<td>MI_SYN_029</td>
+<td>No official match found for Bellaire Pharmacy at 120 North Bridge Street. Original identifier belongs to Bellaire Family Health Center at another address.</td>
+</tr>
+</tbody>
+</table>
+<p>Reproduce these directory and profile updates with <code>python scripts/connect_all_profile_pharmacies.py</code> from the project folder using the saved lookup responses. No cost estimates were run for the other 28 profiles as part of this pharmacy-only pass. The earlier 008/026 cost results remain the selected medication demonstrations. Broader medication support and independent cost validation remain separate work.</p>
 </div>
 </div>
 </div>
