@@ -46,38 +46,53 @@ def search_drugs(query: str, limit: int = 10) -> list:
         print(f"📊 Response keys: {list(data.keys())}")
         
         drugs = []
+        
+        # RxNorm API returns drugGroup -> conceptGroup -> concept
         if "drugGroup" not in data:
             print(f"❌ No 'drugGroup' in response")
+            print(f"   Full response: {data}")
             return []
         
-        if "conceptGroup" not in data["drugGroup"]:
+        drug_group = data["drugGroup"]
+        print(f"✅ Found drugGroup")
+        
+        if "conceptGroup" not in drug_group:
             print(f"❌ No 'conceptGroup' in drugGroup")
+            print(f"   Keys in drugGroup: {list(drug_group.keys())}")
             return []
         
-        print(f"✅ Found conceptGroup with {len(data['drugGroup']['conceptGroup'])} groups")
+        concept_groups = drug_group["conceptGroup"]
+        print(f"✅ Found conceptGroup with {len(concept_groups)} groups")
             
-        for group_idx, group in enumerate(data["drugGroup"]["conceptGroup"]):
+        for group_idx, group in enumerate(concept_groups):
+            print(f"   Group {group_idx}: keys={list(group.keys())}")
+            
             if "concept" not in group:
-                print(f"   Group {group_idx}: no 'concept' key")
+                print(f"      No 'concept' key in this group")
                 continue
             
             concepts = group["concept"]
-            print(f"   Group {group_idx}: {len(concepts)} concepts")
+            print(f"      Found {len(concepts)} concepts")
             
-            for concept in concepts[:limit]:
+            for concept_idx, concept in enumerate(concepts):
+                rxcui = concept.get("rxcui")
+                name = concept.get("name", "")
+                print(f"        Concept {concept_idx}: {name} (RXCUI: {rxcui})")
+                
                 drug_info = {
-                    "rxcui": concept.get("rxcui"),
-                    "generic_name": concept.get("name", ""),
+                    "rxcui": rxcui,
+                    "generic_name": name,
                     "brand_name": "",
                     "strength": "",
                     "form": "",
-                    "drug_id": concept.get("rxcui")
+                    "drug_id": rxcui
                 }
-                print(f"      Drug: {drug_info['generic_name']} (ID: {drug_info['rxcui']})")
                 
-                details = _get_drug_details(concept.get("rxcui"))
+                details = _get_drug_details(rxcui)
                 if details:
                     drug_info.update(details)
+                    print(f"          Added details: {details}")
+                
                 drugs.append(drug_info)
                 if len(drugs) >= limit:
                     print(f"✅ Reached limit of {limit} drugs")
@@ -93,6 +108,8 @@ def search_drugs(query: str, limit: int = 10) -> list:
     except Exception as e:
         print(f"❌ RxNorm search error: {e}")
         logger.error(f"RxNorm search error: {e}", exc_info=True)
+        import traceback
+        traceback.print_exc()
         return []
 
 
