@@ -1,5 +1,10 @@
-
 import streamlit as st
+from utils.drug_cache import init_db, search_drugs_cached, get_drug_by_name_cached
+
+# Initialize database on first load
+if "db_initialized" not in st.session_state:
+    init_db()
+    st.session_state.db_initialized = True
 
 st.title("Your medications")
 st.write(
@@ -15,6 +20,9 @@ if "medications" not in st.session_state:
 
 if "no_medications" not in st.session_state:
     st.session_state.no_medications = False
+
+if "drug_search_query" not in st.session_state:
+    st.session_state.drug_search_query = ""
 
 
 # No medications option
@@ -36,15 +44,59 @@ else:
 
         with st.form("medication_form", clear_on_submit=True):
 
-            medication_name = st.text_input(
-                "Medication name",
-                placeholder="e.g., Lisinopril"
+            # Drug search with autocomplete
+            drug_search = st.text_input(
+                "Search for a medication",
+                placeholder="e.g., Lisinopril or Lipitor",
+                help="Type to search for medications in the RxNorm database"
             )
+            
+            # Show suggestions if user has typed something
+            selected_drug = None
+            if drug_search and len(drug_search) >= 2:
+                # Use cached search to avoid repeated API calls
+                search_results = search_drugs_cached(drug_search, limit=5)
+                
+                if search_results:
+                    st.caption("Select from suggestions:")
+                    
+                    # Create display strings for suggestions
+                    suggestions = {}
+                    for drug in search_results:
+                        display_text = f"{drug['generic_name']}"
+                        if drug['brand_name']:
+                            display_text += f" ({drug['brand_name']})"
+                        display_text += f" - {drug['strength']} {drug['form']}"
+                        suggestions[display_text] = drug
+                    
+                    # Store suggestions in session for selectbox
+                    st.session_state.drug_suggestions = suggestions
+                    
+                    if suggestions:
+                        selected_option = st.selectbox(
+                            "Available medications:",
+                            options=list(suggestions.keys()),
+                            key="drug_selectbox"
+                        )
+                        selected_drug = suggestions.get(selected_option)
+            
+            # Store selected drug info for form population
+            if selected_drug:
+                medication_name = selected_drug["generic_name"]
+                default_strength = selected_drug["strength"]
+                drug_form = selected_drug["form"]
+            else:
+                medication_name = drug_search
+                default_strength = ""
+                drug_form = ""
 
             dosage = st.text_input(
                 "Strength / dosage",
-                placeholder="e.g., 10 mg"
+                placeholder="e.g., 10 mg",
+                value=default_strength,
+                help="Automatically populated from RxNorm database if available"
             )
+
 
             frequency = st.selectbox(
                 "How often do you take it?",
