@@ -37,6 +37,25 @@ if "selected_drug_info" not in st.session_state:
 if "available_strengths" not in st.session_state:
     st.session_state.available_strengths = []
 
+if "search_results" not in st.session_state:
+    st.session_state.search_results = []
+
+
+# Callback function to handle search when text changes
+def on_search_change():
+    """Called whenever the search input changes"""
+    query = st.session_state.drug_search_query
+    print(f"\n🔄 Search callback triggered! Query: '{query}'", file=sys.stderr)
+    
+    if query and len(query.strip()) >= 2:
+        print(f"✅ Query is long enough ({len(query)} chars). Fetching results...", file=sys.stderr)
+        results = search_drugs_cached(query, limit=5)
+        st.session_state.search_results = results
+        print(f"Got {len(results)} results", file=sys.stderr)
+    else:
+        print(f"⚠️ Query too short or empty", file=sys.stderr)
+        st.session_state.search_results = []
+
 
 # No medications option
 no_medications = st.checkbox(
@@ -55,80 +74,61 @@ else:
     with entry_col:
         st.subheader("Add a medication")
 
-        # SEARCH OUTSIDE THE FORM - for real-time autocomplete
-        drug_search = st.text_input(
+        # SEARCH INPUT WITH CALLBACK - triggers on every keystroke
+        st.text_input(
             "Search for a medication",
             placeholder="e.g., Lisinopril or Lipitor",
             help="Start typing to see medication suggestions",
-            key="drug_search_input"
+            key="drug_search_query",
+            on_change=on_search_change  # This calls the function when text changes!
         )
         
         # Debug: Show what was typed
-        print(f"\n--- TEXT INPUT VALUE: '{drug_search}' (len={len(drug_search)}) ---", file=sys.stderr)
+        if st.session_state.drug_search_query:
+            st.caption(f"🔍 Searching for: '{st.session_state.drug_search_query}'")
         
-        if drug_search:
-            st.caption(f"🔍 Searching for: '{drug_search}'")
-            print(f"User typed: '{drug_search}'", file=sys.stderr)
-        
-        # Show suggestions if user has typed something
+        # Show suggestions if we have search results
         selected_drug = None
         selected_drug_rxcui = None
         
-        print(f"Check condition: drug_search={bool(drug_search)}, len={len(drug_search.strip()) if drug_search else 0}", file=sys.stderr)
-        
-        if drug_search and len(drug_search.strip()) >= 2:
-            print(f"✅ Condition passed! Calling API for: '{drug_search}'", file=sys.stderr)
-            st.caption("⏳ Loading suggestions...")
+        if st.session_state.search_results:
+            st.caption(f"✅ Found {len(st.session_state.search_results)} medication(s)")
             
-            # Use cached search to avoid repeated API calls
-            print(f"Calling search_drugs_cached with '{drug_search}'", file=sys.stderr)
-            search_results = search_drugs_cached(drug_search, limit=5)
+            # Create display strings for suggestions
+            suggestions = {}
+            for drug in st.session_state.search_results:
+                display_text = f"{drug['generic_name']}"
+                if drug['brand_name']:
+                    display_text += f" ({drug['brand_name']})"
+                # Add strength info if available
+                if drug.get('strength'):
+                    display_text += f" - {drug['strength']}"
+                suggestions[display_text] = drug
             
-            print(f"Got {len(search_results)} results from API", file=sys.stderr)
-            st.caption(f"Results found: {len(search_results)}")
+            # Store suggestions in session for selectbox
+            st.session_state.drug_suggestions = suggestions
             
-            if search_results:
+            if suggestions:
                 st.caption("💊 Available medications:")
+                selected_option = st.selectbox(
+                    "Select medication:",
+                    options=list(suggestions.keys()),
+                    key="drug_selectbox"
+                )
+                selected_drug = suggestions.get(selected_option)
+                selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
                 
-                # Create display strings for suggestions
-                suggestions = {}
-                for drug in search_results:
-                    display_text = f"{drug['generic_name']}"
-                    if drug['brand_name']:
-                        display_text += f" ({drug['brand_name']})"
-                    # Add strength info if available
-                    if drug.get('strength'):
-                        display_text += f" - {drug['strength']}"
-                    suggestions[display_text] = drug
-                    print(f"  -> {display_text}", file=sys.stderr)
+                print(f"User selected: {selected_option} (RXCUI: {selected_drug_rxcui})", file=sys.stderr)
                 
-                # Store suggestions in session for selectbox
-                st.session_state.drug_suggestions = suggestions
-                
-                if suggestions:
-                    selected_option = st.selectbox(
-                        "Select medication:",
-                        options=list(suggestions.keys()),
-                        key="drug_selectbox"
-                    )
-                    selected_drug = suggestions.get(selected_option)
-                    selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
+                # Fetch available strengths for this drug
+                if selected_drug_rxcui:
+                    available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
+                    st.session_state.available_strengths = available_strengths
                     
-                    print(f"Selected: {selected_option} (RXCUI: {selected_drug_rxcui})", file=sys.stderr)
-                    
-                    # Fetch available strengths for this drug
-                    if selected_drug_rxcui:
-                        available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
-                        st.session_state.available_strengths = available_strengths
-                        
-                        if available_strengths:
-                            st.caption(f"📋 Found {len(available_strengths)} dosage option(s) for this medication")
-            else:
-                st.warning("No medications found. Try a different search term.")
-                print(f"❌ API returned no results for '{drug_search}'", file=sys.stderr)
-        else:
-            if drug_search:
-                print(f"⚠️ Query too short: '{drug_search}' (need 2+ chars)", file=sys.stderr)
+                    if available_strengths:
+                        st.caption(f"📋 Found {len(available_strengths)} dosage option(s) for this medication")
+        elif st.session_state.drug_search_query and len(st.session_state.drug_search_query.strip()) >= 2:
+            st.warning("❌ No medications found. Try a different search term.")
 
         # Populate form with selected drug info
         if selected_drug:
@@ -136,7 +136,7 @@ else:
             default_strength = selected_drug.get("strength", "")
             drug_form = selected_drug.get("form", "")
         else:
-            medication_name = drug_search
+            medication_name = st.session_state.drug_search_query
             default_strength = ""
             drug_form = ""
 
@@ -220,6 +220,8 @@ else:
                     })
                     # Reset form state
                     st.session_state.available_strengths = []
+                    st.session_state.search_results = []
+                    st.session_state.drug_search_query = ""
                     st.rerun()
 
     # RIGHT: Medication list
