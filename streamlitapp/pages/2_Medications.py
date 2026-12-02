@@ -48,67 +48,68 @@ else:
     with entry_col:
         st.subheader("Add a medication")
 
-        with st.form("medication_form", clear_on_submit=True):
-
-            # Drug search with autocomplete
-            drug_search = st.text_input(
-                "Search for a medication",
-                placeholder="e.g., Lisinopril or Lipitor",
-                help="Start typing to see medication suggestions",
-                key="drug_search_input"
-            )
+        # SEARCH OUTSIDE THE FORM - for real-time autocomplete
+        drug_search = st.text_input(
+            "Search for a medication",
+            placeholder="e.g., Lisinopril or Lipitor",
+            help="Start typing to see medication suggestions",
+            key="drug_search_input"
+        )
+        
+        # Show suggestions if user has typed something
+        selected_drug = None
+        selected_drug_rxcui = None
+        
+        if drug_search and len(drug_search) >= 2:
+            # Use cached search to avoid repeated API calls
+            search_results = search_drugs_cached(drug_search, limit=5)
             
-            # Show suggestions if user has typed something
-            selected_drug = None
-            selected_drug_rxcui = None
-            
-            if drug_search and len(drug_search) >= 2:
-                # Use cached search to avoid repeated API calls
-                search_results = search_drugs_cached(drug_search, limit=5)
+            if search_results:
+                st.caption("💊 Available medications:")
                 
-                if search_results:
-                    st.caption("💊 Available medications:")
+                # Create display strings for suggestions
+                suggestions = {}
+                for drug in search_results:
+                    display_text = f"{drug['generic_name']}"
+                    if drug['brand_name']:
+                        display_text += f" ({drug['brand_name']})"
+                    # Add strength info if available
+                    if drug.get('strength'):
+                        display_text += f" - {drug['strength']}"
+                    suggestions[display_text] = drug
+                
+                # Store suggestions in session for selectbox
+                st.session_state.drug_suggestions = suggestions
+                
+                if suggestions:
+                    selected_option = st.selectbox(
+                        "Select medication:",
+                        options=list(suggestions.keys()),
+                        key="drug_selectbox"
+                    )
+                    selected_drug = suggestions.get(selected_option)
+                    selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
                     
-                    # Create display strings for suggestions
-                    suggestions = {}
-                    for drug in search_results:
-                        display_text = f"{drug['generic_name']}"
-                        if drug['brand_name']:
-                            display_text += f" ({drug['brand_name']})"
-                        # Add strength info if available
-                        if drug.get('strength'):
-                            display_text += f" - {drug['strength']}"
-                        suggestions[display_text] = drug
-                    
-                    # Store suggestions in session for selectbox
-                    st.session_state.drug_suggestions = suggestions
-                    
-                    if suggestions:
-                        selected_option = st.selectbox(
-                            "Select medication:",
-                            options=list(suggestions.keys()),
-                            key="drug_selectbox"
-                        )
-                        selected_drug = suggestions.get(selected_option)
-                        selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
+                    # Fetch available strengths for this drug
+                    if selected_drug_rxcui:
+                        available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
+                        st.session_state.available_strengths = available_strengths
                         
-                        # Fetch available strengths for this drug
-                        if selected_drug_rxcui:
-                            available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
-                            st.session_state.available_strengths = available_strengths
-                            
-                            if available_strengths:
-                                st.caption(f"📋 Found {len(available_strengths)} dosage option(s) for this medication")
-            
-            # Populate form with selected drug info
-            if selected_drug:
-                medication_name = selected_drug["generic_name"]
-                default_strength = selected_drug.get("strength", "")
-                drug_form = selected_drug.get("form", "")
-            else:
-                medication_name = drug_search
-                default_strength = ""
-                drug_form = ""
+                        if available_strengths:
+                            st.caption(f"📋 Found {len(available_strengths)} dosage option(s) for this medication")
+
+        # Populate form with selected drug info
+        if selected_drug:
+            medication_name = selected_drug["generic_name"]
+            default_strength = selected_drug.get("strength", "")
+            drug_form = selected_drug.get("form", "")
+        else:
+            medication_name = drug_search
+            default_strength = ""
+            drug_form = ""
+
+        # NOW THE FORM - for structured input
+        with st.form("medication_form", clear_on_submit=True):
 
             # Dosage dropdown with available options or text input fallback
             st.write("**Strength / dosage:**")
