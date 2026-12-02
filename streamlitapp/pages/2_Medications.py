@@ -1,5 +1,5 @@
 import streamlit as st
-from utils.drug_cache import init_db, search_drugs_cached, get_drug_by_name_cached
+from utils.drug_cache import init_db, search_drugs_cached, get_strengths_for_drug_cached
 
 # Initialize database on first load
 if "db_initialized" not in st.session_state:
@@ -23,6 +23,12 @@ if "no_medications" not in st.session_state:
 
 if "drug_search_query" not in st.session_state:
     st.session_state.drug_search_query = ""
+
+if "selected_drug_info" not in st.session_state:
+    st.session_state.selected_drug_info = None
+
+if "available_strengths" not in st.session_state:
+    st.session_state.available_strengths = []
 
 
 # No medications option
@@ -48,17 +54,20 @@ else:
             drug_search = st.text_input(
                 "Search for a medication",
                 placeholder="e.g., Lisinopril or Lipitor",
-                help="Type to search for medications in the RxNorm database"
+                help="Start typing to see medication suggestions",
+                key="drug_search_input"
             )
             
             # Show suggestions if user has typed something
             selected_drug = None
+            selected_drug_rxcui = None
+            
             if drug_search and len(drug_search) >= 2:
                 # Use cached search to avoid repeated API calls
                 search_results = search_drugs_cached(drug_search, limit=5)
                 
                 if search_results:
-                    st.caption("Select from suggestions:")
+                    st.caption("💊 Available medications:")
                     
                     # Create display strings for suggestions
                     suggestions = {}
@@ -66,7 +75,9 @@ else:
                         display_text = f"{drug['generic_name']}"
                         if drug['brand_name']:
                             display_text += f" ({drug['brand_name']})"
-                        display_text += f" - {drug['strength']} {drug['form']}"
+                        # Add strength info if available
+                        if drug.get('strength'):
+                            display_text += f" - {drug['strength']}"
                         suggestions[display_text] = drug
                     
                     # Store suggestions in session for selectbox
@@ -74,29 +85,57 @@ else:
                     
                     if suggestions:
                         selected_option = st.selectbox(
-                            "Available medications:",
+                            "Select medication:",
                             options=list(suggestions.keys()),
                             key="drug_selectbox"
                         )
                         selected_drug = suggestions.get(selected_option)
+                        selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
+                        
+                        # Fetch available strengths for this drug
+                        if selected_drug_rxcui:
+                            available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
+                            st.session_state.available_strengths = available_strengths
+                            
+                            if available_strengths:
+                                st.caption(f"📋 Found {len(available_strengths)} dosage option(s) for this medication")
             
-            # Store selected drug info for form population
+            # Populate form with selected drug info
             if selected_drug:
                 medication_name = selected_drug["generic_name"]
-                default_strength = selected_drug["strength"]
-                drug_form = selected_drug["form"]
+                default_strength = selected_drug.get("strength", "")
+                drug_form = selected_drug.get("form", "")
             else:
                 medication_name = drug_search
                 default_strength = ""
                 drug_form = ""
 
-            dosage = st.text_input(
-                "Strength / dosage",
-                placeholder="e.g., 10 mg",
-                value=default_strength,
-                help="Automatically populated from RxNorm database if available"
-            )
-
+            # Dosage dropdown with available options or text input fallback
+            st.write("**Strength / dosage:**")
+            
+            if st.session_state.available_strengths:
+                # Create options for selectbox
+                strength_options = []
+                for s in st.session_state.available_strengths:
+                    display = f"{s['strength']}"
+                    if s['form']:
+                        display += f" ({s['form']})"
+                    strength_options.append(display)
+                
+                dosage = st.selectbox(
+                    "Select available strength:",
+                    options=strength_options,
+                    key="dosage_selectbox",
+                    help="Choose from available dosage options for this medication"
+                )
+            else:
+                # Fallback to text input if no strengths found
+                dosage = st.text_input(
+                    "Enter strength or dosage",
+                    placeholder="e.g., 10 mg",
+                    value=default_strength,
+                    help="Automatically populated from RxNorm database if available"
+                )
 
             frequency = st.selectbox(
                 "How often do you take it?",
@@ -146,6 +185,8 @@ else:
                         "quantity_unit": quantity_unit,
                         "days_supply": days_supply
                     })
+                    # Reset form state
+                    st.session_state.available_strengths = []
                     st.rerun()
 
     # RIGHT: Medication list

@@ -1,7 +1,7 @@
 """RxNorm API - Medication Search (Clean Final Version)"""
 import requests
 import re
-from typing import Optional
+from typing import Optional, List
 import logging
 
 RXNORM_API_BASE = "https://rxnav.nlm.nih.gov/REST"
@@ -146,4 +146,57 @@ def get_drug_by_name(generic_name: str) -> Optional[dict]:
 def get_all_drugs() -> list:
     """Get all drugs (not supported)."""
     return []
+
+
+def get_strengths_for_drug(rxcui: str) -> List[dict]:
+    """
+    Get all available strengths/formulations for a specific drug.
+    
+    Args:
+        rxcui: RxNorm Concept Unique Identifier
+        
+    Returns:
+        List of dicts with 'strength' and 'form' for each formulation
+    """
+    if not rxcui:
+        return []
+    
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelatedbranded.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        strengths = []
+        
+        # Get all related branded drugs which include different strengths
+        if "allRelatedGroup" not in data or "conceptGroup" not in data["allRelatedGroup"]:
+            return []
+        
+        seen_strengths = set()
+        
+        for group in data["allRelatedGroup"]["conceptGroup"]:
+            if "concept" not in group:
+                continue
+            
+            for concept in group["concept"]:
+                name = concept.get("name", "")
+                details = _parse_strength_and_form(name)
+                
+                # Create unique key to avoid duplicates
+                strength_key = f"{details[0]}|{details[1]}"
+                if strength_key not in seen_strengths and details[0]:
+                    seen_strengths.add(strength_key)
+                    strengths.append({
+                        "strength": details[0],
+                        "form": details[1],
+                        "name": name
+                    })
+        
+        return strengths[:20]  # Limit to 20 options
+    except Exception as e:
+        logger.debug(f"Error getting strengths: {e}")
+        return []
 

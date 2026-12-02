@@ -5,7 +5,7 @@ Uses Streamlit's @st.cache_data decorator to avoid repeated API calls.
 
 import streamlit as st
 from . import drug_database
-from typing import Optional
+from typing import Optional, List
 
 
 @st.cache_data(ttl=3600)  # Cache for 1 hour
@@ -37,6 +37,22 @@ def get_drug_by_name_cached(generic_name: str) -> Optional[dict]:
         Drug dictionary with RxNorm data or None if not found
     """
     return drug_database.get_drug_by_name(generic_name)
+
+
+@st.cache_data(ttl=3600)  # Cache for 1 hour
+def get_strengths_for_drug_cached(rxcui: str) -> List[dict]:
+    """
+    Cached version of get_strengths_for_drug.
+    Returns all available strengths/formulations for a drug.
+    Results are cached for 1 hour.
+    
+    Args:
+        rxcui: RxNorm Concept Unique Identifier
+        
+    Returns:
+        List of dicts with 'strength' and 'form'
+    """
+    return drug_database.get_strengths_for_drug(rxcui)
 
 
 def init_db():
