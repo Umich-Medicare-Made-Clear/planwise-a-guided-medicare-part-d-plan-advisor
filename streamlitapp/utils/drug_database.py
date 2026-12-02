@@ -3,9 +3,17 @@ import requests
 import re
 from typing import Optional, List
 import logging
+import sys
 
 RXNORM_API_BASE = "https://rxnav.nlm.nih.gov/REST"
 logger = logging.getLogger(__name__)
+
+# Set up console logging for debugging
+logging.basicConfig(
+    stream=sys.stdout,
+    level=logging.DEBUG,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 
 
 def init_db():
@@ -15,27 +23,48 @@ def init_db():
 
 def search_drugs(query: str, limit: int = 10) -> list:
     """Search for drugs using RxNorm API."""
+    print(f"\n🔍 search_drugs called with query='{query}', limit={limit}")
+    
     if not query or len(query.strip()) < 2:
+        print(f"❌ Query too short or empty: '{query}'")
         return []
     
     try:
         params = {"name": query, "search": 1}
-        response = requests.get(
-            f"{RXNORM_API_BASE}/drugs.json",
-            params=params,
-            timeout=5
-        )
+        url = f"{RXNORM_API_BASE}/drugs.json"
+        
+        print(f"📡 Making request to {url}")
+        print(f"   Params: {params}")
+        
+        response = requests.get(url, params=params, timeout=5)
+        
+        print(f"✅ Response status: {response.status_code}")
+        
         response.raise_for_status()
         data = response.json()
         
+        print(f"📊 Response keys: {list(data.keys())}")
+        
         drugs = []
-        if "drugGroup" not in data or "conceptGroup" not in data["drugGroup"]:
+        if "drugGroup" not in data:
+            print(f"❌ No 'drugGroup' in response")
             return []
+        
+        if "conceptGroup" not in data["drugGroup"]:
+            print(f"❌ No 'conceptGroup' in drugGroup")
+            return []
+        
+        print(f"✅ Found conceptGroup with {len(data['drugGroup']['conceptGroup'])} groups")
             
-        for group in data["drugGroup"]["conceptGroup"]:
+        for group_idx, group in enumerate(data["drugGroup"]["conceptGroup"]):
             if "concept" not in group:
+                print(f"   Group {group_idx}: no 'concept' key")
                 continue
-            for concept in group["concept"][:limit]:
+            
+            concepts = group["concept"]
+            print(f"   Group {group_idx}: {len(concepts)} concepts")
+            
+            for concept in concepts[:limit]:
                 drug_info = {
                     "rxcui": concept.get("rxcui"),
                     "generic_name": concept.get("name", ""),
@@ -44,18 +73,26 @@ def search_drugs(query: str, limit: int = 10) -> list:
                     "form": "",
                     "drug_id": concept.get("rxcui")
                 }
+                print(f"      Drug: {drug_info['generic_name']} (ID: {drug_info['rxcui']})")
+                
                 details = _get_drug_details(concept.get("rxcui"))
                 if details:
                     drug_info.update(details)
                 drugs.append(drug_info)
                 if len(drugs) >= limit:
+                    print(f"✅ Reached limit of {limit} drugs")
                     return drugs
+        
+        print(f"✅ Returning {len(drugs)} drugs")
         return drugs
+        
     except requests.exceptions.Timeout:
+        print(f"❌ RxNorm timeout for query: {query}")
         logger.warning(f"RxNorm timeout: {query}")
         return []
     except Exception as e:
-        logger.error(f"RxNorm search error: {e}")
+        print(f"❌ RxNorm search error: {e}")
+        logger.error(f"RxNorm search error: {e}", exc_info=True)
         return []
 
 
