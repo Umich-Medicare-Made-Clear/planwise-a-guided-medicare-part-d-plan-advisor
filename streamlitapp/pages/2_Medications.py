@@ -94,6 +94,8 @@ else:
                     available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
                     st.session_state.available_strengths = available_strengths
                     
+                    st.write(f"DEBUG: RXCUI={selected_drug_rxcui}, Strengths returned: {len(available_strengths)}")
+                    
                     if available_strengths:
                         st.caption(f"📋 Select dosage ({len(available_strengths)} option(s)):")
                         
