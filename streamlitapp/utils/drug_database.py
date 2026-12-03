@@ -85,7 +85,7 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
     
     try:
         response = requests.get(
-            f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelatedbranded.json",
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelated.json",
             timeout=5
         )
         response.raise_for_status()
@@ -105,19 +105,21 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
             for concept in group["concept"]:
                 name = concept.get("name", "")
                 strength = _extract_strength(name)
-                form = _extract_form(name)
                 
-                strength_key = f"{strength}|{form}"
-                if strength_key not in seen_strengths and strength:
-                    seen_strengths.add(strength_key)
-                    strengths.append({
-                        "strength": strength,
-                        "form": form,
-                        "name": name,
-                        "rxcui": concept.get("rxcui", "")
-                    })
+                if strength:
+                    form = _extract_form(name)
+                    strength_key = f"{strength}|{form}"
+                    
+                    if strength_key not in seen_strengths:
+                        seen_strengths.add(strength_key)
+                        strengths.append({
+                            "strength": strength,
+                            "form": form,
+                            "name": name,
+                            "rxcui": concept.get("rxcui", "")
+                        })
         
-        return strengths[:20]
+        return strengths[:20] if strengths else []
     except Exception:
         return []
 

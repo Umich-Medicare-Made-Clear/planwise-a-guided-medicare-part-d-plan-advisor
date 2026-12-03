@@ -99,7 +99,7 @@ else:
                         strength_displays = []
                         for s in available_strengths:
                             display = f"{s['strength']}"
-                            if s['form']:
+                            if s.get('form'):
                                 display += f" ({s['form']})"
                             strength_displays.append(display)
                         
@@ -112,6 +112,8 @@ else:
                         
                         idx = strength_displays.index(selected_strength_display)
                         selected_strength_obj = available_strengths[idx]
+                    else:
+                        st.warning("No dosages found for this medication.")
         elif st.session_state.search_query_input and len(st.session_state.search_query_input.strip()) >= 2:
             st.warning("❌ No medications found. Try a different search term.")
 
