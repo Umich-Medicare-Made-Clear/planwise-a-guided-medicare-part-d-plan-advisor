@@ -5,7 +5,6 @@ import os
 from typing import List, Optional
 import tempfile
 import zipfile
-import shutil
 
 DB_PATH = "/tmp/rxnorm.db"
 RXNORM_API_BASE = "https://rxnav.nlm.nih.gov/REST"
@@ -27,14 +26,7 @@ def init_db():
 def download_rxnorm_db():
     """Download and extract RxNorm prescribable content."""
     try:
-        response = requests.get(
-            "https://rxnav.nlm.nih.gov/APIs/downloads/rx_downloads.php",
-            timeout=30
-        )
-        
-        # Try alternative: download from NLMRXNAVAPI direct link
         url = "https://rxnav.nlm.nih.gov/zips/prescribe/current/prescribe.zip"
-        
         response = requests.get(url, timeout=60, stream=True)
         response.raise_for_status()
         
@@ -47,7 +39,6 @@ def download_rxnorm_db():
             z.extractall("/tmp/rxnorm_extract")
         
         os.unlink(tmp_path)
-        
         _build_sqlite_db()
         
     except Exception as e:
@@ -60,7 +51,6 @@ def _build_sqlite_db():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
-    # Create tables for prescribable content
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS rxn_drugs (
             rxcui TEXT PRIMARY KEY,
@@ -69,23 +59,8 @@ def _build_sqlite_db():
             ndc TEXT
         )
     ''')
-    
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS rxn_strengths (
-            id INTEGER PRIMARY KEY,
-            rxcui TEXT NOT NULL,
-            strength_rxcui TEXT,
-            strength TEXT,
-            form TEXT,
-            ndc TEXT,
-            FOREIGN KEY(rxcui) REFERENCES rxn_drugs(rxcui)
-        )
-    ''')
-    
     cursor.execute('CREATE INDEX IF NOT EXISTS idx_name ON rxn_drugs(name)')
-    cursor.execute('CREATE INDEX IF NOT EXISTS idx_strength_rxcui ON rxn_strengths(strength_rxcui)')
     
-    # Try to load from extracted files
     try:
         with open("/tmp/rxnorm_extract/RXNCONSO.RRF", "r", encoding="utf-8", errors="ignore") as f:
             for line in f:
@@ -95,7 +70,6 @@ def _build_sqlite_db():
                     name = parts[14]
                     tty = parts[12]
                     
-                    # Only prescribable drugs
                     if tty in ['IN', 'BN', 'SBD', 'SCD']:
                         cursor.execute(
                             "INSERT OR IGNORE INTO rxn_drugs VALUES (?, ?, ?, ?)",
@@ -125,20 +99,11 @@ def _create_empty_db():
         )
     ''')
     
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS rxn_strengths (
-            id INTEGER PRIMARY KEY,
-            rxcui TEXT NOT NULL,
-            strength_rxcui TEXT,
-            strength TEXT,
-            form TEXT,
-            ndc TEXT,
-            FOREIGN KEY(rxcui) REFERENCES rxn_drugs(rxcui)
-        )
-    ''')
-    
     conn.commit()
     conn.close()
+
+
+def search_drugs(query: str, limit: int = 10) -> list:
     """Search for prescribable drugs by name."""
     if not query or len(query.strip()) < 2:
         return []
@@ -150,7 +115,6 @@ def _create_empty_db():
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         
-        # Search local database first
         cursor.execute(
             "SELECT rxcui, name FROM rxn_drugs WHERE name LIKE ? LIMIT ?",
             (f"%{query}%", limit)
@@ -166,7 +130,6 @@ def _create_empty_db():
         
         conn.close()
         
-        # Fallback to API if no local results
         if not drugs:
             return _search_drugs_api(query, limit)
         
@@ -222,7 +185,6 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         return []
     
     try:
-        # Try allrelated endpoint first
         response = requests.get(
             f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelated.json",
             timeout=5
@@ -249,7 +211,6 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
                 
                 if concept_rxcui and name not in seen:
                     seen.add(name)
-                    
                     ndc = _fetch_ndc_for_rxcui(concept_rxcui)
                     
                     strengths.append({
@@ -297,7 +258,6 @@ def _get_strengths_related(rxcui: str) -> List[dict]:
                 
                 if concept_rxcui and name not in seen:
                     seen.add(name)
-                    
                     ndc = _fetch_ndc_for_rxcui(concept_rxcui)
                     
                     strengths.append({
@@ -338,6 +298,9 @@ def _fetch_ndc_for_rxcui(rxcui: str) -> str:
         return ""
     except Exception:
         return ""
+
+
+def get_drug_by_name(generic_name: str) -> Optional[dict]:
     """Get a specific drug by generic name."""
     if not generic_name or len(generic_name.strip()) < 2:
         return None
@@ -366,4 +329,5 @@ def _fetch_ndc_for_rxcui(rxcui: str) -> str:
 def get_all_drugs() -> list:
     """Get all drugs (not supported)."""
     return []
+
 
