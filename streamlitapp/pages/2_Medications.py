@@ -177,14 +177,20 @@ else:
                 elif not dosage.strip():
                     st.error("Please enter the medication strength or dosage.")
                 else:
-                    st.session_state.medications.append({
+                    med_dict = {
                         "name": medication_name.strip(),
                         "dosage": dosage.strip(),
                         "frequency": frequency,
                         "quantity": quantity,
                         "quantity_unit": quantity_unit,
                         "days_supply": days_supply
-                    })
+                    }
+                    
+                    if selected_drug:
+                        med_dict["rxcui"] = selected_drug.get("rxcui", "")
+                        med_dict["ndc"] = selected_drug.get("ndc", "")
+                    
+                    st.session_state.medications.append(med_dict)
                     st.session_state.available_strengths = []
                     st.session_state.search_results = []
                     st.rerun()

@@ -71,7 +71,7 @@ def search_drugs(query: str, limit: int = 10) -> list:
 
 
 def _get_drug_details(rxcui: str) -> dict:
-    """Fetch additional drug details."""
+    """Fetch additional drug details including NDC."""
     if not rxcui:
         return {}
     try:
@@ -89,14 +89,43 @@ def _get_drug_details(rxcui: str) -> dict:
         full_name = props.get("name", "")
         strength, form = _parse_strength_and_form(full_name)
         
-        return {
+        details = {
             "full_name": full_name,
             "strength": strength,
             "form": form,
             "synonym": props.get("synonym", "")
         }
+        
+        ndc = _get_ndc_for_rxcui(rxcui)
+        if ndc:
+            details["ndc"] = ndc
+        
+        return details
     except Exception as e:
         return {}
+
+
+def _get_ndc_for_rxcui(rxcui: str) -> str:
+    """Fetch NDC code for an RxCUI."""
+    if not rxcui:
+        return ""
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/ndcs.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        if "ndcList" in data and "ndc" in data["ndcList"]:
+            ndcs = data["ndcList"]["ndc"]
+            if isinstance(ndcs, list) and len(ndcs) > 0:
+                return ndcs[0]
+            elif isinstance(ndcs, str):
+                return ndcs
+        return ""
+    except Exception as e:
+        return ""
 
 
 def _parse_strength_and_form(full_name: str) -> tuple:
