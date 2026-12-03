@@ -75,26 +75,18 @@ else:
         if st.session_state.search_results:
             st.caption(f"✅ Found {len(st.session_state.search_results)} medication(s)")
             
-            unique_medications = {}
-            for drug in st.session_state.search_results:
-                display_text = f"{drug['generic_name']}"
-                if drug['brand_name']:
-                    display_text += f" ({drug['brand_name']})"
-                
-                if display_text not in unique_medications:
-                    unique_medications[display_text] = drug
-            
-            st.session_state.drug_suggestions = unique_medications
-            
-            if unique_medications:
+            if len(st.session_state.search_results) > 0:
                 st.caption("💊 Select a medication:")
+                
+                med_names = [drug['generic_name'] for drug in st.session_state.search_results]
                 selected_option = st.selectbox(
                     "Available medications:",
-                    options=list(unique_medications.keys()),
+                    options=med_names,
                     key="drug_selectbox",
                     label_visibility="collapsed"
                 )
-                selected_drug = unique_medications.get(selected_option)
+                
+                selected_drug = next((drug for drug in st.session_state.search_results if drug['generic_name'] == selected_option), None)
                 selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
                 
                 if selected_drug_rxcui:

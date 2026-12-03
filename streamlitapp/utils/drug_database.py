@@ -21,13 +21,14 @@ def search_drugs(query: str, limit: int = 10) -> list:
     try:
         query = query.strip()
         url = f"{RXNORM_API_BASE}/approximateTerm.json"
-        params = {"term": query, "maxEntries": limit}
+        params = {"term": query, "maxEntries": limit * 3}
         
         response = requests.get(url, params=params, timeout=5)
         response.raise_for_status()
         data = response.json()
         
         drugs = []
+        seen_names = set()
         
         if "approximateGroup" not in data:
             return []
@@ -40,16 +41,22 @@ def search_drugs(query: str, limit: int = 10) -> list:
         if not isinstance(candidates, list):
             candidates = [candidates]
         
-        for candidate in candidates[:limit]:
+        for candidate in candidates:
             rxcui = candidate.get("rxcui")
             name = candidate.get("name", "")
             
             if not rxcui:
                 continue
             
+            base_name = _extract_base_drug_name(name)
+            
+            if base_name in seen_names:
+                continue
+            seen_names.add(base_name)
+            
             drug_info = {
                 "rxcui": rxcui,
-                "generic_name": name,
+                "generic_name": base_name,
                 "brand_name": "",
                 "strength": "",
                 "form": "",
@@ -61,6 +68,9 @@ def search_drugs(query: str, limit: int = 10) -> list:
                 drug_info.update(details)
             
             drugs.append(drug_info)
+            
+            if len(drugs) >= limit:
+                break
         
         return drugs
         
@@ -68,6 +78,17 @@ def search_drugs(query: str, limit: int = 10) -> list:
         return []
     except Exception as e:
         return []
+
+
+def _extract_base_drug_name(full_name: str) -> str:
+    """Extract base drug name without strength/form info."""
+    base = full_name.split('[')[0].strip()
+    
+    base = re.sub(r'\s+\d+(\.\d+)?\s*(mg|mcg|g|units?|%|meq)\b.*', '', base, flags=re.IGNORECASE)
+    
+    base = re.sub(r'\s*(tablet|capsule|injection|inhaler|patch|cream|ointment|gel|suspension|solution|spray|drops|powder|liquid|syrup)\b.*', '', base, flags=re.IGNORECASE)
+    
+    return base.strip()
 
 
 def _get_drug_details(rxcui: str) -> dict:
