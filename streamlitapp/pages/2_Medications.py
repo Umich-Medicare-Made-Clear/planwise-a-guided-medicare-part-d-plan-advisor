@@ -1,5 +1,5 @@
 import streamlit as st
-from utils.drug_cache import init_db, search_drugs_cached, get_strengths_for_drug_cached
+from utils.drug_cache import search_drugs_cached, get_strengths_for_drug_cached, init_db
 
 if "db_initialized" not in st.session_state:
     init_db()
@@ -37,7 +37,7 @@ def on_search_change():
     query = st.session_state.search_query_input
     
     if query and len(query.strip()) >= 2:
-        results = search_drugs_cached(query, limit=5)
+        results = search_drugs_cached(query, limit=10)
         st.session_state.search_results = results
     else:
         st.session_state.search_results = []
