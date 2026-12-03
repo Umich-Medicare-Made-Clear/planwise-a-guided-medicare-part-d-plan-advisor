@@ -1,27 +1,190 @@
-"""RxNorm API - Clean medication search using RXCUI"""
+"""RxNorm prescribable content database using local data"""
+import sqlite3
 import requests
-import re
+import os
 from typing import List, Optional
+import tempfile
+import zipfile
+import shutil
 
+DB_PATH = "/tmp/rxnorm.db"
 RXNORM_API_BASE = "https://rxnav.nlm.nih.gov/REST"
 
 
 def init_db():
-    """Initialize function (no-op with RxNorm API)."""
-    pass
+    """Initialize/download RxNorm prescribable content database."""
+    if os.path.exists(DB_PATH):
+        return
+    
+    try:
+        print("Downloading RxNorm prescribable content...")
+        download_rxnorm_db()
+        print("RxNorm database initialized")
+    except Exception as e:
+        print(f"Error initializing RxNorm DB: {e}")
 
 
-def search_drugs(query: str, limit: int = 10) -> list:
-    """Search for drugs by generic name, return unique drugs by RXCUI."""
+def download_rxnorm_db():
+    """Download and extract RxNorm prescribable content."""
+    try:
+        response = requests.get(
+            "https://rxnav.nlm.nih.gov/APIs/downloads/rx_downloads.php",
+            timeout=30
+        )
+        
+        # Try alternative: download from NLMRXNAVAPI direct link
+        url = "https://rxnav.nlm.nih.gov/zips/prescribe/current/prescribe.zip"
+        
+        response = requests.get(url, timeout=60, stream=True)
+        response.raise_for_status()
+        
+        with tempfile.NamedTemporaryFile(delete=False, suffix='.zip') as tmp:
+            for chunk in response.iter_content(chunk_size=8192):
+                tmp.write(chunk)
+            tmp_path = tmp.name
+        
+        with zipfile.ZipFile(tmp_path, 'r') as z:
+            z.extractall("/tmp/rxnorm_extract")
+        
+        os.unlink(tmp_path)
+        
+        _build_sqlite_db()
+        
+    except Exception as e:
+        print(f"Failed to download RxNorm: {e}")
+        _create_empty_db()
+
+
+def _build_sqlite_db():
+    """Build SQLite database from RxNorm data files."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    # Create tables for prescribable content
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS rxn_drugs (
+            rxcui TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            tty TEXT,
+            ndc TEXT
+        )
+    ''')
+    
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS rxn_strengths (
+            id INTEGER PRIMARY KEY,
+            rxcui TEXT NOT NULL,
+            strength_rxcui TEXT,
+            strength TEXT,
+            form TEXT,
+            ndc TEXT,
+            FOREIGN KEY(rxcui) REFERENCES rxn_drugs(rxcui)
+        )
+    ''')
+    
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_name ON rxn_drugs(name)')
+    cursor.execute('CREATE INDEX IF NOT EXISTS idx_strength_rxcui ON rxn_strengths(strength_rxcui)')
+    
+    # Try to load from extracted files
+    try:
+        with open("/tmp/rxnorm_extract/RXNCONSO.RRF", "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                parts = line.strip().split("|")
+                if len(parts) >= 15:
+                    rxcui = parts[0]
+                    name = parts[14]
+                    tty = parts[12]
+                    
+                    # Only prescribable drugs
+                    if tty in ['IN', 'BN', 'SBD', 'SCD']:
+                        cursor.execute(
+                            "INSERT OR IGNORE INTO rxn_drugs VALUES (?, ?, ?, ?)",
+                            (rxcui, name, tty, None)
+                        )
+    except FileNotFoundError:
+        print("RxNorm data files not found, creating empty database")
+    
+    conn.commit()
+    conn.close()
+
+
+def _create_empty_db():
+    """Create empty database schema as fallback."""
+    if os.path.exists(DB_PATH):
+        return
+    
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS rxn_drugs (
+            rxcui TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            tty TEXT,
+            ndc TEXT
+        )
+    ''')
+    
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS rxn_strengths (
+            id INTEGER PRIMARY KEY,
+            rxcui TEXT NOT NULL,
+            strength_rxcui TEXT,
+            strength TEXT,
+            form TEXT,
+            ndc TEXT,
+            FOREIGN KEY(rxcui) REFERENCES rxn_drugs(rxcui)
+        )
+    ''')
+    
+    conn.commit()
+    conn.close()
+    """Search for prescribable drugs by name."""
     if not query or len(query.strip()) < 2:
         return []
     
     try:
-        query = query.strip()
-        url = f"{RXNORM_API_BASE}/approximateTerm.json"
-        params = {"term": query, "maxEntries": 100}
+        if not os.path.exists(DB_PATH):
+            init_db()
         
-        response = requests.get(url, params=params, timeout=5)
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+        
+        # Search local database first
+        cursor.execute(
+            "SELECT rxcui, name FROM rxn_drugs WHERE name LIKE ? LIMIT ?",
+            (f"%{query}%", limit)
+        )
+        
+        drugs = []
+        for rxcui, name in cursor.fetchall():
+            drugs.append({
+                "rxcui": rxcui,
+                "generic_name": name,
+                "drug_id": rxcui
+            })
+        
+        conn.close()
+        
+        # Fallback to API if no local results
+        if not drugs:
+            return _search_drugs_api(query, limit)
+        
+        return drugs
+        
+    except Exception as e:
+        print(f"Error searching drugs: {e}")
+        return _search_drugs_api(query, limit)
+
+
+def _search_drugs_api(query: str, limit: int = 10) -> list:
+    """Fallback: Search using RxNorm API."""
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/approximateTerm.json",
+            params={"term": query, "maxEntries": limit},
+            timeout=5
+        )
         response.raise_for_status()
         data = response.json()
         
@@ -33,49 +196,124 @@ def search_drugs(query: str, limit: int = 10) -> list:
             candidates = [candidates]
         
         drugs = []
-        seen_rxcuis = set()
+        seen = set()
         
         for candidate in candidates:
             rxcui = candidate.get("rxcui")
-            if not rxcui or rxcui in seen_rxcuis:
-                continue
-            
-            seen_rxcuis.add(rxcui)
-            
-            name = candidate.get("name", "")
-            base_name = _extract_generic_name(name)
-            
-            drug_info = {
-                "rxcui": rxcui,
-                "generic_name": base_name,
-                "brand_name": "",
-                "strength": "",
-                "form": "",
-                "drug_id": rxcui
-            }
-            
-            drugs.append(drug_info)
-            
+            if rxcui and rxcui not in seen:
+                seen.add(rxcui)
+                drugs.append({
+                    "rxcui": rxcui,
+                    "generic_name": candidate.get("name", ""),
+                    "drug_id": rxcui
+                })
             if len(drugs) >= limit:
                 break
         
         return drugs
         
-    except requests.exceptions.Timeout:
-        return []
     except Exception:
         return []
 
 
-def _extract_generic_name(full_name: str) -> str:
-    """Extract the generic drug name without strength/form."""
-    base = full_name.split('[')[0].strip()
+def get_strengths_for_drug(rxcui: str) -> List[dict]:
+    """Get available strengths/forms for a drug using RxNorm API."""
+    if not rxcui:
+        return []
     
-    base = re.sub(r'\s+\d+(\.\d+)?\s*(mg|mcg|g|units?|%|meq)\b.*', '', base, flags=re.IGNORECASE)
-    
-    base = re.sub(r'\s*(tablet|capsule|injection|inhaler|patch|cream|ointment|gel|suspension|solution|spray|drops|powder|liquid|syrup)\b.*', '', base, flags=re.IGNORECASE)
-    
-    return base.strip()
+    try:
+        # Try allrelated endpoint first
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelated.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        print(f"DEBUG: allrelated for {rxcui}: {data}")
+        
+        strengths = []
+        
+        if "allRelatedGroup" not in data or "conceptGroup" not in data["allRelatedGroup"]:
+            return _get_strengths_related(rxcui)
+        
+        seen = set()
+        
+        for group in data["allRelatedGroup"]["conceptGroup"]:
+            if "concept" not in group:
+                continue
+            
+            for concept in group["concept"]:
+                name = concept.get("name", "")
+                concept_rxcui = concept.get("rxcui", "")
+                
+                if concept_rxcui and name not in seen:
+                    seen.add(name)
+                    
+                    ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                    
+                    strengths.append({
+                        "strength": name,
+                        "form": "",
+                        "name": name,
+                        "rxcui": concept_rxcui,
+                        "ndc": ndc
+                    })
+        
+        print(f"DEBUG: Found {len(strengths)} strengths for {rxcui}")
+        return strengths[:20] if strengths else []
+        
+    except Exception as e:
+        print(f"Error getting strengths: {e}")
+        return _get_strengths_related(rxcui)
+
+
+def _get_strengths_related(rxcui: str) -> List[dict]:
+    """Fallback: Get strengths using /related.json."""
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/related.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        print(f"DEBUG: related for {rxcui}: {data}")
+        
+        strengths = []
+        
+        if "relatedGroup" not in data or "conceptGroup" not in data["relatedGroup"]:
+            return []
+        
+        seen = set()
+        
+        for group in data["relatedGroup"]["conceptGroup"]:
+            if "concept" not in group:
+                continue
+            
+            for concept in group["concept"]:
+                name = concept.get("name", "")
+                concept_rxcui = concept.get("rxcui", "")
+                
+                if concept_rxcui and name not in seen:
+                    seen.add(name)
+                    
+                    ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                    
+                    strengths.append({
+                        "strength": name,
+                        "form": "",
+                        "name": name,
+                        "rxcui": concept_rxcui,
+                        "ndc": ndc
+                    })
+        
+        print(f"DEBUG: Found {len(strengths)} strengths via related")
+        return strengths[:20] if strengths else []
+        
+    except Exception as e:
+        print(f"Error in _get_strengths_related: {e}")
+        return []
 
 
 def _fetch_ndc_for_rxcui(rxcui: str) -> str:
@@ -100,146 +338,6 @@ def _fetch_ndc_for_rxcui(rxcui: str) -> str:
         return ""
     except Exception:
         return ""
-
-
-def get_strengths_for_drug(rxcui: str) -> List[dict]:
-    """Get all available strengths for a drug using its RXCUI. Includes RXCUI and NDC."""
-    if not rxcui:
-        return []
-    
-    try:
-        response = requests.get(
-            f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelated.json",
-            timeout=5
-        )
-        response.raise_for_status()
-        data = response.json()
-        
-        print(f"DEBUG: allrelated response for RXCUI {rxcui}: {data}")
-        
-        strengths = []
-        
-        if "allRelatedGroup" not in data:
-            print(f"DEBUG: No allRelatedGroup in response, trying related.json instead")
-            return _get_strengths_from_related(rxcui)
-        
-        if "conceptGroup" not in data["allRelatedGroup"]:
-            print(f"DEBUG: No conceptGroup in allRelatedGroup")
-            return []
-        
-        seen_strengths = set()
-        
-        for group in data["allRelatedGroup"]["conceptGroup"]:
-            if "concept" not in group:
-                continue
-            
-            for concept in group["concept"]:
-                name = concept.get("name", "")
-                strength = _extract_strength(name)
-                concept_rxcui = concept.get("rxcui", "")
-                
-                if strength and concept_rxcui:
-                    form = _extract_form(name)
-                    strength_key = f"{strength}|{form}"
-                    
-                    if strength_key not in seen_strengths:
-                        seen_strengths.add(strength_key)
-                        
-                        ndc = _fetch_ndc_for_rxcui(concept_rxcui)
-                        
-                        strengths.append({
-                            "strength": strength,
-                            "form": form,
-                            "name": name,
-                            "rxcui": concept_rxcui,
-                            "ndc": ndc
-                        })
-        
-        print(f"DEBUG: Found {len(strengths)} strengths for RXCUI {rxcui}")
-        return strengths[:20] if strengths else []
-    except Exception as e:
-        print(f"DEBUG: Exception in get_strengths_for_drug: {e}")
-        return []
-
-
-def _get_strengths_from_related(rxcui: str) -> List[dict]:
-    """Fallback: Try /related.json endpoint."""
-    try:
-        response = requests.get(
-            f"{RXNORM_API_BASE}/rxcui/{rxcui}/related.json",
-            timeout=5
-        )
-        response.raise_for_status()
-        data = response.json()
-        
-        print(f"DEBUG: related response for RXCUI {rxcui}: {data}")
-        
-        strengths = []
-        
-        if "relatedGroup" not in data or "conceptGroup" not in data["relatedGroup"]:
-            print(f"DEBUG: No relatedGroup or conceptGroup")
-            return []
-        
-        seen_strengths = set()
-        
-        for group in data["relatedGroup"]["conceptGroup"]:
-            if "concept" not in group:
-                continue
-            
-            for concept in group["concept"]:
-                name = concept.get("name", "")
-                strength = _extract_strength(name)
-                concept_rxcui = concept.get("rxcui", "")
-                
-                if strength and concept_rxcui:
-                    form = _extract_form(name)
-                    strength_key = f"{strength}|{form}"
-                    
-                    if strength_key not in seen_strengths:
-                        seen_strengths.add(strength_key)
-                        
-                        ndc = _fetch_ndc_for_rxcui(concept_rxcui)
-                        
-                        strengths.append({
-                            "strength": strength,
-                            "form": form,
-                            "name": name,
-                            "rxcui": concept_rxcui,
-                            "ndc": ndc
-                        })
-        
-        print(f"DEBUG: Found {len(strengths)} strengths via related endpoint")
-        return strengths[:20] if strengths else []
-    except Exception as e:
-        print(f"DEBUG: Exception in _get_strengths_from_related: {e}")
-        return []
-
-
-def _extract_strength(full_name: str) -> str:
-    """Extract strength from drug name."""
-    name_lower = full_name.lower()
-    strength_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:mg|mcg|g|units?|%|meq)', name_lower)
-    if strength_match:
-        return full_name[strength_match.start():strength_match.end()].strip()
-    return ""
-
-
-def _extract_form(full_name: str) -> str:
-    """Extract form from drug name."""
-    form_keywords = [
-        "tablet", "capsule", "injection", "inhaler", "patch", "cream",
-        "ointment", "gel", "suspension", "solution", "spray", "drops",
-        "powder", "liquid", "syrup"
-    ]
-    
-    name_lower = full_name.lower()
-    for keyword in form_keywords:
-        if keyword in name_lower:
-            return keyword.capitalize()
-    return ""
-
-
-def get_drug_by_name(generic_name: str) -> Optional[dict]:
     """Get a specific drug by generic name."""
     if not generic_name or len(generic_name.strip()) < 2:
         return None
