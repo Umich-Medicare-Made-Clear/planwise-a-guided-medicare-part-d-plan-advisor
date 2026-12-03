@@ -1,5 +1,6 @@
 import streamlit as st
-from utils.drug_cache import search_drugs_cached, get_strengths_for_drug_cached, init_db
+from utils.drug_cache_clean import search_drugs_cached, get_strengths_for_drug_cached
+from utils.drug_database_clean import init_db
 
 if "db_initialized" not in st.session_state:
     init_db()
