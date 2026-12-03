@@ -1,15 +1,7 @@
 import streamlit as st
 from utils.drug_cache import init_db, search_drugs_cached, get_strengths_for_drug_cached
-import sys
 
-# Enable debug printing
-print("=" * 50, file=sys.stderr)
-print("PAGE LOADED: 2_Medications.py", file=sys.stderr)
-print("=" * 50, file=sys.stderr)
-
-# Initialize database on first load
 if "db_initialized" not in st.session_state:
-    print("Initializing DB...", file=sys.stderr)
     init_db()
     st.session_state.db_initialized = True
 
@@ -21,7 +13,6 @@ st.write(
 
 st.divider()
 
-# Initialize medication list
 if "medications" not in st.session_state:
     st.session_state.medications = []
 
@@ -41,23 +32,17 @@ if "search_results" not in st.session_state:
     st.session_state.search_results = []
 
 
-# Callback function to handle search when text changes
 def on_search_change():
     """Called whenever the search input changes"""
     query = st.session_state.drug_search_query
-    print(f"\n🔄 Search callback triggered! Query: '{query}'", file=sys.stderr)
     
     if query and len(query.strip()) >= 2:
-        print(f"✅ Query is long enough ({len(query)} chars). Fetching results...", file=sys.stderr)
         results = search_drugs_cached(query, limit=5)
         st.session_state.search_results = results
-        print(f"Got {len(results)} results", file=sys.stderr)
     else:
-        print(f"⚠️ Query too short or empty", file=sys.stderr)
         st.session_state.search_results = []
 
 
-# No medications option
 no_medications = st.checkbox(
     "I don't currently take any prescription medications.",
     key="no_medications"
@@ -67,45 +52,37 @@ if no_medications:
     st.info("No problem! You can continue without adding medications.")
 
 else:
-    # Side-by-side layout
     entry_col, list_col = st.columns([1, 1.3], gap="large")
 
-    # LEFT: Medication entry form
     with entry_col:
         st.subheader("Add a medication")
 
-        # SEARCH INPUT WITH CALLBACK - triggers on every keystroke
         st.text_input(
             "Search for a medication",
             placeholder="e.g., Lisinopril or Lipitor",
             help="Start typing to see medication suggestions",
             key="drug_search_query",
-            on_change=on_search_change  # This calls the function when text changes!
+            on_change=on_search_change
         )
         
-        # Debug: Show what was typed
         if st.session_state.drug_search_query:
             st.caption(f"🔍 Searching for: '{st.session_state.drug_search_query}'")
         
-        # Show suggestions if we have search results
         selected_drug = None
         selected_drug_rxcui = None
         
         if st.session_state.search_results:
             st.caption(f"✅ Found {len(st.session_state.search_results)} medication(s)")
             
-            # Create display strings for suggestions
             suggestions = {}
             for drug in st.session_state.search_results:
                 display_text = f"{drug['generic_name']}"
                 if drug['brand_name']:
                     display_text += f" ({drug['brand_name']})"
-                # Add strength info if available
                 if drug.get('strength'):
                     display_text += f" - {drug['strength']}"
                 suggestions[display_text] = drug
             
-            # Store suggestions in session for selectbox
             st.session_state.drug_suggestions = suggestions
             
             if suggestions:
@@ -118,36 +95,27 @@ else:
                 selected_drug = suggestions.get(selected_option)
                 selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
                 
-                print(f"User selected: {selected_option} (RXCUI: {selected_drug_rxcui})", file=sys.stderr)
-                
-                # Fetch available strengths for this drug
                 if selected_drug_rxcui:
                     available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
                     st.session_state.available_strengths = available_strengths
                     
                     if available_strengths:
-                        st.caption(f"📋 Found {len(available_strengths)} dosage option(s) for this medication")
+                        st.caption(f"📋 Found {len(available_strengths)} dosage option(s)")
         elif st.session_state.drug_search_query and len(st.session_state.drug_search_query.strip()) >= 2:
             st.warning("❌ No medications found. Try a different search term.")
 
-        # Populate form with selected drug info
         if selected_drug:
             medication_name = selected_drug["generic_name"]
             default_strength = selected_drug.get("strength", "")
-            drug_form = selected_drug.get("form", "")
         else:
             medication_name = st.session_state.drug_search_query
             default_strength = ""
-            drug_form = ""
 
-        # NOW THE FORM - for structured input
         with st.form("medication_form", clear_on_submit=True):
 
-            # Dosage dropdown with available options or text input fallback
             st.write("**Strength / dosage:**")
             
             if st.session_state.available_strengths:
-                # Create options for selectbox
                 strength_options = []
                 for s in st.session_state.available_strengths:
                     display = f"{s['strength']}"
@@ -162,7 +130,6 @@ else:
                     help="Choose from available dosage options for this medication"
                 )
             else:
-                # Fallback to text input if no strengths found
                 dosage = st.text_input(
                     "Enter strength or dosage",
                     placeholder="e.g., 10 mg",
@@ -218,13 +185,11 @@ else:
                         "quantity_unit": quantity_unit,
                         "days_supply": days_supply
                     })
-                    # Reset form state
                     st.session_state.available_strengths = []
                     st.session_state.search_results = []
                     st.session_state.drug_search_query = ""
                     st.rerun()
 
-    # RIGHT: Medication list
     with list_col:
         st.subheader("Your medication list")
 
@@ -258,7 +223,6 @@ else:
             st.info("Your added medications will appear here.")
 
 
-# Navigation
 st.divider()
 
 back_col, continue_col = st.columns([1, 3])

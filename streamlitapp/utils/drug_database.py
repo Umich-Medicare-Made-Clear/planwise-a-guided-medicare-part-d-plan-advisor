@@ -1,19 +1,11 @@
-"""RxNorm API - Medication Search (Clean Final Version)"""
+"""RxNorm API - Medication Search"""
 import requests
 import re
 from typing import Optional, List
 import logging
-import sys
 
 RXNORM_API_BASE = "https://rxnav.nlm.nih.gov/REST"
 logger = logging.getLogger(__name__)
-
-# Set up console logging for debugging
-logging.basicConfig(
-    stream=sys.stdout,
-    level=logging.DEBUG,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
 
 
 def init_db():
@@ -23,93 +15,58 @@ def init_db():
 
 def search_drugs(query: str, limit: int = 10) -> list:
     """Search for drugs using RxNorm API."""
-    print(f"\n🔍 search_drugs called with query='{query}', limit={limit}")
-    
     if not query or len(query.strip()) < 2:
-        print(f"❌ Query too short or empty: '{query}'")
         return []
     
     try:
-        params = {"name": query, "search": 1}
-        url = f"{RXNORM_API_BASE}/drugs.json"
-        
-        print(f"📡 Making request to {url}")
-        print(f"   Params: {params}")
+        query = query.strip()
+        url = f"{RXNORM_API_BASE}/approximateTerm.json"
+        params = {"term": query, "maxEntries": limit}
         
         response = requests.get(url, params=params, timeout=5)
-        
-        print(f"✅ Response status: {response.status_code}")
-        
         response.raise_for_status()
         data = response.json()
         
-        print(f"📊 Response keys: {list(data.keys())}")
-        
         drugs = []
         
-        # RxNorm API returns drugGroup -> conceptGroup -> concept
-        if "drugGroup" not in data:
-            print(f"❌ No 'drugGroup' in response")
-            print(f"   Full response: {data}")
+        if "approximateGroup" not in data:
             return []
         
-        drug_group = data["drugGroup"]
-        print(f"✅ Found drugGroup")
-        
-        if "conceptGroup" not in drug_group:
-            print(f"❌ No 'conceptGroup' in drugGroup")
-            print(f"   Keys in drugGroup: {list(drug_group.keys())}")
+        approx_group = data["approximateGroup"]
+        if "candidate" not in approx_group:
             return []
         
-        concept_groups = drug_group["conceptGroup"]
-        print(f"✅ Found conceptGroup with {len(concept_groups)} groups")
+        candidates = approx_group["candidate"]
+        if not isinstance(candidates, list):
+            candidates = [candidates]
+        
+        for candidate in candidates[:limit]:
+            rxcui = candidate.get("rxcui")
+            name = candidate.get("name", "")
             
-        for group_idx, group in enumerate(concept_groups):
-            print(f"   Group {group_idx}: keys={list(group.keys())}")
-            
-            if "concept" not in group:
-                print(f"      No 'concept' key in this group")
+            if not rxcui:
                 continue
             
-            concepts = group["concept"]
-            print(f"      Found {len(concepts)} concepts")
+            drug_info = {
+                "rxcui": rxcui,
+                "generic_name": name,
+                "brand_name": "",
+                "strength": "",
+                "form": "",
+                "drug_id": rxcui
+            }
             
-            for concept_idx, concept in enumerate(concepts):
-                rxcui = concept.get("rxcui")
-                name = concept.get("name", "")
-                print(f"        Concept {concept_idx}: {name} (RXCUI: {rxcui})")
-                
-                drug_info = {
-                    "rxcui": rxcui,
-                    "generic_name": name,
-                    "brand_name": "",
-                    "strength": "",
-                    "form": "",
-                    "drug_id": rxcui
-                }
-                
-                details = _get_drug_details(rxcui)
-                if details:
-                    drug_info.update(details)
-                    print(f"          Added details: {details}")
-                
-                drugs.append(drug_info)
-                if len(drugs) >= limit:
-                    print(f"✅ Reached limit of {limit} drugs")
-                    return drugs
+            details = _get_drug_details(rxcui)
+            if details:
+                drug_info.update(details)
+            
+            drugs.append(drug_info)
         
-        print(f"✅ Returning {len(drugs)} drugs")
         return drugs
         
     except requests.exceptions.Timeout:
-        print(f"❌ RxNorm timeout for query: {query}")
-        logger.warning(f"RxNorm timeout: {query}")
         return []
     except Exception as e:
-        print(f"❌ RxNorm search error: {e}")
-        logger.error(f"RxNorm search error: {e}", exc_info=True)
-        import traceback
-        traceback.print_exc()
         return []
 
 
@@ -139,7 +96,6 @@ def _get_drug_details(rxcui: str) -> dict:
             "synonym": props.get("synonym", "")
         }
     except Exception as e:
-        logger.debug(f"Error getting details: {e}")
         return {}
 
 
@@ -193,7 +149,6 @@ def get_drug_by_name(generic_name: str) -> Optional[dict]:
             return details
         return None
     except Exception as e:
-        logger.error(f"Drug lookup error: {e}")
         return None
 
 
@@ -203,15 +158,7 @@ def get_all_drugs() -> list:
 
 
 def get_strengths_for_drug(rxcui: str) -> List[dict]:
-    """
-    Get all available strengths/formulations for a specific drug.
-    
-    Args:
-        rxcui: RxNorm Concept Unique Identifier
-        
-    Returns:
-        List of dicts with 'strength' and 'form' for each formulation
-    """
+    """Get all available strengths/formulations for a specific drug."""
     if not rxcui:
         return []
     
@@ -225,7 +172,6 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         
         strengths = []
         
-        # Get all related branded drugs which include different strengths
         if "allRelatedGroup" not in data or "conceptGroup" not in data["allRelatedGroup"]:
             return []
         
@@ -239,7 +185,6 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
                 name = concept.get("name", "")
                 details = _parse_strength_and_form(name)
                 
-                # Create unique key to avoid duplicates
                 strength_key = f"{details[0]}|{details[1]}"
                 if strength_key not in seen_strengths and details[0]:
                     seen_strengths.add(strength_key)
@@ -249,8 +194,8 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
                         "name": name
                     })
         
-        return strengths[:20]  # Limit to 20 options
+        return strengths[:20]
     except Exception as e:
-        logger.debug(f"Error getting strengths: {e}")
         return []
+
 
