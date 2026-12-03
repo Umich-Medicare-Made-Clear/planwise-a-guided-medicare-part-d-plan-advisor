@@ -70,29 +70,31 @@ else:
         
         selected_drug = None
         selected_drug_rxcui = None
+        selected_strength_obj = None
         
         if st.session_state.search_results:
             st.caption(f"✅ Found {len(st.session_state.search_results)} medication(s)")
             
-            suggestions = {}
+            unique_medications = {}
             for drug in st.session_state.search_results:
                 display_text = f"{drug['generic_name']}"
                 if drug['brand_name']:
                     display_text += f" ({drug['brand_name']})"
-                if drug.get('strength'):
-                    display_text += f" - {drug['strength']}"
-                suggestions[display_text] = drug
+                
+                if display_text not in unique_medications:
+                    unique_medications[display_text] = drug
             
-            st.session_state.drug_suggestions = suggestions
+            st.session_state.drug_suggestions = unique_medications
             
-            if suggestions:
-                st.caption("💊 Available medications:")
+            if unique_medications:
+                st.caption("💊 Select a medication:")
                 selected_option = st.selectbox(
-                    "Select medication:",
-                    options=list(suggestions.keys()),
-                    key="drug_selectbox"
+                    "Available medications:",
+                    options=list(unique_medications.keys()),
+                    key="drug_selectbox",
+                    label_visibility="collapsed"
                 )
-                selected_drug = suggestions.get(selected_option)
+                selected_drug = unique_medications.get(selected_option)
                 selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
                 
                 if selected_drug_rxcui:
@@ -100,41 +102,49 @@ else:
                     st.session_state.available_strengths = available_strengths
                     
                     if available_strengths:
-                        st.caption(f"📋 Found {len(available_strengths)} dosage option(s)")
+                        st.caption(f"📋 Select dosage ({len(available_strengths)} option(s)):")
+                        
+                        strength_displays = []
+                        for s in available_strengths:
+                            display = f"{s['strength']}"
+                            if s['form']:
+                                display += f" ({s['form']})"
+                            strength_displays.append(display)
+                        
+                        selected_strength_display = st.selectbox(
+                            "Available dosages:",
+                            options=strength_displays,
+                            key="strength_selectbox",
+                            label_visibility="collapsed"
+                        )
+                        
+                        idx = strength_displays.index(selected_strength_display)
+                        selected_strength_obj = available_strengths[idx]
         elif st.session_state.search_query_input and len(st.session_state.search_query_input.strip()) >= 2:
             st.warning("❌ No medications found. Try a different search term.")
 
         if selected_drug:
             medication_name = selected_drug["generic_name"]
-            default_strength = selected_drug.get("strength", "")
+            if selected_strength_obj:
+                default_strength = selected_strength_obj.get("strength", "")
+            else:
+                default_strength = ""
         else:
-            medication_name = st.session_state.search_query_input
+            medication_name = ""
             default_strength = ""
 
         with st.form("medication_form", clear_on_submit=True):
 
-            st.write("**Strength / dosage:**")
-            
-            if st.session_state.available_strengths:
-                strength_options = []
-                for s in st.session_state.available_strengths:
-                    display = f"{s['strength']}"
-                    if s['form']:
-                        display += f" ({s['form']})"
-                    strength_options.append(display)
-                
-                dosage = st.selectbox(
-                    "Select available strength:",
-                    options=strength_options,
-                    key="dosage_selectbox",
-                    help="Choose from available dosage options for this medication"
-                )
+            if selected_strength_obj:
+                dosage = selected_strength_obj.get("strength", "")
+                st.info(f"💊 **Dosage:** {dosage}")
             else:
+                st.write("**Strength / dosage:**")
                 dosage = st.text_input(
                     "Enter strength or dosage",
                     placeholder="e.g., 10 mg",
                     value=default_strength,
-                    help="Automatically populated from RxNorm database if available"
+                    help="Enter the dosage for this medication"
                 )
 
             frequency = st.selectbox(
