@@ -115,9 +115,16 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         response.raise_for_status()
         data = response.json()
         
+        print(f"DEBUG: allrelated response for RXCUI {rxcui}: {data}")
+        
         strengths = []
         
-        if "allRelatedGroup" not in data or "conceptGroup" not in data["allRelatedGroup"]:
+        if "allRelatedGroup" not in data:
+            print(f"DEBUG: No allRelatedGroup in response, trying related.json instead")
+            return _get_strengths_from_related(rxcui)
+        
+        if "conceptGroup" not in data["allRelatedGroup"]:
+            print(f"DEBUG: No conceptGroup in allRelatedGroup")
             return []
         
         seen_strengths = set()
@@ -148,8 +155,63 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
                             "ndc": ndc
                         })
         
+        print(f"DEBUG: Found {len(strengths)} strengths for RXCUI {rxcui}")
         return strengths[:20] if strengths else []
-    except Exception:
+    except Exception as e:
+        print(f"DEBUG: Exception in get_strengths_for_drug: {e}")
+        return []
+
+
+def _get_strengths_from_related(rxcui: str) -> List[dict]:
+    """Fallback: Try /related.json endpoint."""
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/related.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        print(f"DEBUG: related response for RXCUI {rxcui}: {data}")
+        
+        strengths = []
+        
+        if "relatedGroup" not in data or "conceptGroup" not in data["relatedGroup"]:
+            print(f"DEBUG: No relatedGroup or conceptGroup")
+            return []
+        
+        seen_strengths = set()
+        
+        for group in data["relatedGroup"]["conceptGroup"]:
+            if "concept" not in group:
+                continue
+            
+            for concept in group["concept"]:
+                name = concept.get("name", "")
+                strength = _extract_strength(name)
+                concept_rxcui = concept.get("rxcui", "")
+                
+                if strength and concept_rxcui:
+                    form = _extract_form(name)
+                    strength_key = f"{strength}|{form}"
+                    
+                    if strength_key not in seen_strengths:
+                        seen_strengths.add(strength_key)
+                        
+                        ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                        
+                        strengths.append({
+                            "strength": strength,
+                            "form": form,
+                            "name": name,
+                            "rxcui": concept_rxcui,
+                            "ndc": ndc
+                        })
+        
+        print(f"DEBUG: Found {len(strengths)} strengths via related endpoint")
+        return strengths[:20] if strengths else []
+    except Exception as e:
+        print(f"DEBUG: Exception in _get_strengths_from_related: {e}")
         return []
 
 
