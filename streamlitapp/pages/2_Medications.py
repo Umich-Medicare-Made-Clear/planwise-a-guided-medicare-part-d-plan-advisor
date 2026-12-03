@@ -187,7 +187,6 @@ else:
                     })
                     st.session_state.available_strengths = []
                     st.session_state.search_results = []
-                    st.session_state.search_query_input = ""
                     st.rerun()
 
     with list_col:
