@@ -195,7 +195,10 @@ else:
                     
                     if selected_drug:
                         med_dict["rxcui"] = selected_drug.get("rxcui", "")
-                        med_dict["ndc"] = selected_drug.get("ndc", "")
+                    
+                    if selected_strength_obj:
+                        med_dict["rxcui"] = selected_strength_obj.get("rxcui", "")
+                        med_dict["ndc"] = selected_strength_obj.get("ndc", "")
                     
                     st.session_state.medications.append(med_dict)
                     st.session_state.available_strengths = []
@@ -230,6 +233,15 @@ else:
 
                     st.caption(f"{med['dosage']} · {med['frequency']}")
                     st.caption(f"{quantity_display} · {med['days_supply']}")
+                    
+                    if med.get("rxcui") or med.get("ndc"):
+                        with st.expander("Drug identifiers", expanded=False):
+                            if med.get("rxcui"):
+                                st.caption(f"**RXCUI:** {med['rxcui']}")
+                            if med.get("ndc"):
+                                st.caption(f"**NDC:** {med['ndc']}")
+                            if not med.get("ndc"):
+                                st.caption("⚠️ NDC not available for this strength")
 
         else:
             st.info("Your added medications will appear here.")

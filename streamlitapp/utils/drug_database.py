@@ -78,8 +78,32 @@ def _extract_generic_name(full_name: str) -> str:
     return base.strip()
 
 
+def _fetch_ndc_for_rxcui(rxcui: str) -> str:
+    """Fetch NDC code for a specific RXCUI."""
+    if not rxcui:
+        return ""
+    
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/ndcs.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        if "ndcList" in data and "ndc" in data["ndcList"] and data["ndcList"]["ndc"]:
+            ndcs = data["ndcList"]["ndc"]
+            if isinstance(ndcs, list):
+                return ndcs[0]
+            return ndcs
+        
+        return ""
+    except Exception:
+        return ""
+
+
 def get_strengths_for_drug(rxcui: str) -> List[dict]:
-    """Get all available strengths for a drug using its RXCUI."""
+    """Get all available strengths for a drug using its RXCUI. Includes RXCUI and NDC."""
     if not rxcui:
         return []
     
@@ -105,18 +129,23 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
             for concept in group["concept"]:
                 name = concept.get("name", "")
                 strength = _extract_strength(name)
+                concept_rxcui = concept.get("rxcui", "")
                 
-                if strength:
+                if strength and concept_rxcui:
                     form = _extract_form(name)
                     strength_key = f"{strength}|{form}"
                     
                     if strength_key not in seen_strengths:
                         seen_strengths.add(strength_key)
+                        
+                        ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                        
                         strengths.append({
                             "strength": strength,
                             "form": form,
                             "name": name,
-                            "rxcui": concept.get("rxcui", "")
+                            "rxcui": concept_rxcui,
+                            "ndc": ndc
                         })
         
         return strengths[:20] if strengths else []
