@@ -205,8 +205,10 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
                     name = prop.get("name", "")
                     prop_rxcui = prop.get("rxcui", "")
                     
-                    # Only include items with # (actual dosages like "10 MG")
-                    if prop_rxcui and name not in seen and "#" in name:
+                    # Only include items with a number (actual dosages like "10 MG")
+                    has_number = any(char.isdigit() for char in name)
+                    
+                    if prop_rxcui and name not in seen and has_number:
                         seen.add(name)
                         ndc = _fetch_ndc_for_rxcui(prop_rxcui)
                         
