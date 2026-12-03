@@ -185,6 +185,7 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         return []
     
     try:
+        # Try allrelated endpoint first
         response = requests.get(
             f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelated.json",
             timeout=5
@@ -192,40 +193,96 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         response.raise_for_status()
         data = response.json()
         
-        print(f"DEBUG: allrelated for {rxcui}: {data}")
+        print(f"DEBUG: allrelated response: {data}")
         
         strengths = []
         
-        if "allRelatedGroup" not in data or "conceptGroup" not in data["allRelatedGroup"]:
-            return _get_strengths_related(rxcui)
-        
-        seen = set()
-        
-        for group in data["allRelatedGroup"]["conceptGroup"]:
-            if "concept" not in group:
-                continue
+        if "allRelatedGroup" in data and "conceptGroup" in data["allRelatedGroup"]:
+            seen = set()
             
-            for concept in group["concept"]:
-                name = concept.get("name", "")
-                concept_rxcui = concept.get("rxcui", "")
+            for group in data["allRelatedGroup"]["conceptGroup"]:
+                if "concept" not in group:
+                    continue
                 
-                if concept_rxcui and name not in seen:
-                    seen.add(name)
-                    ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                for concept in group["concept"]:
+                    name = concept.get("name", "")
+                    concept_rxcui = concept.get("rxcui", "")
                     
-                    strengths.append({
-                        "strength": name,
-                        "form": "",
-                        "name": name,
-                        "rxcui": concept_rxcui,
-                        "ndc": ndc
-                    })
+                    if concept_rxcui and name not in seen:
+                        seen.add(name)
+                        ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                        
+                        strengths.append({
+                            "strength": name,
+                            "form": "",
+                            "name": name,
+                            "rxcui": concept_rxcui,
+                            "ndc": ndc
+                        })
+            
+            print(f"DEBUG: Found {len(strengths)} strengths via allrelated")
+            if strengths:
+                return strengths[:20]
         
-        print(f"DEBUG: Found {len(strengths)} strengths for {rxcui}")
-        return strengths[:20] if strengths else []
+        # Fallback: try properties to get component info
+        print(f"DEBUG: allrelated empty, trying properties endpoint")
+        return _get_strengths_from_properties(rxcui)
         
     except Exception as e:
-        print(f"Error getting strengths: {e}")
+        print(f"DEBUG: Error in allrelated: {e}")
+        return _get_strengths_from_properties(rxcui)
+
+
+def _get_strengths_from_properties(rxcui: str) -> List[dict]:
+    """Get strength info from properties endpoint."""
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/properties.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        print(f"DEBUG: properties response: {data}")
+        
+        # If this is a semantic branded drug, get its components
+        if "properties" in data:
+            props = data["properties"]
+            print(f"DEBUG: properties: {props}")
+        
+        # Try getting ingredients
+        return _get_strengths_from_ingredients(rxcui)
+        
+    except Exception as e:
+        print(f"DEBUG: Error in properties: {e}")
+        return _get_strengths_from_ingredients(rxcui)
+
+
+def _get_strengths_from_ingredients(rxcui: str) -> List[dict]:
+    """Get strengths by fetching ingredients and their strengths."""
+    try:
+        response = requests.get(
+            f"{RXNORM_API_BASE}/rxcui/{rxcui}/ingredients.json",
+            timeout=5
+        )
+        response.raise_for_status()
+        data = response.json()
+        
+        print(f"DEBUG: ingredients response: {data}")
+        
+        strengths = []
+        
+        if "rxcuiStatus" in data:
+            status = data["rxcuiStatus"]
+            if "minConceptRxcui" in status:
+                min_rxcui = status["minConceptRxcui"]
+                print(f"DEBUG: Got minConceptRxcui: {min_rxcui}, trying related for it")
+                return _get_strengths_related(min_rxcui)
+        
+        return _get_strengths_related(rxcui)
+        
+    except Exception as e:
+        print(f"DEBUG: Error in ingredients: {e}")
         return _get_strengths_related(rxcui)
 
 
