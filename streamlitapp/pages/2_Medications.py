@@ -19,8 +19,8 @@ if "medications" not in st.session_state:
 if "no_medications" not in st.session_state:
     st.session_state.no_medications = False
 
-if "drug_search_query" not in st.session_state:
-    st.session_state.drug_search_query = ""
+if "search_query_input" not in st.session_state:
+    st.session_state.search_query_input = ""
 
 if "selected_drug_info" not in st.session_state:
     st.session_state.selected_drug_info = None
@@ -34,7 +34,7 @@ if "search_results" not in st.session_state:
 
 def on_search_change():
     """Called whenever the search input changes"""
-    query = st.session_state.drug_search_query
+    query = st.session_state.search_query_input
     
     if query and len(query.strip()) >= 2:
         results = search_drugs_cached(query, limit=5)
@@ -61,12 +61,12 @@ else:
             "Search for a medication",
             placeholder="e.g., Lisinopril or Lipitor",
             help="Start typing to see medication suggestions",
-            key="drug_search_query",
+            key="search_query_input",
             on_change=on_search_change
         )
         
-        if st.session_state.drug_search_query:
-            st.caption(f"🔍 Searching for: '{st.session_state.drug_search_query}'")
+        if st.session_state.search_query_input:
+            st.caption(f"🔍 Searching for: '{st.session_state.search_query_input}'")
         
         selected_drug = None
         selected_drug_rxcui = None
@@ -101,14 +101,14 @@ else:
                     
                     if available_strengths:
                         st.caption(f"📋 Found {len(available_strengths)} dosage option(s)")
-        elif st.session_state.drug_search_query and len(st.session_state.drug_search_query.strip()) >= 2:
+        elif st.session_state.search_query_input and len(st.session_state.search_query_input.strip()) >= 2:
             st.warning("❌ No medications found. Try a different search term.")
 
         if selected_drug:
             medication_name = selected_drug["generic_name"]
             default_strength = selected_drug.get("strength", "")
         else:
-            medication_name = st.session_state.drug_search_query
+            medication_name = st.session_state.search_query_input
             default_strength = ""
 
         with st.form("medication_form", clear_on_submit=True):
@@ -187,7 +187,7 @@ else:
                     })
                     st.session_state.available_strengths = []
                     st.session_state.search_results = []
-                    st.session_state.drug_search_query = ""
+                    st.session_state.search_query_input = ""
                     st.rerun()
 
     with list_col:
