@@ -185,7 +185,6 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         return []
     
     try:
-        # Try allrelated endpoint first
         response = requests.get(
             f"{RXNORM_API_BASE}/rxcui/{rxcui}/allrelated.json",
             timeout=5
@@ -193,97 +192,38 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
         response.raise_for_status()
         data = response.json()
         
-        print(f"DEBUG: allrelated response: {data}")
-        
         strengths = []
         
         if "allRelatedGroup" in data and "conceptGroup" in data["allRelatedGroup"]:
             seen = set()
             
             for group in data["allRelatedGroup"]["conceptGroup"]:
-                if "concept" not in group:
-                    continue
+                # Use conceptProperties instead of concept
+                props = group.get("conceptProperties", [])
                 
-                for concept in group["concept"]:
-                    name = concept.get("name", "")
-                    concept_rxcui = concept.get("rxcui", "")
+                for prop in props:
+                    name = prop.get("name", "")
+                    prop_rxcui = prop.get("rxcui", "")
                     
-                    if concept_rxcui and name not in seen:
+                    if prop_rxcui and name not in seen:
                         seen.add(name)
-                        ndc = _fetch_ndc_for_rxcui(concept_rxcui)
+                        ndc = _fetch_ndc_for_rxcui(prop_rxcui)
                         
                         strengths.append({
                             "strength": name,
                             "form": "",
                             "name": name,
-                            "rxcui": concept_rxcui,
+                            "rxcui": prop_rxcui,
                             "ndc": ndc
                         })
             
-            print(f"DEBUG: Found {len(strengths)} strengths via allrelated")
-            if strengths:
-                return strengths[:20]
+            return strengths[:20] if strengths else []
         
-        # Fallback: try properties to get component info
-        print(f"DEBUG: allrelated empty, trying properties endpoint")
-        return _get_strengths_from_properties(rxcui)
+        return []
         
     except Exception as e:
-        print(f"DEBUG: Error in allrelated: {e}")
-        return _get_strengths_from_properties(rxcui)
-
-
-def _get_strengths_from_properties(rxcui: str) -> List[dict]:
-    """Get strength info from properties endpoint."""
-    try:
-        response = requests.get(
-            f"{RXNORM_API_BASE}/rxcui/{rxcui}/properties.json",
-            timeout=5
-        )
-        response.raise_for_status()
-        data = response.json()
-        
-        print(f"DEBUG: properties response: {data}")
-        
-        # If this is a semantic branded drug, get its components
-        if "properties" in data:
-            props = data["properties"]
-            print(f"DEBUG: properties: {props}")
-        
-        # Try getting ingredients
-        return _get_strengths_from_ingredients(rxcui)
-        
-    except Exception as e:
-        print(f"DEBUG: Error in properties: {e}")
-        return _get_strengths_from_ingredients(rxcui)
-
-
-def _get_strengths_from_ingredients(rxcui: str) -> List[dict]:
-    """Get strengths by fetching ingredients and their strengths."""
-    try:
-        response = requests.get(
-            f"{RXNORM_API_BASE}/rxcui/{rxcui}/ingredients.json",
-            timeout=5
-        )
-        response.raise_for_status()
-        data = response.json()
-        
-        print(f"DEBUG: ingredients response: {data}")
-        
-        strengths = []
-        
-        if "rxcuiStatus" in data:
-            status = data["rxcuiStatus"]
-            if "minConceptRxcui" in status:
-                min_rxcui = status["minConceptRxcui"]
-                print(f"DEBUG: Got minConceptRxcui: {min_rxcui}, trying related for it")
-                return _get_strengths_related(min_rxcui)
-        
-        return _get_strengths_related(rxcui)
-        
-    except Exception as e:
-        print(f"DEBUG: Error in ingredients: {e}")
-        return _get_strengths_related(rxcui)
+        print(f"Error getting strengths: {e}")
+        return []
 
 
 def _get_strengths_related(rxcui: str) -> List[dict]:
