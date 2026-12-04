@@ -216,20 +216,21 @@ def get_strengths_for_drug(rxcui: str) -> List[dict]:
                         seen.add(name)
                         ndc = _fetch_ndc_for_rxcui(prop_rxcui)
                         
-                        strengths.append({
-                            "strength": name,
-                            "form": "",
-                            "name": name,
-                            "rxcui": prop_rxcui,
-                            "ndc": ndc
-                        })
+                        # Only include if NDC was found
+                        if ndc:
+                            strengths.append({
+                                "strength": name,
+                                "form": "",
+                                "name": name,
+                                "rxcui": prop_rxcui,
+                                "ndc": ndc
+                            })
             
             return strengths[:20] if strengths else []
         
         return []
         
     except Exception as e:
-        print(f"Error getting strengths: {e}")
         return []
 
 
@@ -242,8 +243,6 @@ def _get_strengths_related(rxcui: str) -> List[dict]:
         )
         response.raise_for_status()
         data = response.json()
-        
-        print(f"DEBUG: related for {rxcui}: {data}")
         
         strengths = []
         
@@ -264,19 +263,19 @@ def _get_strengths_related(rxcui: str) -> List[dict]:
                     seen.add(name)
                     ndc = _fetch_ndc_for_rxcui(concept_rxcui)
                     
-                    strengths.append({
-                        "strength": name,
-                        "form": "",
-                        "name": name,
-                        "rxcui": concept_rxcui,
-                        "ndc": ndc
-                    })
+                    # Only include if NDC was found
+                    if ndc:
+                        strengths.append({
+                            "strength": name,
+                            "form": "",
+                            "name": name,
+                            "rxcui": concept_rxcui,
+                            "ndc": ndc
+                        })
         
-        print(f"DEBUG: Found {len(strengths)} strengths via related")
         return strengths[:20] if strengths else []
         
-    except Exception as e:
-        print(f"Error in _get_strengths_related: {e}")
+    except Exception:
         return []
 
 
