@@ -94,8 +94,6 @@ else:
                     available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
                     st.session_state.available_strengths = available_strengths
                     
-                    st.write(f"DEBUG: RXCUI={selected_drug_rxcui}, Strengths returned: {len(available_strengths)}")
-                    
                     if available_strengths:
                         st.caption(f"📋 Select dosage ({len(available_strengths)} option(s)):")
                         
@@ -130,60 +128,49 @@ else:
             medication_name = ""
             default_strength = ""
 
-        with st.form("medication_form", clear_on_submit=True):
+        # Only show the form if both medication and strength are selected
+        if selected_drug and selected_strength_obj:
+            with st.form("medication_form", clear_on_submit=True):
+                st.subheader("Prescription details")
 
-            if selected_strength_obj:
                 dosage = selected_strength_obj.get("strength", "")
                 st.info(f"💊 **Dosage:** {dosage}")
-            else:
-                st.write("**Strength / dosage:**")
-                dosage = st.text_input(
-                    "Enter strength or dosage",
-                    placeholder="e.g., 10 mg",
-                    value=default_strength,
-                    help="Enter the dosage for this medication"
+
+                frequency = st.selectbox(
+                    "How often do you take it?",
+                    [
+                        "Once daily",
+                        "Twice daily",
+                        "Three times daily",
+                        "Four times daily",
+                        "As needed",
+                        "Other"
+                    ]
                 )
 
-            frequency = st.selectbox(
-                "How often do you take it?",
-                [
-                    "Once daily",
-                    "Twice daily",
-                    "Three times daily",
-                    "Four times daily",
-                    "As needed",
-                    "Other"
-                ]
-            )
+                quantity = st.number_input(
+                    "Quantity per refill",
+                    min_value=0,
+                    step=1,
+                    value=30
+                )
 
-            quantity = st.number_input(
-                "Quantity per refill",
-                min_value=0,
-                step=1,
-                value=30
-            )
+                quantity_unit = st.selectbox(
+                    "Quantity unit",
+                    ["tablets", "capsules", "mL", "inhalers", "patches", "other"]
+                )
 
-            quantity_unit = st.selectbox(
-                "Quantity unit",
-                ["tablets", "capsules", "mL", "inhalers", "patches", "other"]
-            )
+                days_supply = st.selectbox(
+                    "How many days does each refill typically last?",
+                    ["30 days", "60 days", "90 days", "Other"]
+                )
 
-            days_supply = st.selectbox(
-                "How many days does each refill typically last?",
-                ["30 days", "60 days", "90 days", "Other"]
-            )
+                submitted = st.form_submit_button(
+                    "Add medication",
+                    use_container_width=True
+                )
 
-            submitted = st.form_submit_button(
-                "Add medication",
-                use_container_width=True
-            )
-
-            if submitted:
-                if not medication_name.strip():
-                    st.error("Please enter a medication name.")
-                elif not dosage.strip():
-                    st.error("Please enter the medication strength or dosage.")
-                else:
+                if submitted:
                     med_dict = {
                         "name": medication_name.strip(),
                         "dosage": dosage.strip(),
