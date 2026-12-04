@@ -91,8 +91,9 @@ else:
                 selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
                 
                 if selected_drug_rxcui:
-                    available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
-                    st.session_state.available_strengths = available_strengths
+                    with st.spinner("Loading dosage options..."):
+                        available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
+                        st.session_state.available_strengths = available_strengths
                     
                     if available_strengths:
                         st.caption(f"📋 Select dosage ({len(available_strengths)} option(s)):")
@@ -102,6 +103,8 @@ else:
                             display = f"{s['strength']}"
                             if s.get('form'):
                                 display += f" ({s['form']})"
+                            if s.get('ndc'):
+                                display += f" [NDC: {s['ndc']}]"
                             strength_displays.append(display)
                         
                         selected_strength_display = st.selectbox(

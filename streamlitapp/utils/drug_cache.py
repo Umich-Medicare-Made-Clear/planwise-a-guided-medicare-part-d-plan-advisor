@@ -5,9 +5,13 @@ import os
 from typing import List, Optional
 import tempfile
 import zipfile
+from functools import lru_cache
 
 DB_PATH = "/tmp/rxnorm.db"
 RXNORM_API_BASE = "https://rxnav.nlm.nih.gov/REST"
+
+# Cache for NDC lookups to avoid repeated API calls
+_ndc_cache = {}
 
 
 def init_db():
@@ -277,26 +281,47 @@ def _get_strengths_related(rxcui: str) -> List[dict]:
 
 
 def _fetch_ndc_for_rxcui(rxcui: str) -> str:
-    """Fetch NDC code for a specific RXCUI."""
+    """Fetch NDC code for a specific RXCUI with caching."""
     if not rxcui:
         return ""
     
+    # Check cache first
+    if rxcui in _ndc_cache:
+        return _ndc_cache[rxcui]
+    
     try:
+        # Try /ndcs.json endpoint first
         response = requests.get(
             f"{RXNORM_API_BASE}/rxcui/{rxcui}/ndcs.json",
-            timeout=5
+            timeout=10
         )
         response.raise_for_status()
         data = response.json()
         
+        ndc = ""
         if "ndcList" in data and "ndc" in data["ndcList"] and data["ndcList"]["ndc"]:
             ndcs = data["ndcList"]["ndc"]
-            if isinstance(ndcs, list):
-                return ndcs[0]
-            return ndcs
+            if isinstance(ndcs, list) and len(ndcs) > 0:
+                ndc = ndcs[0]
+                print(f"DEBUG: Got NDC '{ndc}' for RXCUI {rxcui}")
+            elif isinstance(ndcs, str):
+                ndc = ndcs
+                print(f"DEBUG: Got NDC '{ndc}' for RXCUI {rxcui}")
+        else:
+            print(f"DEBUG: No NDC found in ndcList for RXCUI {rxcui}")
         
+        # Cache the result
+        _ndc_cache[rxcui] = ndc
+        return ndc
+        
+    except requests.exceptions.RequestException as e:
+        print(f"WARNING: Error fetching NDC for RXCUI {rxcui}: {e}")
+        # Cache empty result to avoid repeated failed requests
+        _ndc_cache[rxcui] = ""
         return ""
-    except Exception:
+    except Exception as e:
+        print(f"WARNING: Unexpected error fetching NDC for RXCUI {rxcui}: {e}")
+        _ndc_cache[rxcui] = ""
         return ""
 
 
