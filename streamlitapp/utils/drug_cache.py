@@ -287,56 +287,32 @@ def _fetch_ndc_for_rxcui(rxcui: str) -> str:
     
     # Check cache first
     if rxcui in _ndc_cache:
-        cached = _ndc_cache[rxcui]
-        if cached:
-            print(f"DEBUG NDC: Cache hit for RXCUI {rxcui}: {cached}")
-        return cached
+        return _ndc_cache[rxcui]
     
     try:
-        print(f"DEBUG NDC: Fetching NDC for RXCUI {rxcui}...")
-        
         # Try /ndcs.json endpoint
         url = f"{RXNORM_API_BASE}/rxcui/{rxcui}/ndcs.json"
-        print(f"DEBUG NDC: Calling {url}")
         
         response = requests.get(url, timeout=10)
         response.raise_for_status()
         data = response.json()
         
-        print(f"DEBUG NDC: Response keys: {data.keys()}")
-        print(f"DEBUG NDC: Full response: {data}")
-        
         ndc = ""
-        if "ndcList" in data:
-            print(f"DEBUG NDC: Found ndcList: {data['ndcList']}")
-            if "ndc" in data["ndcList"] and data["ndcList"]["ndc"]:
-                ndcs = data["ndcList"]["ndc"]
-                print(f"DEBUG NDC: NDC value: {ndcs}, type: {type(ndcs)}")
-                if isinstance(ndcs, list) and len(ndcs) > 0:
-                    ndc = ndcs[0]
-                    print(f"DEBUG NDC: Extracted NDC from list: {ndc}")
-                elif isinstance(ndcs, str):
-                    ndc = ndcs
-                    print(f"DEBUG NDC: Extracted NDC string: {ndc}")
-            else:
-                print(f"DEBUG NDC: ndcList has no 'ndc' key or is empty")
-        else:
-            print(f"DEBUG NDC: No ndcList found in response")
+        
+        # Look for ndcGroup.ndcList.ndc structure
+        if "ndcGroup" in data and "ndcList" in data["ndcGroup"] and "ndc" in data["ndcGroup"]["ndcList"]:
+            ndcs = data["ndcGroup"]["ndcList"]["ndc"]
+            if isinstance(ndcs, list) and len(ndcs) > 0:
+                ndc = ndcs[0]
+            elif isinstance(ndcs, str):
+                ndc = ndcs
         
         # Cache the result
         _ndc_cache[rxcui] = ndc
-        print(f"DEBUG NDC: Final result for RXCUI {rxcui}: '{ndc}'")
         return ndc
         
-    except requests.exceptions.RequestException as e:
-        print(f"ERROR NDC: Request error for RXCUI {rxcui}: {e}")
-        # Cache empty result to avoid repeated failed requests
-        _ndc_cache[rxcui] = ""
-        return ""
     except Exception as e:
-        print(f"ERROR NDC: Unexpected error for RXCUI {rxcui}: {e}")
-        import traceback
-        traceback.print_exc()
+        # Cache empty result to avoid repeated failed requests
         _ndc_cache[rxcui] = ""
         return ""
 
