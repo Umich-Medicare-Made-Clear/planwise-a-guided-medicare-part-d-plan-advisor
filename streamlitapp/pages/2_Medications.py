@@ -98,6 +98,11 @@ else:
                     if available_strengths:
                         st.caption(f"📋 Select dosage ({len(available_strengths)} option(s)):")
                         
+                        # Debug: Show what was fetched
+                        st.write("DEBUG: Available strengths data:")
+                        for i, s in enumerate(available_strengths):
+                            st.write(f"  {i}: name={s.get('name')}, rxcui={s.get('rxcui')}, ndc={s.get('ndc')}")
+                        
                         strength_displays = []
                         for s in available_strengths:
                             display = f"{s['strength']}"
@@ -105,6 +110,8 @@ else:
                                 display += f" ({s['form']})"
                             if s.get('ndc'):
                                 display += f" [NDC: {s['ndc']}]"
+                            else:
+                                display += " [NDC: fetching...]"
                             strength_displays.append(display)
                         
                         selected_strength_display = st.selectbox(
