@@ -4,13 +4,13 @@ import streamlit as st
 st.title("What matters most to you?")
 st.write(
     "A few more questions will help us understand what you value "
-    "when choosing a prescription drug plan."
+    "when having a prescription drug plan explained to you."
 )
 
 st.divider()
 
 # Explanation Preference
-st.subheader("Your cost preferences")
+st.subheader("Your explanation preferences")
 
 exp_preference = st.radio(
     "Which would you prioritize when having plans explained to you?",
