@@ -2,7 +2,6 @@
 import streamlit as st
 
 from utils.pharmacy_directory import (
-    UPDATE_NOTICE,
     load_pharmacies,
     pharmacy_label,
     pharmacy_location_record,
