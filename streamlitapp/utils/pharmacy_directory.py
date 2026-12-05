@@ -5,11 +5,10 @@ import streamlit as st
 
 CSV_PATH = Path(__file__).resolve().parents[1] / "pharmacy_directory.csv"
 
-UPDATE_NOTICE = (
-    "The pharmacy list comes from a static file "
-    "(streamlitapp/pharmacy_directory.csv). Any changes to the pharmacy "
-    "directory require an updated file."
-)
+# NOTICE
+# The pharmacy list comes from a static file 
+# (streamlitapp/pharmacy_directory.csv). Any changes to the pharmacy 
+# directory require an updated file.
 
 
 @st.cache_data(show_spinner=False)
