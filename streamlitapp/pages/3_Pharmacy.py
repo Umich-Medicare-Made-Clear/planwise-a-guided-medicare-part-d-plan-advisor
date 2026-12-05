@@ -42,7 +42,6 @@ if not no_preference:
             placeholder="Type a pharmacy name, address, or city",
         )
         pharmacy = selected_pharmacy["name"] if selected_pharmacy else ""
-        st.caption(UPDATE_NOTICE)
     else:
         pharmacy = st.text_input(
             "Pharmacy name",
