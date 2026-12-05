@@ -26,7 +26,7 @@ APP = ROOT / "app" / "app.py"
 # Data release. When publishing a new one, update all three values (see README).
 RELEASE_TAG = "data-v1"
 RELEASE_ASSET = "planwise_data_v1.zip"
-RELEASE_SHA256 = "10a101afb499b28abbec05e3ca73794896c0669255c1992e7db288bf250d8b48"
+RELEASE_SHA256 = "a85a22ce2aeef8893c1d4900b118d6909edd7ce7194b9dd878a426b959fd9216"
 RELEASE_URL = (
     "https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor"
     f"/releases/download/{RELEASE_TAG}/{RELEASE_ASSET}"
