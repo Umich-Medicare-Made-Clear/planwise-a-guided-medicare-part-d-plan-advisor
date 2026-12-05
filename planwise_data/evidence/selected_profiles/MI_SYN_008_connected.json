@@ -1,0 +1,45 @@
+{
+  "profile_id": "MI_SYN_008",
+  "tier1": {
+    "lives_in_michigan": "Yes",
+    "zip_code": "49503",
+    "medications": [
+      {
+        "medication_name": "levothyroxine sodium 0.025 MG Oral Tablet [Synthroid]",
+        "rxcui": "966158",
+        "ndc": "00074434190",
+        "strength": "0.025 mg",
+        "dosage_form": "Oral Tablet",
+        "quantity_per_fill": 30.0,
+        "days_supply": 30,
+        "assume_year_round_use": true
+      }
+    ],
+    "pharmacy_location": {
+      "location_id": "101649723263",
+      "pharmacy_number": "101649723263",
+      "npi": "1649723263",
+      "organization_name": "WALGREEN CO",
+      "address": "555 MICHIGAN ST NE STE 100",
+      "city": "GRAND RAPIDS",
+      "state": "MI",
+      "zip_code": "49503",
+      "source_network_zip": "49503",
+      "location_name": "WALGREEN CO \u2014 555 MICHIGAN ST NE STE 100, GRAND RAPIDS, MI 49503",
+      "verified_aliases": [
+        "WALGREENS SPECIALTY PHARMACY #16475"
+      ],
+      "source_url": "https://npiregistry.cms.hhs.gov/api/?organization_name=%2AWALGREEN%2A&city=GRAND+RAPIDS&state=MI&postal_code=49503&version=2.1&limit=200",
+      "retrieved_utc": "2026-11-28T15:22:11.889385+00:00"
+    },
+    "extra_help_status": "No",
+    "first_time_part_d": "No"
+  },
+  "tier2": {
+    "consider_another_retail_pharmacy": "No"
+  },
+  "tier3": {
+    "explanation_focus": "Balanced overview"
+  },
+  "development_note": "Source-verified pharmacy identifier correction; original profile retained. Not held-out evaluation."
+}

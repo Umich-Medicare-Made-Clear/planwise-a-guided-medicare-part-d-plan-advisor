@@ -1,0 +1,94 @@
+{
+  "method": "Separately derived arithmetic under existing documented assumptions; not external clinical/benefit validation",
+  "checks": [
+    {
+      "case": "one_medication_30_days",
+      "plan": "S4802/084/000 Wellcare Classic",
+      "source_inputs": [
+        {
+          "ndc": "60505257908",
+          "unit_cost": "0.147600",
+          "quantity": 30,
+          "fee": "0.000000",
+          "floor": "0.000000",
+          "price_per_fill": "4.43",
+          "purchases": 13
+        }
+      ],
+      "expected_annual_premium": "0.000000",
+      "expected_medication_cost": "57.59",
+      "expected_annual_total": "57.590000",
+      "calculated_annual_total": "57.59",
+      "pass": true,
+      "reason": "All modeled drug spending is below the single plan deductible; member pays that spending plus annual premiums."
+    },
+    {
+      "case": "two_medications_shared_deductible",
+      "plan": "S4802/084/000 Wellcare Classic",
+      "source_inputs": [
+        {
+          "ndc": "60505257908",
+          "unit_cost": "0.147600",
+          "quantity": 30,
+          "fee": "0.000000",
+          "floor": "0.000000",
+          "price_per_fill": "4.43",
+          "purchases": 13
+        },
+        {
+          "ndc": "68180098003",
+          "unit_cost": "0.073000",
+          "quantity": 30,
+          "fee": "0.000000",
+          "floor": "0.000000",
+          "price_per_fill": "2.19",
+          "purchases": 13
+        }
+      ],
+      "expected_annual_premium": "0.000000",
+      "expected_medication_cost": "86.06",
+      "expected_annual_total": "86.060000",
+      "calculated_annual_total": "86.06",
+      "pass": true,
+      "reason": "All modeled drug spending is below the single plan deductible; member pays that spending plus annual premiums."
+    },
+    {
+      "case": "two_medications_90_days",
+      "plan": "S4802/084/000 Wellcare Classic",
+      "source_inputs": [
+        {
+          "ndc": "60505257908",
+          "unit_cost": "0.173600",
+          "quantity": 90,
+          "fee": "0.000000",
+          "floor": "0.000000",
+          "price_per_fill": "15.62",
+          "purchases": 5
+        },
+        {
+          "ndc": "68180098003",
+          "unit_cost": "0.077200",
+          "quantity": 90,
+          "fee": "0.000000",
+          "floor": "0.000000",
+          "price_per_fill": "6.95",
+          "purchases": 5
+        }
+      ],
+      "expected_annual_premium": "0.000000",
+      "expected_medication_cost": "112.85",
+      "expected_annual_total": "112.850000",
+      "calculated_annual_total": "112.85",
+      "pass": true,
+      "reason": "All modeled drug spending is below the single plan deductible; member pays that spending plus annual premiums."
+    },
+    {
+      "case": "hypothetical_shared_deductible_boundary",
+      "expected_annual_total": "196.25",
+      "calculated_annual_total": "196.25",
+      "pass": true,
+      "reason": "13 \u00d7 2 \u00d7 $10 = $260; $15 + 25% \u00d7 ($260 \u2212 $15) + 12 \u00d7 $10 = $196.25. Synthetic arithmetic fixture, not a CMS plan."
+    }
+  ],
+  "external_validation": false
+}

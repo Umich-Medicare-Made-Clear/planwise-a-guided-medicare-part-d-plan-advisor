@@ -1,0 +1,327 @@
+{
+  "plan_year": 2026,
+  "source_release": "Q3 2026",
+  "schedule": "2026-01-01 then each medication\u2019s selected 30/60/90-day interval through 2026-12-31; 13/7/5 full fills respectively",
+  "validation": "Prototype: internal arithmetic checks; not independently validated against Plan Finder",
+  "assumptions": [
+    "Synthetic profile; no Extra Help or other payer contributions",
+    "In-area retail pharmacy; unchanged medications, prices and enrollment all year",
+    "Price proxy = max(unit cost \u00d7 quantity + supported dispensing fee, pharmacy floor price)",
+    "All simultaneous fills processed in National Drug Code order",
+    "No drug substitution, mail order, income surcharges or late-enrollment penalties",
+    "Annual premium is separate from drug spending and deductible payments",
+    "No plan ranking or recommendation is produced"
+  ],
+  "preferences": {
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    }
+  },
+  "normalized_intake": {
+    "profile_id": "MI_SYN_026",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48326",
+      "medications": [
+        {
+          "medication_name": "metoprolol tartrate 25 MG Oral Tablet",
+          "rxcui": "866924",
+          "ndc": "00378001805",
+          "strength": "25 mg",
+          "dosage_form": "Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "dapagliflozin 5 MG Oral Tablet [Farxiga]",
+          "rxcui": "1486981",
+          "ndc": "00310620530",
+          "strength": "5 mg",
+          "dosage_form": "Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101639576135",
+        "pharmacy_number": "101639576135",
+        "npi": "1639576135",
+        "organization_name": "SHOME PLLC",
+        "address": "3089 E WALTON BLVD",
+        "city": "AUBURN HILLS",
+        "state": "MI",
+        "zip_code": "48326",
+        "source_network_zip": "48326",
+        "location_name": "SHOME PLLC \u2014 3089 E WALTON BLVD, AUBURN HILLS, MI 48326",
+        "verified_aliases": [
+          "AUBURN HILLS PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?organization_name=%2AAUBURN%2A&city=AUBURN+HILLS&state=MI&postal_code=48326&version=2.1&limit=200",
+        "retrieved_utc": "2026-11-28T15:22:12.008588+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "development_note": "Source-verified pharmacy identifier correction; original profile retained. Not held-out evaluation."
+  },
+  "status": "completed",
+  "plans": [
+    {
+      "contract_id": "S4802",
+      "plan_id": "084",
+      "segment_id": "000",
+      "plan_name": "Wellcare Classic (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "0.00",
+      "warnings": [],
+      "unavailable_reasons": [
+        "Medication lacks unique formulary/30-day price match: 00310620530"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "missing_or_ambiguous_drug_price"
+      ]
+    },
+    {
+      "contract_id": "S4802",
+      "plan_id": "148",
+      "segment_id": "000",
+      "plan_name": "Wellcare Value Script (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "0.00",
+      "warnings": [],
+      "unavailable_reasons": [
+        "Medication lacks unique formulary/30-day price match: 00310620530"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "missing_or_ambiguous_drug_price"
+      ]
+    },
+    {
+      "contract_id": "S5584",
+      "plan_id": "001",
+      "segment_id": "000",
+      "plan_name": "Prescription Blue Select (PDP)",
+      "premium": "78.400000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "940.80",
+      "warnings": [],
+      "unavailable_reasons": [
+        "Medication lacks unique formulary/30-day price match: 00310620530"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "missing_or_ambiguous_drug_price"
+      ]
+    },
+    {
+      "contract_id": "S5584",
+      "plan_id": "002",
+      "segment_id": "000",
+      "plan_name": "Prescription Blue Premium (PDP)",
+      "premium": "106.700000",
+      "deductible": "0.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "1280.40",
+      "warnings": [],
+      "unavailable_reasons": [
+        "Medication lacks unique formulary/30-day price match: 00310620530"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "missing_or_ambiguous_drug_price"
+      ]
+    },
+    {
+      "contract_id": "S5601",
+      "plan_id": "026",
+      "segment_id": "000",
+      "plan_name": "SilverScript Choice (PDP)",
+      "premium": "78.300000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "939.60",
+      "warnings": [],
+      "unavailable_reasons": [
+        "selected_drug_rules_unresolved: negotiated selected-drug rules require separate review"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "selected_drug_rules_unresolved"
+      ]
+    },
+    {
+      "contract_id": "S5617",
+      "plan_id": "221",
+      "segment_id": "000",
+      "plan_name": "HealthSpring Assurance Rx (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "0.00",
+      "warnings": [],
+      "unavailable_reasons": [
+        "selected_drug_rules_unresolved: negotiated selected-drug rules require separate review"
+      ],
+      "pharmacy_status": "preferred",
+      "issue_codes": [
+        "selected_drug_rules_unresolved"
+      ]
+    },
+    {
+      "contract_id": "S5617",
+      "plan_id": "363",
+      "segment_id": "000",
+      "plan_name": "HealthSpring Extra Rx (PDP)",
+      "premium": "50.400000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "604.80",
+      "warnings": [],
+      "unavailable_reasons": [
+        "selected_drug_rules_unresolved: negotiated selected-drug rules require separate review"
+      ],
+      "pharmacy_status": "preferred",
+      "issue_codes": [
+        "selected_drug_rules_unresolved"
+      ]
+    },
+    {
+      "contract_id": "S5884",
+      "plan_id": "136",
+      "segment_id": "000",
+      "plan_name": "Humana Basic Rx Plan (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "0.00",
+      "warnings": [],
+      "unavailable_reasons": [
+        "selected_drug_rules_unresolved: negotiated selected-drug rules require separate review"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "selected_drug_rules_unresolved"
+      ]
+    },
+    {
+      "contract_id": "S5884",
+      "plan_id": "159",
+      "segment_id": "000",
+      "plan_name": "Humana Premier Rx Plan (PDP)",
+      "premium": "98.100000",
+      "deductible": "0.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "1177.20",
+      "warnings": [],
+      "unavailable_reasons": [
+        "selected_drug_rules_unresolved: negotiated selected-drug rules require separate review"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "selected_drug_rules_unresolved"
+      ]
+    },
+    {
+      "contract_id": "S5884",
+      "plan_id": "192",
+      "segment_id": "000",
+      "plan_name": "Humana Value Rx Plan (PDP)",
+      "premium": "0.000000",
+      "deductible": "601.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "0.00",
+      "warnings": [],
+      "unavailable_reasons": [
+        "selected_drug_rules_unresolved: negotiated selected-drug rules require separate review"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "selected_drug_rules_unresolved"
+      ]
+    },
+    {
+      "contract_id": "S5921",
+      "plan_id": "358",
+      "segment_id": "000",
+      "plan_name": "AARP Medicare Rx Saver from UHC (PDP)",
+      "premium": "14.100000",
+      "deductible": "615.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "169.20",
+      "warnings": [],
+      "unavailable_reasons": [
+        "Medication lacks unique formulary/30-day price match: 00310620530"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "missing_or_ambiguous_drug_price"
+      ]
+    },
+    {
+      "contract_id": "S5921",
+      "plan_id": "394",
+      "segment_id": "000",
+      "plan_name": "AARP Medicare Rx Preferred from UHC (PDP)",
+      "premium": "78.300000",
+      "deductible": "130.000000",
+      "status": "estimate_unavailable",
+      "annual_total": null,
+      "annual_medication_cost": null,
+      "annual_premium": "939.60",
+      "warnings": [],
+      "unavailable_reasons": [
+        "Medication lacks unique formulary/30-day price match: 00310620530"
+      ],
+      "pharmacy_status": "standard",
+      "issue_codes": [
+        "missing_or_ambiguous_drug_price"
+      ]
+    }
+  ],
+  "coverage_summary": {
+    "plans_considered": 12,
+    "plans_estimated": 0,
+    "plans_unavailable": 12,
+    "complete_comparison": false
+  }
+}

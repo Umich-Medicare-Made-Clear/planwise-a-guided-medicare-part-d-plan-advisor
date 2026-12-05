@@ -1,0 +1,124 @@
+{
+  "empty": {
+    "status": "unmatched",
+    "reason": "Medication entry is empty",
+    "candidates": []
+  },
+  "unknown": {
+    "status": "unmatched",
+    "reason": "Select exact strength, form and brand from candidates; no automatic substitution",
+    "candidates": []
+  },
+  "ambiguous": {
+    "status": "needs_clarification",
+    "reason": "Select exact strength, form and brand from candidates; no automatic substitution",
+    "candidates": [
+      {
+        "rxcui": "597987",
+        "name": "amlodipine 10 MG / atorvastatin 10 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597967",
+        "name": "amlodipine 10 MG / atorvastatin 20 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597990",
+        "name": "amlodipine 10 MG / atorvastatin 40 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "404013",
+        "name": "amlodipine 10 MG / atorvastatin 80 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597971",
+        "name": "amlodipine 2.5 MG / atorvastatin 10 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597974",
+        "name": "amlodipine 2.5 MG / atorvastatin 20 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597993",
+        "name": "amlodipine 2.5 MG / atorvastatin 40 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597977",
+        "name": "amlodipine 5 MG / atorvastatin 10 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597980",
+        "name": "amlodipine 5 MG / atorvastatin 20 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "597984",
+        "name": "amlodipine 5 MG / atorvastatin 40 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "404011",
+        "name": "amlodipine 5 MG / atorvastatin 80 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "617312",
+        "name": "atorvastatin 10 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "617310",
+        "name": "atorvastatin 20 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "617311",
+        "name": "atorvastatin 40 MG Oral Tablet",
+        "tty": "SCD"
+      },
+      {
+        "rxcui": "259255",
+        "name": "atorvastatin 80 MG Oral Tablet",
+        "tty": "SCD"
+      }
+    ]
+  },
+  "exact_ndc": {
+    "status": "matched",
+    "candidates": [
+      {
+        "rxcui": "314076",
+        "name": "lisinopril 10 MG Oral Tablet",
+        "tty": "SCD"
+      }
+    ],
+    "ndc_candidates": [
+      "68180098003"
+    ]
+  },
+  "invalid_ndc": {
+    "status": "needs_clarification",
+    "reason": "Provide an unambiguous 11-digit CMS NDC",
+    "candidates": []
+  },
+  "exact_name": {
+    "status": "matched",
+    "candidates": [
+      {
+        "rxcui": "314076",
+        "name": "lisinopril 10 MG Oral Tablet",
+        "tty": "SCD"
+      }
+    ],
+    "ndc_candidates": [
+      "68180098003"
+    ]
+  }
+}

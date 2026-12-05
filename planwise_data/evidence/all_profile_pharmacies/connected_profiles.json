@@ -1,0 +1,1874 @@
+[
+  {
+    "profile_id": "MI_SYN_001",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48104",
+      "medications": [
+        {
+          "medication_name": "Amlodipine besylate and Atorvastatin calcium",
+          "rxcui": "404013",
+          "ndc": "43598031330",
+          "strength": "10; 80 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101003301045",
+        "pharmacy_number": "101003301045",
+        "npi": "1003301045",
+        "organization_name": "ANN ARBOR PHARMACY LLC",
+        "address": "2418 E STADIUM BLVD",
+        "city": "ANN ARBOR",
+        "state": "MI",
+        "zip_code": "48104",
+        "source_network_zip": "48104",
+        "location_name": "ANN ARBOR PHARMACY LLC \u2014 2418 E STADIUM BLVD, ANN ARBOR, MI 48104",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48104&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.313036+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_002",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48104",
+      "medications": [
+        {
+          "medication_name": "Norvasc",
+          "rxcui": "212542",
+          "ndc": "00069152068",
+          "strength": "2.5 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Avalide",
+          "rxcui": "823934",
+          "ndc": "00024585530",
+          "strength": "150; 12.5 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101629373667",
+        "pharmacy_number": "101629373667",
+        "npi": "1629373667",
+        "organization_name": "WOODWARD DETROIT CVS, L.L.C.",
+        "address": "209 S STATE ST",
+        "city": "ANN ARBOR",
+        "state": "MI",
+        "zip_code": "48104",
+        "source_network_zip": "48104",
+        "location_name": "WOODWARD DETROIT CVS, L.L.C. \u2014 209 S STATE ST, ANN ARBOR, MI 48104",
+        "verified_aliases": [
+          "CVS PHARMACY # 03584"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48104&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.313036+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_003",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48108",
+      "medications": [
+        {
+          "medication_name": "Omeprazole",
+          "rxcui": "199119",
+          "ndc": "00781285931",
+          "strength": "10 mg/1",
+          "dosage_form": "CAPSULE, DELAYED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Tamsulosin Hydrochloride",
+          "rxcui": "863669",
+          "ndc": "68382013201",
+          "strength": ".4 mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Xarelto",
+          "rxcui": "2588066",
+          "ndc": "50458057501",
+          "strength": "155 mg/1",
+          "dosage_form": "GRANULE, FOR SUSPENSION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101497014757",
+        "pharmacy_number": "101497014757",
+        "npi": "1497014757",
+        "organization_name": "COSTCO WHOLESALE CORPORATION",
+        "address": "771 AIRPORT BLVD",
+        "city": "ANN ARBOR",
+        "state": "MI",
+        "zip_code": "48108",
+        "source_network_zip": "48108",
+        "location_name": "COSTCO WHOLESALE CORPORATION \u2014 771 AIRPORT BLVD, ANN ARBOR, MI 48108",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48108&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.303415+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_004",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48912",
+      "medications": [
+        {
+          "medication_name": "Crestor",
+          "rxcui": "859426",
+          "ndc": "00310756090",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "ELIQUIS",
+          "rxcui": "1364447",
+          "ndc": "00003089421",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Furosemide",
+          "rxcui": "197730",
+          "ndc": "00054329446",
+          "strength": "10 mg/mL",
+          "dosage_form": "SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Pregabalin",
+          "rxcui": "483438",
+          "ndc": "27808023701",
+          "strength": "100 mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101013429711",
+        "pharmacy_number": "101013429711",
+        "npi": "1013429711",
+        "organization_name": "LAKE LANSING RX LLC",
+        "address": "1540 LAKE LANSING RD STE 106",
+        "city": "LANSING",
+        "state": "MI",
+        "zip_code": "48912",
+        "source_network_zip": "48912",
+        "location_name": "LAKE LANSING RX LLC \u2014 1540 LAKE LANSING RD STE 106, LANSING, MI 48912",
+        "verified_aliases": [
+          "ABBEY PHARMACY - LANSING"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48912&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.436130+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_005",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48910",
+      "medications": [
+        {
+          "medication_name": "Lexapro",
+          "rxcui": "404408",
+          "ndc": "00456200501",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Trulicity",
+          "rxcui": "1551300",
+          "ndc": "00002143380",
+          "strength": ".75 mg/.5mL",
+          "dosage_form": "INJECTION, SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Duloxetine",
+          "rxcui": "596934",
+          "ndc": "27241009990",
+          "strength": "60 mg/1",
+          "dosage_form": "CAPSULE, DELAYED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Aldactone",
+          "rxcui": "200817",
+          "ndc": "00025104131",
+          "strength": "50 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Namzaric",
+          "rxcui": "1602588",
+          "ndc": "00456121430",
+          "strength": "14; 10 mg/1; mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101902275928",
+        "pharmacy_number": "101902275928",
+        "npi": "1902275928",
+        "organization_name": "CENTRAL PHARMACY - MLK LLC",
+        "address": "3500 S MLK BLVD",
+        "city": "LANSING",
+        "state": "MI",
+        "zip_code": "48910",
+        "source_network_zip": "48910",
+        "location_name": "CENTRAL PHARMACY - MLK LLC \u2014 3500 S MLK BLVD, LANSING, MI 48910",
+        "verified_aliases": [
+          "CENTRAL PHARMACY - MLK"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48910&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.413135+00:00"
+      },
+      "extra_help_status": "Yes",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_006",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48823",
+      "medications": [
+        {
+          "medication_name": "ELIQUIS",
+          "rxcui": "1364441",
+          "ndc": "00003089321",
+          "strength": "2.5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Fluoxetine",
+          "rxcui": "2532159",
+          "ndc": "13668044330",
+          "strength": "10 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101821517004",
+        "pharmacy_number": "101821517004",
+        "npi": "1821517004",
+        "organization_name": "COSTCO WHOLESALE CORPORATION",
+        "address": "2540 E SAGINAW HWY",
+        "city": "EAST LANSING",
+        "state": "MI",
+        "zip_code": "48823",
+        "source_network_zip": "48823",
+        "location_name": "COSTCO WHOLESALE CORPORATION \u2014 2540 E SAGINAW HWY, EAST LANSING, MI 48823",
+        "verified_aliases": [
+          "COSTCO PHARMACY #1277"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48823&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.475280+00:00"
+      },
+      "extra_help_status": "I don't know",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_007",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49525",
+      "medications": [
+        {
+          "medication_name": "OZEMPIC",
+          "rxcui": "2736946",
+          "ndc": "00169170430",
+          "strength": "4 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Metoprolol Tartrate",
+          "rxcui": "866924",
+          "ndc": "00378001805",
+          "strength": "25 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "FARXIGA",
+          "rxcui": "1486981",
+          "ndc": "00310620530",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101861796112",
+        "pharmacy_number": "101861796112",
+        "npi": "1861796112",
+        "organization_name": "WOODWARD DETROIT CVS, L.L.C.",
+        "address": "3590 PLAINFIELD AVE NE",
+        "city": "GRAND RAPIDS",
+        "state": "MI",
+        "zip_code": "49525",
+        "source_network_zip": "49525",
+        "location_name": "WOODWARD DETROIT CVS, L.L.C. \u2014 3590 PLAINFIELD AVE NE, GRAND RAPIDS, MI 49525",
+        "verified_aliases": [
+          "CVS PHARMACY # 05610"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49525&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.551577+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_008",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49503",
+      "medications": [
+        {
+          "medication_name": "Synthroid",
+          "rxcui": "966158",
+          "ndc": "00074434190",
+          "strength": "25 ug/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101649723263",
+        "pharmacy_number": "101649723263",
+        "npi": "1649723263",
+        "organization_name": "WALGREEN CO",
+        "address": "555 MICHIGAN ST NE STE 100",
+        "city": "GRAND RAPIDS",
+        "state": "MI",
+        "zip_code": "49503",
+        "source_network_zip": "49503",
+        "location_name": "WALGREEN CO \u2014 555 MICHIGAN ST NE STE 100, GRAND RAPIDS, MI 49503",
+        "verified_aliases": [
+          "WALGREENS SPECIALTY PHARMACY #16475"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49503&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.677755+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_009",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49512",
+      "medications": [
+        {
+          "medication_name": "Carvedilol Phosphate",
+          "rxcui": "860510",
+          "ndc": "57664066383",
+          "strength": "10 mg/1",
+          "dosage_form": "CAPSULE, EXTENDED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "ENTRESTO",
+          "rxcui": "1656346",
+          "ndc": "00078065920",
+          "strength": "24; 26 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        },
+        {
+          "medication_name": "Warfarin Sodium",
+          "rxcui": "855288",
+          "ndc": "00093171201",
+          "strength": "1 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "COMBIGAN",
+          "rxcui": "861637",
+          "ndc": "00023921105",
+          "strength": "2; 5 mg/mL; mg/mL",
+          "dosage_form": "SOLUTION/ DROPS",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101922118546",
+        "pharmacy_number": "101922118546",
+        "npi": "1922118546",
+        "organization_name": "COSTCO WHOLESALE CORPORATION",
+        "address": "5100 28TH ST SE",
+        "city": "GRAND RAPIDS",
+        "state": "MI",
+        "zip_code": "49512",
+        "source_network_zip": "49512",
+        "location_name": "COSTCO WHOLESALE CORPORATION \u2014 5100 28TH ST SE, GRAND RAPIDS, MI 49512",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49512&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.710030+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_010",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49684",
+      "medications": [
+        {
+          "medication_name": "Plavix",
+          "rxcui": "213169",
+          "ndc": "00024117190",
+          "strength": "75 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        },
+        {
+          "medication_name": "Glucotrol",
+          "rxcui": "865573",
+          "ndc": "00049017402",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, EXTENDED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "SYMBICORT",
+          "rxcui": "1246306",
+          "ndc": "00186037020",
+          "strength": "160; 4.5 ug/1; ug/1",
+          "dosage_form": "AEROSOL",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101386992204",
+        "pharmacy_number": "101386992204",
+        "npi": "1386992204",
+        "organization_name": "WOODWARD DETROIT CVS LLC",
+        "address": "626 WEST FRONT ST",
+        "city": "TRAVERSE CITY",
+        "state": "MI",
+        "zip_code": "49684",
+        "source_network_zip": "49684",
+        "location_name": "WOODWARD DETROIT CVS LLC \u2014 626 WEST FRONT ST, TRAVERSE CITY, MI 49684",
+        "verified_aliases": [
+          "CVS PHARMACY # 06843"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49684&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.740748+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_011",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49686",
+      "medications": [
+        {
+          "medication_name": "Pregabalin",
+          "rxcui": "483438",
+          "ndc": "27808023701",
+          "strength": "100 mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101154840346",
+        "pharmacy_number": "101154840346",
+        "npi": "1154840346",
+        "organization_name": "COSTCO WHOLESALE CORPORATION",
+        "address": "125 E SOUTH AIRPORT RD",
+        "city": "TRAVERSE CITY",
+        "state": "MI",
+        "zip_code": "49686",
+        "source_network_zip": "49686",
+        "location_name": "COSTCO WHOLESALE CORPORATION \u2014 125 E SOUTH AIRPORT RD, TRAVERSE CITY, MI 49686",
+        "verified_aliases": [
+          "COSTCO PHARMACY #1279"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49686&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.836215+00:00"
+      },
+      "extra_help_status": "Yes",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_012",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48226",
+      "medications": [
+        {
+          "medication_name": "Aldactone",
+          "rxcui": "200817",
+          "ndc": "00025104131",
+          "strength": "50 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Namzaric",
+          "rxcui": "1602588",
+          "ndc": "00456121430",
+          "strength": "14; 10 mg/1; mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": null,
+      "extra_help_status": "I don't know",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "needs_clarification",
+      "reason": "No official pharmacy match found for CVS #07385 at 200 Renaissance Center. Original identifier identifies a different pharmacy."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_013",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48202",
+      "medications": [
+        {
+          "medication_name": "WELLBUTRIN",
+          "rxcui": "993528",
+          "ndc": "00173013555",
+          "strength": "150 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "fluticasone propionate and salmeterol",
+          "rxcui": "896228",
+          "ndc": "00054032856",
+          "strength": "50; 500 ug/1; ug/1",
+          "dosage_form": "POWDER",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Amlodipine besylate and Atorvastatin calcium",
+          "rxcui": "404013",
+          "ndc": "43598031330",
+          "strength": "10; 80 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": null,
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "needs_clarification",
+      "reason": "The address has Puremed Pharmacy, but the profile names A and M Pharmacy. An ownership/name change was not verified; confirm intended pharmacy."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_014",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48503",
+      "medications": [
+        {
+          "medication_name": "Namzaric",
+          "rxcui": "1805427",
+          "ndc": "00456120730",
+          "strength": "7; 10 mg/1; mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Finasteride",
+          "rxcui": "310346",
+          "ndc": "57237006205",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Norvasc",
+          "rxcui": "212542",
+          "ndc": "00069152068",
+          "strength": "2.5 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Avalide",
+          "rxcui": "823934",
+          "ndc": "00024585530",
+          "strength": "150; 12.5 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101407241029",
+        "pharmacy_number": "101407241029",
+        "npi": "1407241029",
+        "organization_name": "BINSONS MEDICAL EQUIPMENT INC",
+        "address": "1 HURLEY PLZ STE 100",
+        "city": "FLINT",
+        "state": "MI",
+        "zip_code": "48503",
+        "source_network_zip": "48503",
+        "location_name": "BINSONS MEDICAL EQUIPMENT INC \u2014 1 HURLEY PLZ STE 100, FLINT, MI 48503",
+        "verified_aliases": [
+          "BINSON'S OUTPATIENT PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48503&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.976011+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_015",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48506",
+      "medications": [
+        {
+          "medication_name": "ADVAIR",
+          "rxcui": "896185",
+          "ndc": "00173069500",
+          "strength": "50; 100 ug/1; ug/1",
+          "dosage_form": "POWDER",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "KLOR-CON",
+          "rxcui": "1867547",
+          "ndc": "00245036030",
+          "strength": "1.5 g/1",
+          "dosage_form": "POWDER, FOR SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Omeprazole",
+          "rxcui": "199119",
+          "ndc": "00781285931",
+          "strength": "10 mg/1",
+          "dosage_form": "CAPSULE, DELAYED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Tamsulosin Hydrochloride",
+          "rxcui": "863669",
+          "ndc": "68382013201",
+          "strength": ".4 mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Xarelto",
+          "rxcui": "2588066",
+          "ndc": "50458057501",
+          "strength": "155 mg/1",
+          "dosage_form": "GRANULE, FOR SUSPENSION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        }
+      ],
+      "pharmacy_location": null,
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "needs_clarification",
+      "reason": "Central Pharmacy-East appears at 4248 Richfield Rd, not the stated 3097 N Genesee Rd. Confirm intended location."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_016",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49006",
+      "medications": [
+        {
+          "medication_name": "COMBIGAN",
+          "rxcui": "861637",
+          "ndc": "00023921105",
+          "strength": "2; 5 mg/mL; mg/mL",
+          "dosage_form": "SOLUTION/ DROPS",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "JANUMET",
+          "rxcui": "1243848",
+          "ndc": "00006007861",
+          "strength": "50; 500 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED, EXTENDED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101982012001",
+        "pharmacy_number": "101982012001",
+        "npi": "1982012001",
+        "organization_name": "COSTCO WHOLESALE CORPORATION",
+        "address": "5100 CENTURY AVE",
+        "city": "KALAMAZOO",
+        "state": "MI",
+        "zip_code": "49006",
+        "source_network_zip": "49006",
+        "location_name": "COSTCO WHOLESALE CORPORATION \u2014 5100 CENTURY AVE, KALAMAZOO, MI 49006",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49006&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.086412+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_017",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49001",
+      "medications": [
+        {
+          "medication_name": "BiDil",
+          "rxcui": "905379",
+          "ndc": "24338001009",
+          "strength": "37.5; 20 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Synthroid",
+          "rxcui": "966271",
+          "ndc": "00074372790",
+          "strength": "137 ug/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Lexapro",
+          "rxcui": "404408",
+          "ndc": "00456200501",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101710135710",
+        "pharmacy_number": "101710135710",
+        "npi": "1710135710",
+        "organization_name": "ARCADIA PHARMACY",
+        "address": "615 E CROSSTOWN PKWY STE 100",
+        "city": "KALAMAZOO",
+        "state": "MI",
+        "zip_code": "49001",
+        "source_network_zip": "49001",
+        "location_name": "ARCADIA PHARMACY \u2014 615 E CROSSTOWN PKWY STE 100, KALAMAZOO, MI 49001",
+        "verified_aliases": [
+          "ARCADIA PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49001&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.130885+00:00"
+      },
+      "extra_help_status": "Yes",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_018",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48801",
+      "medications": [
+        {
+          "medication_name": "Zestril",
+          "rxcui": "104375",
+          "ndc": "24979023807",
+          "strength": "2.5 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": null,
+      "extra_help_status": "I don't know",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "needs_clarification",
+      "reason": "Alma Family Pharmacy at the written address is verified as provider 1356713259, but that identifier has no rows in the loaded CMS network snapshot. Do not substitute the original unrelated identifier."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_019",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49931",
+      "medications": [
+        {
+          "medication_name": "Losartan Potassium",
+          "rxcui": "979485",
+          "ndc": "65862020199",
+          "strength": "25 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        },
+        {
+          "medication_name": "Protonix",
+          "rxcui": "284400",
+          "ndc": "00008084181",
+          "strength": "40 mg/1",
+          "dosage_form": "TABLET, DELAYED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "OZEMPIC",
+          "rxcui": "2736946",
+          "ndc": "00169170430",
+          "strength": "4 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Metoprolol Tartrate",
+          "rxcui": "866924",
+          "ndc": "00378001805",
+          "strength": "25 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101114972270",
+        "pharmacy_number": "101114972270",
+        "npi": "1114972270",
+        "organization_name": "PH COPPER COUNTRY APOTHECARIES LLC",
+        "address": "600 MACINNES DR",
+        "city": "HOUGHTON",
+        "state": "MI",
+        "zip_code": "49931",
+        "source_network_zip": "49931",
+        "location_name": "PH COPPER COUNTRY APOTHECARIES LLC \u2014 600 MACINNES DR, HOUGHTON, MI 49931",
+        "verified_aliases": [
+          "APOTHECARY HOUGHTON"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49931&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.277936+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_020",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49855",
+      "medications": [
+        {
+          "medication_name": "Zoloft",
+          "rxcui": "212233",
+          "ndc": "58151057493",
+          "strength": "25 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "VENTOLIN",
+          "rxcui": "859088",
+          "ndc": "00173068220",
+          "strength": "90 ug/1",
+          "dosage_form": "AEROSOL, METERED",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Synthroid",
+          "rxcui": "966158",
+          "ndc": "00074434190",
+          "strength": "25 ug/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101194019182",
+        "pharmacy_number": "101194019182",
+        "npi": "1194019182",
+        "organization_name": "M K STORES INC",
+        "address": "1015 N 3RD ST",
+        "city": "MARQUETTE",
+        "state": "MI",
+        "zip_code": "49855",
+        "source_network_zip": "49855",
+        "location_name": "M K STORES INC \u2014 1015 N 3RD ST, MARQUETTE, MI 49855",
+        "verified_aliases": [
+          "CAMPUS PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49855&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.299770+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_021",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49781",
+      "medications": [
+        {
+          "medication_name": "Avalide",
+          "rxcui": "823934",
+          "ndc": "00024585530",
+          "strength": "150; 12.5 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101285716076",
+        "pharmacy_number": "101285716076",
+        "npi": "1285716076",
+        "organization_name": "BAY PHARMACY INC",
+        "address": "112 S STATE ST",
+        "city": "SAINT IGNACE",
+        "state": "MI",
+        "zip_code": "49781",
+        "source_network_zip": "49781",
+        "location_name": "BAY PHARMACY INC \u2014 112 S STATE ST, SAINT IGNACE, MI 49781",
+        "verified_aliases": [
+          "BAY PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49781&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.390956+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_022",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49615",
+      "medications": [
+        {
+          "medication_name": "Tamsulosin Hydrochloride",
+          "rxcui": "863669",
+          "ndc": "68382013201",
+          "strength": ".4 mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Xarelto",
+          "rxcui": "2588066",
+          "ndc": "50458057501",
+          "strength": "155 mg/1",
+          "dosage_form": "GRANULE, FOR SUSPENSION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101669865838",
+        "pharmacy_number": "101669865838",
+        "npi": "1669865838",
+        "organization_name": "EAST JORDAN FAMILY HEALTH CENTER",
+        "address": "4955 S M 88 HWY",
+        "city": "BELLAIRE",
+        "state": "MI",
+        "zip_code": "49615",
+        "source_network_zip": "49615",
+        "location_name": "EAST JORDAN FAMILY HEALTH CENTER \u2014 4955 S M 88 HWY, BELLAIRE, MI 49615",
+        "verified_aliases": [
+          "BELLAIRE FAMILY HEALTH CENTER"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49615&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.457631+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_023",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49601",
+      "medications": [
+        {
+          "medication_name": "ELIQUIS",
+          "rxcui": "1364447",
+          "ndc": "00003089421",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Furosemide",
+          "rxcui": "197730",
+          "ndc": "00054329446",
+          "strength": "10 mg/mL",
+          "dosage_form": "SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Pregabalin",
+          "rxcui": "483438",
+          "ndc": "27808023701",
+          "strength": "100 mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101568562833",
+        "pharmacy_number": "101568562833",
+        "npi": "1568562833",
+        "organization_name": "CADILLAC FAMILY PHARMACY LLC",
+        "address": "108 N MITCHELL ST",
+        "city": "CADILLAC",
+        "state": "MI",
+        "zip_code": "49601",
+        "source_network_zip": "49601",
+        "location_name": "CADILLAC FAMILY PHARMACY LLC \u2014 108 N MITCHELL ST, CADILLAC, MI 49601",
+        "verified_aliases": [
+          "CADILLAC FAMILY PHARMACY LLC"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49601&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.547917+00:00"
+      },
+      "extra_help_status": "Yes",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_024",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49221",
+      "medications": [
+        {
+          "medication_name": "Trulicity",
+          "rxcui": "1551300",
+          "ndc": "00002143380",
+          "strength": ".75 mg/.5mL",
+          "dosage_form": "INJECTION, SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Duloxetine",
+          "rxcui": "596934",
+          "ndc": "27241009990",
+          "strength": "60 mg/1",
+          "dosage_form": "CAPSULE, DELAYED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Aldactone",
+          "rxcui": "200817",
+          "ndc": "00025104131",
+          "strength": "50 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Namzaric",
+          "rxcui": "1602588",
+          "ndc": "00456121430",
+          "strength": "14; 10 mg/1; mg/1",
+          "dosage_form": "CAPSULE",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101134746787",
+        "pharmacy_number": "101134746787",
+        "npi": "1134746787",
+        "organization_name": "FAMILY MEDICAL CENTER OF MICHIGAN, INC",
+        "address": "1200 N MAIN ST",
+        "city": "ADRIAN",
+        "state": "MI",
+        "zip_code": "49221",
+        "source_network_zip": "49221",
+        "location_name": "FAMILY MEDICAL CENTER OF MICHIGAN, INC \u2014 1200 N MAIN ST, ADRIAN, MI 49221",
+        "verified_aliases": [
+          "ADRIAN FMC PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49221&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.576603+00:00"
+      },
+      "extra_help_status": "I don't know",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_025",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48302",
+      "medications": [
+        {
+          "medication_name": "Fluoxetine",
+          "rxcui": "2532159",
+          "ndc": "13668044330",
+          "strength": "10 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Humalog",
+          "rxcui": "865098",
+          "ndc": "00002751001",
+          "strength": "100 [iU]/mL",
+          "dosage_form": "INJECTION, SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "WELLBUTRIN",
+          "rxcui": "993528",
+          "ndc": "00173013555",
+          "strength": "150 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "fluticasone propionate and salmeterol",
+          "rxcui": "896228",
+          "ndc": "00054032856",
+          "strength": "50; 500 ug/1; ug/1",
+          "dosage_form": "POWDER",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        },
+        {
+          "medication_name": "Amlodipine besylate and Atorvastatin calcium",
+          "rxcui": "404013",
+          "ndc": "43598031330",
+          "strength": "10; 80 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101114037736",
+        "pharmacy_number": "101114037736",
+        "npi": "1114037736",
+        "organization_name": "COSTCO WHOLESALE CORPORATION",
+        "address": "2343 S TELEGRAPH RD",
+        "city": "BLOOMFIELD TOWNSHIP",
+        "state": "MI",
+        "zip_code": "48302",
+        "source_network_zip": "48302",
+        "location_name": "COSTCO WHOLESALE CORPORATION \u2014 2343 S TELEGRAPH RD, BLOOMFIELD TOWNSHIP, MI 48302",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48302&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.623475+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_026",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48326",
+      "medications": [
+        {
+          "medication_name": "Metoprolol Tartrate",
+          "rxcui": "866924",
+          "ndc": "00378001805",
+          "strength": "25 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "FARXIGA",
+          "rxcui": "1486981",
+          "ndc": "00310620530",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101639576135",
+        "pharmacy_number": "101639576135",
+        "npi": "1639576135",
+        "organization_name": "SHOME PLLC",
+        "address": "3089 E WALTON BLVD",
+        "city": "AUBURN HILLS",
+        "state": "MI",
+        "zip_code": "48326",
+        "source_network_zip": "48326",
+        "location_name": "SHOME PLLC \u2014 3089 E WALTON BLVD, AUBURN HILLS, MI 48326",
+        "verified_aliases": [
+          "AUBURN HILLS PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48326&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.696082+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_027",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48638",
+      "medications": [
+        {
+          "medication_name": "MONTELUKAST SODIUM",
+          "rxcui": "351246",
+          "ndc": "27241001531",
+          "strength": "4 mg/1",
+          "dosage_form": "GRANULE",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Allopurinol",
+          "rxcui": "197320",
+          "ndc": "00603211628",
+          "strength": "300 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        },
+        {
+          "medication_name": "ADVAIR",
+          "rxcui": "896185",
+          "ndc": "00173069500",
+          "strength": "50; 100 ug/1; ug/1",
+          "dosage_form": "POWDER",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101164871448",
+        "pharmacy_number": "101164871448",
+        "npi": "1164871448",
+        "organization_name": "AROGYA PHARMACY INC",
+        "address": "5470 GRATIOT RD",
+        "city": "SAGINAW",
+        "state": "MI",
+        "zip_code": "48638",
+        "source_network_zip": "48638",
+        "location_name": "AROGYA PHARMACY INC \u2014 5470 GRATIOT RD, SAGINAW, MI 48638",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48638&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.756024+00:00"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Why costs may vary during the year"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_028",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48706",
+      "medications": [
+        {
+          "medication_name": "ENTRESTO",
+          "rxcui": "1656346",
+          "ndc": "00078065920",
+          "strength": "24; 26 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": false
+        }
+      ],
+      "pharmacy_location": null,
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Yes"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    },
+    "pharmacy_connection": {
+      "status": "needs_clarification",
+      "reason": "Anderson Pharmacy is listed at 1108 Marquette ST, while the profile says AVE. Confirm the street before replacing the identifier."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_029",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49615",
+      "medications": [
+        {
+          "medication_name": "Glucotrol",
+          "rxcui": "865573",
+          "ndc": "00049017402",
+          "strength": "5 mg/1",
+          "dosage_form": "TABLET, EXTENDED RELEASE",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "SYMBICORT",
+          "rxcui": "1246306",
+          "ndc": "00186037020",
+          "strength": "160; 4.5 ug/1; ug/1",
+          "dosage_form": "AEROSOL",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "BiDil",
+          "rxcui": "905379",
+          "ndc": "24338001009",
+          "strength": "37.5; 20 mg/1; mg/1",
+          "dosage_form": "TABLET, FILM COATED",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Synthroid",
+          "rxcui": "966271",
+          "ndc": "00074372790",
+          "strength": "137 ug/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 90,
+          "days_supply": 90,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": null,
+      "extra_help_status": "Yes",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "No"
+    },
+    "tier3": {
+      "explanation_focus": "Estimated annual total"
+    },
+    "pharmacy_connection": {
+      "status": "needs_clarification",
+      "reason": "No official match found for Bellaire Pharmacy at 120 North Bridge Street. Original identifier belongs to Bellaire Family Health Center at another address."
+    }
+  },
+  {
+    "profile_id": "MI_SYN_030",
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "49080",
+      "medications": [
+        {
+          "medication_name": "Trazodone Hydrochloride",
+          "rxcui": "856369",
+          "ndc": "13668033301",
+          "strength": "300 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Latanoprost",
+          "rxcui": "314072",
+          "ndc": "61314054701",
+          "strength": "50 ug/mL",
+          "dosage_form": "SOLUTION",
+          "quantity_per_fill": 1,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "Zestril",
+          "rxcui": "104375",
+          "ndc": "24979023807",
+          "strength": "2.5 mg/1",
+          "dosage_form": "TABLET",
+          "quantity_per_fill": 30,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101538180542",
+        "pharmacy_number": "101538180542",
+        "npi": "1538180542",
+        "organization_name": "HARDING & HILL INC",
+        "address": "102 S MAIN ST",
+        "city": "PLAINWELL",
+        "state": "MI",
+        "zip_code": "49080",
+        "source_network_zip": "49080",
+        "location_name": "HARDING & HILL INC \u2014 102 S MAIN ST, PLAINWELL, MI 49080",
+        "verified_aliases": [
+          "CAMPBELLS PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49080&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.897556+00:00"
+      },
+      "extra_help_status": "I don't know",
+      "first_time_part_d": "No"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Monthly premium and prescription payments"
+    },
+    "pharmacy_connection": {
+      "status": "connected",
+      "reason": "Named street location verified against official provider record and frozen CMS network. Registry spelling/current organization label retained."
+    }
+  }
+]

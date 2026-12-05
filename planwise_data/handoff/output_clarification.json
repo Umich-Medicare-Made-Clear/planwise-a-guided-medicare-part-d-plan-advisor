@@ -1,0 +1,28 @@
+{
+  "plan_year": 2026,
+  "source_release": "Q3 2026",
+  "schedule": "2026-01-01 then each medication\u2019s selected 30/60/90-day interval through 2026-12-31; 13/7/5 full fills respectively",
+  "validation": "Prototype: internal arithmetic checks; not independently validated against Plan Finder",
+  "assumptions": [
+    "Synthetic profile; no Extra Help or other payer contributions",
+    "In-area retail pharmacy; unchanged medications, prices and enrollment all year",
+    "Price proxy = max(unit cost \u00d7 quantity + supported dispensing fee, pharmacy floor price)",
+    "All simultaneous fills processed in National Drug Code order",
+    "No drug substitution, mail order, income surcharges or late-enrollment penalties",
+    "Annual premium is separate from drug spending and deductible payments",
+    "No plan ranking or recommendation is produced"
+  ],
+  "preferences": {
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    }
+  },
+  "status": "invalid_or_unsupported_input",
+  "errors": [
+    "Medication 1: Strength requires an unambiguous single mg or microgram amount per tablet."
+  ],
+  "plans": []
+}

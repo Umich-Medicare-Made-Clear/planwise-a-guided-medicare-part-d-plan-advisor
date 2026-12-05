@@ -1,0 +1,14 @@
+{
+  "drug_names": {
+    "mapped": 4261
+  },
+  "unique_pharmacy_numbers": 62371,
+  "pharmacy_numbers_without_derived_npi": 0,
+  "join_examples": {
+    "records": 36,
+    "distinct_plans": 12,
+    "distinct_drugs": 3,
+    "missing_initial_cost_share": 0
+  },
+  "matching_tests": "Passed empty, unknown, partial/ambiguous, invalid NDC, exact NDC, and exact full-name examples."
+}

@@ -1,0 +1,41 @@
+{
+  "profile_id": "MI_SYN_008",
+  "tier1": {
+    "lives_in_michigan": "Yes",
+    "zip_code": "49503",
+    "medications": [
+      {
+        "medication_name": "Synthroid",
+        "rxcui": "966158",
+        "ndc": "00074434190",
+        "strength": "25 ug/1",
+        "dosage_form": "TABLET",
+        "quantity_per_fill": 30,
+        "days_supply": 30,
+        "assume_year_round_use": true
+      }
+    ],
+    "pharmacy_location": {
+      "location_id": "101174538284",
+      "chain_name": "COMMUNITY, A WALGREENS PHARMACY",
+      "location_name": "COMMUNITY, A WALGREENS PHARMACY",
+      "address": "555 MICHIGAN ST NE STE 100",
+      "city": "GRAND RAPIDS",
+      "zip_code": "49503"
+    },
+    "extra_help_status": "No",
+    "first_time_part_d": "No"
+  },
+  "tier2": {
+    "consider_another_retail_pharmacy": "No"
+  },
+  "tier3": {
+    "explanation_focus": "Balanced overview"
+  },
+  "scope_checks": {
+    "cost_estimate_scope": "In scope for unsubsidized MVP estimate",
+    "extra_help_eligibility_determined": false,
+    "zip_used_to_filter_statewide_pdp_plans": false
+  },
+  "pharmacy_network_status": "Not verified"
+}

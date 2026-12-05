@@ -1,0 +1,44 @@
+# Reorganization map
+
+Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is a byte-for-byte copy of an original, checked with `diff`/`cmp`. The originals were moved with `git mv` into `archive/`, so their git history follows them.
+
+## New layout
+
+```
+.
+├── app/                         Streamlit UI (the "Plan Finder" replica + future LLM report)
+├── planwise_data/               CMS data pipeline + cost engine (unpacked latest handoff ZIP)
+├── notebooks/earlier_milestones Review notebooks from the Nov 14 data-integration milestone
+├── docs/handoffs/               Teammate handoff notes, renamed by date
+├── test_data/                   Synthetic intake profiles
+├── archive/                     Exact snapshot of the repo before reorganizing (untouched)
+├── requirements.txt             App dependencies (stays at root: the devcontainer installs from here)
+├── .devcontainer/  .gitignore   Unchanged copies (still needed at root to work)
+└── REORGANIZATION_MAP.md        This file
+```
+
+## Original → new location
+
+| Original (now in `archive/`) | New location | Notes |
+|---|---|---|
+| `streamlitapp/` (whole folder) | `app/` | Folder renamed only. File names inside are **unchanged** (see "Not renamed" below). |
+| `streamlitapp/app.py` | `app/app.py` | Entry point / welcome page + page registry |
+| `streamlitapp/pages/1_About_You.py` … `5_Recommendations.py` | `app/pages/` (same names) | The five intake/result steps |
+| `streamlitapp/utils/*.py` | `app/utils/` (same names) | Drug search, intake packaging, LLM stubs |
+| `streamlitapp/.streamlit/secrets.toml` | `app/.streamlit/secrets.toml` | Holds only a comment, no key yet |
+| `streamlitapp/README.md` | `app/README.md` | |
+| `Planwise_Nov28_Handoff.zip` | `planwise_data/` (**unpacked**) | Latest self-contained snapshot. It includes every script from the older ZIPs, so this is the one to use. |
+| `Planwise_Cost_Engine_Handoff.zip` (Nov 15) | stays zipped in `archive/` | Older snapshot; everything in it is in Nov28 in a newer version |
+| `Cost_Engine_Integration_Review_Update.zip` (Nov 22) | stays zipped in `archive/` | Older snapshot; everything in it is in Nov28 in a newer version |
+| `Planwise_Data_Integration_Handoff.zip` (Nov 14) | stays zipped in `archive/` | Its unique files were pulled out (next 3 rows); the rest is in Nov28 in a newer version |
+| `CMS_Data_Integration_Review.ipynb` | `notebooks/earlier_milestones/2026-11-14_cms-data-integration-review.ipynb` | Plus its `.html` render, taken from the Nov 14 ZIP |
+| `PlanWise_Intake_CMS_Connected.ipynb` | `notebooks/earlier_milestones/2026-11-14_intake-cms-connected.ipynb` | Plus its `.html` render, taken from the Nov 14 ZIP |
+| *(inside Nov 14 ZIP)* `reference/Taylor_Intake_v2_original.ipynb` | `notebooks/earlier_milestones/taylor-intake-v2-original.ipynb` | Taylor's original intake question design |
+| `Planwise_Cost_Engine.ipynb` / `.html` | `planwise_data/Planwise_Cost_Engine.ipynb` / `.html` | The root copy was identical to the Nov28 ZIP copy (ignoring line endings) |
+| `Cost_Engine_Handoff_Review.ipynb` / `.html` | `planwise_data/Cost_Engine_Handoff_Review.ipynb` / `.html` | The root copy was identical to the Nov28 ZIP copy (ignoring line endings) |
+| `README.md` (root) | `docs/handoffs/2026-11-14_data-integration-readme.md` | Describes the Nov 14 notebooks and ZIP |
+| `COST_ENGINE_HANDOFF.md` | `docs/handoffs/2026-11-15_cost-engine-handoff.md` | |
+| `COST_ENGINE_INTEGRATION_GUIDE.md` | `docs/handoffs/2026-11-22_cost-engine-integration-guide.md` | **Most useful doc for wiring the app to the engine** (input/output fields) |
+| `NOV28_COST_ENGINE_HANDOFF.md` | `docs/handoffs/2026-11-28_cost-engine-and-pharmacy-handoff.md` | Also in `planwise_data/` under its original name |
+| `PlanWise_30_Synthetic_Intake_Profiles.json` | `test_data/synthetic-intake-profiles-30.json` | Taylor's 30 test personas |
+| `requirements.txt`, `.gitignore`, `.devcontainer/` | same paths at root | Copied back unchanged |

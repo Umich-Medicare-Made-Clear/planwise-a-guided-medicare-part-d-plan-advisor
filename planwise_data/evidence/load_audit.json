@@ -1,0 +1,853 @@
+{
+  "sources": [
+    {
+      "table": "geography",
+      "archive": "geographic locator file  PPUF_2026Q3.zip",
+      "member": "geographic locator file PPUF_2026Q3.txt",
+      "source_rows": 3279,
+      "extracted_bytes": 303047
+    },
+    {
+      "table": "plans",
+      "archive": "plan information  PPUF_2026Q3.zip",
+      "member": "plan information  PPUF_2026Q3.txt",
+      "source_rows": 112294,
+      "extracted_bytes": 13689499
+    },
+    {
+      "table": "formulary",
+      "archive": "basic drugs formulary file  PPUF_2026Q3.zip",
+      "member": "basic drugs formulary file  PPUF_2026Q3.txt",
+      "source_rows": 1129364,
+      "extracted_bytes": 59052703
+    },
+    {
+      "table": "cost_sharing",
+      "archive": "beneficiary cost file  PPUF_2026Q3.zip",
+      "member": "beneficiary cost file  PPUF_2026Q3.txt",
+      "source_rows": 172549,
+      "extracted_bytes": 10149436
+    },
+    {
+      "table": "insulin_cost",
+      "archive": "insulin beneficiary cost file  PPUF_2026Q3.zip",
+      "member": "insulin beneficiary cost file  PPUF_2026Q3.txt",
+      "source_rows": 43045,
+      "extracted_bytes": 2365343
+    },
+    {
+      "table": "pricing",
+      "archive": "pricing file PPUF_2026Q3.zip",
+      "member": "pricing file PPUF_2026Q3.txt",
+      "source_rows": 54052371,
+      "extracted_bytes": 2021334092
+    },
+    {
+      "table": "pharmacy_network",
+      "archive": "pharmacy networks file  PPUF_2026Q3 part 1.zip",
+      "member": "pharmacy networks file  PPUF_2026Q3 part 1.txt",
+      "source_rows": 54943624,
+      "extracted_bytes": 4113536748
+    },
+    {
+      "table": "pharmacy_network",
+      "archive": "pharmacy networks file  PPUF_2026Q3 part 2.zip",
+      "member": "pharmacy networks file  PPUF_2026Q3 part 2.txt",
+      "source_rows": 54765701,
+      "extracted_bytes": 4116151652
+    },
+    {
+      "table": "pharmacy_network",
+      "archive": "pharmacy networks file  PPUF_2026Q3 part 3.zip",
+      "member": "pharmacy networks file  PPUF_2026Q3 part 3.txt",
+      "source_rows": 54592539,
+      "extracted_bytes": 4078772616
+    },
+    {
+      "table": "pharmacy_network",
+      "archive": "pharmacy networks file  PPUF_2026Q3 part 4.zip",
+      "member": "pharmacy networks file  PPUF_2026Q3 part 4.txt",
+      "source_rows": 54822899,
+      "extracted_bytes": 4160764590
+    },
+    {
+      "table": "pharmacy_network",
+      "archive": "pharmacy networks file  PPUF_2026Q3 part 5.zip",
+      "member": "pharmacy networks file  PPUF_2026Q3 part 5.txt",
+      "source_rows": 54615516,
+      "extracted_bytes": 4063660158
+    },
+    {
+      "table": "pharmacy_network",
+      "archive": "pharmacy networks file  PPUF_2026Q3 part 6.zip",
+      "member": "pharmacy networks file  PPUF_2026Q3 part 6.txt",
+      "source_rows": 32894188,
+      "extracted_bytes": 2461363259
+    },
+    {
+      "table": "excluded_drugs",
+      "archive": "excluded drugs formulary file  PPUF_2026Q3.zip",
+      "member": "excluded drugs formulary file  PPUF_2026Q3.txt",
+      "source_rows": 13717,
+      "extracted_bytes": 449681
+    },
+    {
+      "table": "indications",
+      "archive": "indication based coverage formulary file  PPUF_2026Q3.zip",
+      "member": "Indication Based Coverage Formulary File  PPUF_2026Q3.txt",
+      "source_rows": 397,
+      "extracted_bytes": 15421
+    }
+  ],
+  "tables": {
+    "geography": {
+      "raw_scoped_rows": 3279,
+      "exact_duplicates": 0,
+      "clean_rows": 3279,
+      "null_counts": {
+        "county_code": 0,
+        "statename": 0,
+        "county": 0,
+        "ma_region_code": 118,
+        "ma_region": 118,
+        "pdp_region_code": 0,
+        "pdp_region": 0
+      },
+      "numeric_conversion_failures": {},
+      "schema": [
+        [
+          "county_code",
+          "VARCHAR"
+        ],
+        [
+          "statename",
+          "VARCHAR"
+        ],
+        [
+          "county",
+          "VARCHAR"
+        ],
+        [
+          "ma_region_code",
+          "VARCHAR"
+        ],
+        [
+          "ma_region",
+          "VARCHAR"
+        ],
+        [
+          "pdp_region_code",
+          "VARCHAR"
+        ],
+        [
+          "pdp_region",
+          "VARCHAR"
+        ]
+      ],
+      "numeric_missing_markers": {}
+    },
+    "plans": {
+      "raw_scoped_rows": 12,
+      "exact_duplicates": 0,
+      "clean_rows": 12,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "segment_id": 0,
+        "contract_name": 0,
+        "plan_name": 0,
+        "formulary_id": 0,
+        "premium": 0,
+        "deductible": 0,
+        "ma_region_code": 12,
+        "pdp_region_code": 0,
+        "state": 12,
+        "county_code": 12,
+        "snp": 0,
+        "plan_suppressed_yn": 0
+      },
+      "numeric_conversion_failures": {
+        "premium": 0,
+        "deductible": 0
+      },
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "segment_id",
+          "VARCHAR"
+        ],
+        [
+          "contract_name",
+          "VARCHAR"
+        ],
+        [
+          "plan_name",
+          "VARCHAR"
+        ],
+        [
+          "formulary_id",
+          "VARCHAR"
+        ],
+        [
+          "premium",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "deductible",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "ma_region_code",
+          "VARCHAR"
+        ],
+        [
+          "pdp_region_code",
+          "VARCHAR"
+        ],
+        [
+          "state",
+          "VARCHAR"
+        ],
+        [
+          "county_code",
+          "VARCHAR"
+        ],
+        [
+          "snp",
+          "VARCHAR"
+        ],
+        [
+          "plan_suppressed_yn",
+          "VARCHAR"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "premium": 0,
+        "deductible": 0
+      }
+    },
+    "formulary": {
+      "raw_scoped_rows": 35441,
+      "exact_duplicates": 0,
+      "clean_rows": 35441,
+      "null_counts": {
+        "formulary_id": 0,
+        "formulary_version": 0,
+        "contract_year": 0,
+        "rxcui": 0,
+        "ndc": 0,
+        "tier_level_value": 0,
+        "quantity_limit_yn": 0,
+        "quantity_limit_amount": 20611,
+        "quantity_limit_days": 20611,
+        "prior_authorization_yn": 0,
+        "step_therapy_yn": 0,
+        "selected_drug_yn": 0
+      },
+      "numeric_conversion_failures": {
+        "contract_year": 0,
+        "tier_level_value": 0
+      },
+      "schema": [
+        [
+          "formulary_id",
+          "VARCHAR"
+        ],
+        [
+          "formulary_version",
+          "VARCHAR"
+        ],
+        [
+          "contract_year",
+          "INTEGER"
+        ],
+        [
+          "rxcui",
+          "VARCHAR"
+        ],
+        [
+          "ndc",
+          "VARCHAR"
+        ],
+        [
+          "tier_level_value",
+          "INTEGER"
+        ],
+        [
+          "quantity_limit_yn",
+          "VARCHAR"
+        ],
+        [
+          "quantity_limit_amount",
+          "VARCHAR"
+        ],
+        [
+          "quantity_limit_days",
+          "VARCHAR"
+        ],
+        [
+          "prior_authorization_yn",
+          "VARCHAR"
+        ],
+        [
+          "step_therapy_yn",
+          "VARCHAR"
+        ],
+        [
+          "selected_drug_yn",
+          "VARCHAR"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "contract_year": 0,
+        "tier_level_value": 0
+      }
+    },
+    "cost_sharing": {
+      "raw_scoped_rows": 330,
+      "exact_duplicates": 0,
+      "clean_rows": 330,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "segment_id": 0,
+        "coverage_level": 0,
+        "tier": 0,
+        "days_supply": 0,
+        "cost_type_pref": 0,
+        "cost_amt_pref": 0,
+        "cost_min_amt_pref": 0,
+        "cost_max_amt_pref": 0,
+        "cost_type_nonpref": 0,
+        "cost_amt_nonpref": 0,
+        "cost_min_amt_nonpref": 0,
+        "cost_max_amt_nonpref": 0,
+        "cost_type_mail_pref": 0,
+        "cost_amt_mail_pref": 0,
+        "cost_min_amt_mail_pref": 0,
+        "cost_max_amt_mail_pref": 0,
+        "cost_type_mail_nonpref": 0,
+        "cost_amt_mail_nonpref": 0,
+        "cost_min_amt_mail_nonpref": 0,
+        "cost_max_amt_mail_nonpref": 0,
+        "tier_specialty_yn": 0,
+        "ded_applies_yn": 0
+      },
+      "numeric_conversion_failures": {
+        "coverage_level": 0,
+        "tier": 0,
+        "days_supply": 0,
+        "cost_amt_pref": 0,
+        "cost_min_amt_pref": 0,
+        "cost_max_amt_pref": 0,
+        "cost_amt_nonpref": 0,
+        "cost_min_amt_nonpref": 0,
+        "cost_max_amt_nonpref": 0,
+        "cost_amt_mail_pref": 0,
+        "cost_min_amt_mail_pref": 0,
+        "cost_max_amt_mail_pref": 0,
+        "cost_amt_mail_nonpref": 0,
+        "cost_min_amt_mail_nonpref": 0,
+        "cost_max_amt_mail_nonpref": 0
+      },
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "segment_id",
+          "VARCHAR"
+        ],
+        [
+          "coverage_level",
+          "INTEGER"
+        ],
+        [
+          "tier",
+          "INTEGER"
+        ],
+        [
+          "days_supply",
+          "INTEGER"
+        ],
+        [
+          "cost_type_pref",
+          "VARCHAR"
+        ],
+        [
+          "cost_amt_pref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_min_amt_pref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_max_amt_pref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_type_nonpref",
+          "VARCHAR"
+        ],
+        [
+          "cost_amt_nonpref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_min_amt_nonpref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_max_amt_nonpref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_type_mail_pref",
+          "VARCHAR"
+        ],
+        [
+          "cost_amt_mail_pref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_min_amt_mail_pref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_max_amt_mail_pref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_type_mail_nonpref",
+          "VARCHAR"
+        ],
+        [
+          "cost_amt_mail_nonpref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_min_amt_mail_nonpref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "cost_max_amt_mail_nonpref",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "tier_specialty_yn",
+          "VARCHAR"
+        ],
+        [
+          "ded_applies_yn",
+          "VARCHAR"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "coverage_level": 0,
+        "tier": 0,
+        "days_supply": 0,
+        "cost_amt_pref": 0,
+        "cost_min_amt_pref": 0,
+        "cost_max_amt_pref": 0,
+        "cost_amt_nonpref": 0,
+        "cost_min_amt_nonpref": 0,
+        "cost_max_amt_nonpref": 0,
+        "cost_amt_mail_pref": 0,
+        "cost_min_amt_mail_pref": 0,
+        "cost_max_amt_mail_pref": 0,
+        "cost_amt_mail_nonpref": 0,
+        "cost_min_amt_mail_nonpref": 0,
+        "cost_max_amt_mail_nonpref": 0
+      }
+    },
+    "insulin_cost": {
+      "raw_scoped_rows": 88,
+      "exact_duplicates": 0,
+      "clean_rows": 88,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "segment_id": 0,
+        "tier": 0,
+        "days_supply": 0,
+        "copay_amt_pref_insln": 15,
+        "copay_amt_nonpref_insln": 0,
+        "copay_amt_mail_pref_insln": 13,
+        "copay_amt_mail_nonpref_insln": 6,
+        "coin_amt_pref_insln": 15,
+        "coin_amt_nonpref_insln": 0,
+        "coin_amt_mail_pref_insln": 13,
+        "coin_amt_mail_nonpref_insln": 6
+      },
+      "numeric_conversion_failures": {
+        "tier": 0,
+        "days_supply": 0,
+        "copay_amt_pref_insln": 0,
+        "copay_amt_nonpref_insln": 0,
+        "copay_amt_mail_pref_insln": 0,
+        "copay_amt_mail_nonpref_insln": 0,
+        "coin_amt_pref_insln": 0,
+        "coin_amt_nonpref_insln": 0,
+        "coin_amt_mail_pref_insln": 0,
+        "coin_amt_mail_nonpref_insln": 0
+      },
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "segment_id",
+          "VARCHAR"
+        ],
+        [
+          "tier",
+          "INTEGER"
+        ],
+        [
+          "days_supply",
+          "INTEGER"
+        ],
+        [
+          "copay_amt_pref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "copay_amt_nonpref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "copay_amt_mail_pref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "copay_amt_mail_nonpref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "coin_amt_pref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "coin_amt_nonpref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "coin_amt_mail_pref_insln",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "coin_amt_mail_nonpref_insln",
+          "DECIMAL(18,6)"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "tier": 0,
+        "days_supply": 0,
+        "copay_amt_pref_insln": 0,
+        "copay_amt_nonpref_insln": 0,
+        "copay_amt_mail_pref_insln": 0,
+        "copay_amt_mail_nonpref_insln": 0,
+        "coin_amt_pref_insln": 0,
+        "coin_amt_nonpref_insln": 0,
+        "coin_amt_mail_pref_insln": 0,
+        "coin_amt_mail_nonpref_insln": 0
+      }
+    },
+    "pricing": {
+      "raw_scoped_rows": 100111,
+      "exact_duplicates": 0,
+      "clean_rows": 100111,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "segment_id": 0,
+        "ndc": 0,
+        "days_supply": 0,
+        "unit_cost": 0
+      },
+      "numeric_conversion_failures": {
+        "days_supply": 0,
+        "unit_cost": 0
+      },
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "segment_id",
+          "VARCHAR"
+        ],
+        [
+          "ndc",
+          "VARCHAR"
+        ],
+        [
+          "days_supply",
+          "INTEGER"
+        ],
+        [
+          "unit_cost",
+          "DECIMAL(18,6)"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "days_supply": 0,
+        "unit_cost": 0
+      }
+    },
+    "pharmacy_network": {
+      "raw_scoped_rows": 667631,
+      "exact_duplicates": 0,
+      "clean_rows": 667631,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "segment_id": 0,
+        "pharmacy_number": 0,
+        "pharmacy_zipcode": 0,
+        "preferred_status_retail": 0,
+        "preferred_status_mail": 0,
+        "pharmacy_retail": 0,
+        "pharmacy_mail": 0,
+        "in_area_flag": 0,
+        "floor_price": 0,
+        "brand_dispensing_fee_30": 0,
+        "brand_dispensing_fee_60": 0,
+        "brand_dispensing_fee_90": 0,
+        "generic_dispensing_fee_30": 0,
+        "generic_dispensing_fee_60": 0,
+        "generic_dispensing_fee_90": 0,
+        "selected_dispensing_fee_30": 286417,
+        "selected_dispensing_fee_60": 286417,
+        "selected_dispensing_fee_90": 286417
+      },
+      "numeric_conversion_failures": {
+        "in_area_flag": 0,
+        "floor_price": 0,
+        "brand_dispensing_fee_30": 0,
+        "brand_dispensing_fee_60": 0,
+        "brand_dispensing_fee_90": 0,
+        "generic_dispensing_fee_30": 0,
+        "generic_dispensing_fee_60": 0,
+        "generic_dispensing_fee_90": 0,
+        "selected_dispensing_fee_30": 0,
+        "selected_dispensing_fee_60": 0,
+        "selected_dispensing_fee_90": 0
+      },
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "segment_id",
+          "VARCHAR"
+        ],
+        [
+          "pharmacy_number",
+          "VARCHAR"
+        ],
+        [
+          "pharmacy_zipcode",
+          "VARCHAR"
+        ],
+        [
+          "preferred_status_retail",
+          "VARCHAR"
+        ],
+        [
+          "preferred_status_mail",
+          "VARCHAR"
+        ],
+        [
+          "pharmacy_retail",
+          "VARCHAR"
+        ],
+        [
+          "pharmacy_mail",
+          "VARCHAR"
+        ],
+        [
+          "in_area_flag",
+          "INTEGER"
+        ],
+        [
+          "floor_price",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "brand_dispensing_fee_30",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "brand_dispensing_fee_60",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "brand_dispensing_fee_90",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "generic_dispensing_fee_30",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "generic_dispensing_fee_60",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "generic_dispensing_fee_90",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "selected_dispensing_fee_30",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "selected_dispensing_fee_60",
+          "DECIMAL(18,6)"
+        ],
+        [
+          "selected_dispensing_fee_90",
+          "DECIMAL(18,6)"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "in_area_flag": 0,
+        "floor_price": 0,
+        "brand_dispensing_fee_30": 0,
+        "brand_dispensing_fee_60": 0,
+        "brand_dispensing_fee_90": 0,
+        "generic_dispensing_fee_30": 0,
+        "generic_dispensing_fee_60": 0,
+        "generic_dispensing_fee_90": 0,
+        "selected_dispensing_fee_30": 286417,
+        "selected_dispensing_fee_60": 286417,
+        "selected_dispensing_fee_90": 286417
+      }
+    },
+    "excluded_drugs": {
+      "raw_scoped_rows": 18,
+      "exact_duplicates": 0,
+      "clean_rows": 18,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "rxcui": 0,
+        "tier": 0,
+        "quantity_limit_yn": 0,
+        "quantity_limit_amount": 7,
+        "quantity_limit_days": 7,
+        "prior_auth_yn": 0,
+        "step_therapy_yn": 0,
+        "capped_benefit_yn": 0
+      },
+      "numeric_conversion_failures": {
+        "tier": 0
+      },
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "rxcui",
+          "VARCHAR"
+        ],
+        [
+          "tier",
+          "INTEGER"
+        ],
+        [
+          "quantity_limit_yn",
+          "VARCHAR"
+        ],
+        [
+          "quantity_limit_amount",
+          "VARCHAR"
+        ],
+        [
+          "quantity_limit_days",
+          "VARCHAR"
+        ],
+        [
+          "prior_auth_yn",
+          "VARCHAR"
+        ],
+        [
+          "step_therapy_yn",
+          "VARCHAR"
+        ],
+        [
+          "capped_benefit_yn",
+          "VARCHAR"
+        ]
+      ],
+      "numeric_missing_markers": {
+        "tier": 0
+      }
+    },
+    "indications": {
+      "raw_scoped_rows": 0,
+      "exact_duplicates": 0,
+      "clean_rows": 0,
+      "null_counts": {
+        "contract_id": 0,
+        "plan_id": 0,
+        "rxcui": 0,
+        "disease": 0
+      },
+      "numeric_conversion_failures": {},
+      "schema": [
+        [
+          "contract_id",
+          "VARCHAR"
+        ],
+        [
+          "plan_id",
+          "VARCHAR"
+        ],
+        [
+          "rxcui",
+          "VARCHAR"
+        ],
+        [
+          "disease",
+          "VARCHAR"
+        ]
+      ],
+      "numeric_missing_markers": {}
+    }
+  }
+}

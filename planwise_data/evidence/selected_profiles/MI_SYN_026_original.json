@@ -1,0 +1,51 @@
+{
+  "profile_id": "MI_SYN_026",
+  "tier1": {
+    "lives_in_michigan": "Yes",
+    "zip_code": "48326",
+    "medications": [
+      {
+        "medication_name": "Metoprolol Tartrate",
+        "rxcui": "866924",
+        "ndc": "00378001805",
+        "strength": "25 mg/1",
+        "dosage_form": "TABLET, FILM COATED",
+        "quantity_per_fill": 30,
+        "days_supply": 30,
+        "assume_year_round_use": true
+      },
+      {
+        "medication_name": "FARXIGA",
+        "rxcui": "1486981",
+        "ndc": "00310620530",
+        "strength": "5 mg/1",
+        "dosage_form": "TABLET, FILM COATED",
+        "quantity_per_fill": 30,
+        "days_supply": 30,
+        "assume_year_round_use": true
+      }
+    ],
+    "pharmacy_location": {
+      "location_id": "101669582284",
+      "chain_name": "AUBURN HILLS PHARMACY",
+      "location_name": "AUBURN HILLS PHARMACY",
+      "address": "3089 E WALTON BLVD",
+      "city": "AUBURN HILLS",
+      "zip_code": "48326"
+    },
+    "extra_help_status": "No",
+    "first_time_part_d": "No"
+  },
+  "tier2": {
+    "consider_another_retail_pharmacy": "No"
+  },
+  "tier3": {
+    "explanation_focus": "Monthly premium and prescription payments"
+  },
+  "scope_checks": {
+    "cost_estimate_scope": "In scope for unsubsidized MVP estimate",
+    "extra_help_eligibility_determined": false,
+    "zip_used_to_filter_statewide_pdp_plans": false
+  },
+  "pharmacy_network_status": "Not verified"
+}
