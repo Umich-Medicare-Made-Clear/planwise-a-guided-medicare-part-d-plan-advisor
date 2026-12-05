@@ -19,6 +19,7 @@ def collect_intake_data(session_state):
 
         # Pharmacy preferences
         "pharmacy": session_state.get("pharmacy", ""),
+        "pharmacy_location": session_state.get("pharmacy_location"),
         "no_pharmacy_preference": session_state.get(
             "no_pharmacy_preference", False
         ),
