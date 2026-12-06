@@ -60,13 +60,14 @@ def reason(row, code, text, **numbers):
     row["reasons"].append({"code": code, "text": text, **numbers})
 
 
-def build_row(p, info, extra_help):
+def build_row(p, info, extra_help, names):
     extra = info.get((p["contract_id"], p["plan_id"], p["segment_id"]), {})
-    uncovered = sorted({f["medication"] for f in p["flags"] if f["code"] == "not_covered"})
+    uncovered = sorted({names.get(f["medication"], f["medication"]) for f in p["flags"] if f["code"] == "not_covered"})
     out_of_network = any(f["code"] == "pharmacy_out_of_network" for f in p["flags"])
-    steps = [{"medication": f["medication"], "code": f["code"], "text": STEPS[f["code"]]} for f in p["flags"] if f["code"] in STEPS]
+    steps = [{"medication": names.get(f["medication"], f["medication"]), "code": f["code"], "text": STEPS[f["code"]]}
+             for f in p["flags"] if f["code"] in STEPS]
     if out_of_network:
-        uncovered = [d["medication_name"] for d in p.get("medication_inputs", [])]
+        uncovered = [names.get(d["medication_name"], d["medication_name"]) for d in p.get("medication_inputs", [])]
     if p["annual_total"] is None:
         group = 3
     elif uncovered or out_of_network:
@@ -89,6 +90,7 @@ def build_row(p, info, extra_help):
             "pharmacy_status": p.get("pharmacy_status"), "extra_steps": steps,
             "star_rating": extra.get("star_rating"), "extra_help_monthly_premium": lis,
             "why_no_estimate": p["unavailable_reasons"],
+            "monthly_totals": [m["total"] for m in p.get("monthly_costs", [])],
         },
         "flags": p["flags"],
         "reasons": [],
@@ -138,19 +140,21 @@ def order_covered(rows, priority, extra_help):
     rest = [r for r in rows if r["cost_used_for_ranking"] - cheapest > BAND]
     near.sort(key=lambda r: (priority_key(r, priority, extra_help), r["cost_used_for_ranking"]))
     for r in near:
-        reason(r, "priority_applied", f"You said {PRIORITY_TEXT[priority]} matters most. Among plans that cover all your drugs "
-               f"and cost within {dollars(BAND)} a year of the cheapest, we put plans with {PRIORITY_TEXT[priority]} first.",
-               priority=priority)
+        reason(r, "priority_applied", f"You said {PRIORITY_TEXT[priority]} matters most. Plans that cover all your drugs "
+               f"and cost within {dollars(BAND)} a year of the cheapest are ordered by that.", priority=priority)
     return near + tie_order(rest)
 
 
-def rank_plans(result, priority="cost", extra_help=False, info=None):
-    """Ranked plans with reasons. result is what compare_plans() returns."""
+def rank_plans(result, priority="cost", extra_help=False, info=None, names=None):
+    """Ranked plans with reasons. result is what compare_plans() returns. names maps the engine's drug
+    names to the ones the person picked ("Farxiga 10 mg"), for the reason sentences."""
     info = plan_info() if info is None else info
+    names = names or {}
     priority = PRIORITIES.get(priority, priority)  # page 4 answer or the short code
-    if priority not in PRIORITY_TEXT:
+    has_drugs = any(p.get("medication_inputs") or p["flags"] or p.get("annual_medication_cost") for p in result["plans"])
+    if priority not in PRIORITY_TEXT or not has_drugs:  # with no drugs it's premium only
         priority = "cost"
-    rows = [build_row(p, info, extra_help) for p in result["plans"]]
+    rows = [build_row(p, info, extra_help, names) for p in result["plans"]]
     covered = order_covered([r for r in rows if r["group"] == 1], priority, extra_help)
     partial = sorted([r for r in rows if r["group"] == 2],
                      key=lambda r: (len(r["facts"]["drugs_not_covered"]), r["cost_used_for_ranking"]))
@@ -158,20 +162,26 @@ def rank_plans(result, priority="cost", extra_help=False, info=None):
     ranked = covered + partial + unknown
     cheapest = min(covered, key=lambda r: r["cost_used_for_ranking"]) if covered else None
 
+    plans_like = "the plans that cover all your drugs" if has_drugs else "all the plans"
     for rank, r in enumerate(ranked, 1):
         r["rank"] = rank
         f = r["facts"]
+        # near tie and priority reasons were added while ordering, they go after coverage and cost
+        ordering, r["reasons"] = r["reasons"], []
+        if not has_drugs:
+            r["group_label"] = "No medications entered"
         if r["group"] == 1:
-            reason(r, "covers_all_drugs", "Covers all your drugs.")
+            if has_drugs:
+                reason(r, "covers_all_drugs", "Covers all your drugs.")
             if r is cheapest:
-                text = (f"Lowest premium with Extra Help of the plans that cover all your drugs: {dollars(f['extra_help_monthly_premium'])} a month."
-                        if extra_help else f"Lowest estimated cost of the plans that cover all your drugs: {dollars(f['annual_total'])} a year.")
+                text = (f"Lowest premium with Extra Help of {plans_like}: {dollars(f['extra_help_monthly_premium'])} a month."
+                        if extra_help else f"Lowest estimated cost of {plans_like}: {dollars(f['annual_total'])} a year.")
                 reason(r, "lowest_cost", text, amount=r["cost_used_for_ranking"])
             else:
                 diff = r["cost_used_for_ranking"] - cheapest["cost_used_for_ranking"]
                 if diff > 0:
                     what = "more a year in premiums" if extra_help else "more a year"
-                    reason(r, "costs_more_than_cheapest", f"About {dollars(diff)} {what} than the cheapest plan that covers all your drugs ({cheapest['plan_name']}).",
+                    reason(r, "costs_more_than_cheapest", f"About {dollars(diff)} {what} than the cheapest of {plans_like} ({cheapest['plan_name']}).",
                            difference=diff, cheapest_plan=cheapest["plan_name"])
         elif r["group"] == 2:
             if f["pharmacy_status"] == "out_of_network":
@@ -183,6 +193,7 @@ def rank_plans(result, priority="cost", extra_help=False, info=None):
                        "and it doesn't count toward the $2,100 yearly limit.", drugs=f["drugs_not_covered"], amount=f["not_covered_cost"])
         else:
             reason(r, "no_estimate", "We couldn't estimate this plan.", details=f["why_no_estimate"])
+        r["reasons"] += ordering
         if extra_help and f["extra_help_monthly_premium"] is not None and r["group"] != 3 and r is not cheapest:
             reason(r, "ranked_by_extra_help_premium", f"With Extra Help this plan's premium would be {dollars(f['extra_help_monthly_premium'])} a month.",
                    amount=f["extra_help_monthly_premium"])

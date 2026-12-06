@@ -72,6 +72,13 @@ class Ranking(unittest.TestCase):
         self.assertEqual(order(result), ["one", "out"])
         self.assertIn("pharmacy_out_of_network", codes(result, "out"))
 
+    def test_no_drugs_is_premium_only(self):
+        plans = {"plans": [plan("a", 120, premium=10), plan("b", 0, premium=0)]}
+        result = rank_plans(plans, priority="Higher quality rating", info=info(a=5, b=2))
+        self.assertEqual(order(result), ["b", "a"])
+        self.assertNotIn("covers_all_drugs", codes(result, "b"))
+        self.assertNotIn("priority_applied", codes(result, "b"))
+
     def test_every_plan_explained(self):
         plans = {"plans": [plan("a", 1000), plan("b", 1500, [("not_covered", "x")]), plan("c", None)]}
         result = rank_plans(plans, info={})

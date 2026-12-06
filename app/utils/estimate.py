@@ -3,6 +3,7 @@
 The cost engine lives in planwise_data/scripts (Rechelle's compare_plans), so we add that folder to the path.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,6 +26,19 @@ DAYS = {"30 days": 30, "60 days": 60, "90 days": 90}
 
 def is_pill(form):
     return form in PILL_FORMS
+
+
+def friendly_name(med):
+    """Turns "FARXIGA (Oral Pill)" and "10 mg" into "Farxiga 10 mg"."""
+    name = re.sub(r"\s*\(.*\)$", "", med["name"])
+    if name.isupper():
+        name = name.title()
+    return f"{name} {med['dosage']}"
+
+
+def drug_names(state):
+    """The engine's drug names -> the names the person picked."""
+    return {m["full_name"]: friendly_name(m) for m in state.get("medications", [])}
 
 
 def build_profile(state):
