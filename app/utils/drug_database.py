@@ -1,3 +1,4 @@
+# Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
 """RxNorm prescribable content database using local data"""
 import sqlite3
 import requests
