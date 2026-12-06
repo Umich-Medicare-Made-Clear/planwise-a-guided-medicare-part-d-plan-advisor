@@ -1,17 +1,12 @@
-"""Save NLM RxTerms details for every catalog medication in reference.rxterms.
+"""Fetch RxTerms details (strength, dose form) for every drug in clean.drug_catalog
+and save them to reference.rxterms. The cost engine needs these to price a drug.
 
-The cost engine prices a medication only when its structured strength and dose form are
-known (medication_details() in intake_data.py). This script stores those details for every
-medication in clean.drug_catalog, so the app and engine never need the network at run time.
+    python scripts/download_rxterms.py
+    python scripts/download_rxterms.py --from-dir FOLDER   # load saved <rxcui>.json files first
 
-    python scripts/download_rxterms.py                       # fetch what is missing
-    python scripts/download_rxterms.py --from-dir FOLDER     # first load saved <rxcui>.json files
-
-Saved files from the original handoff (data/reference/rxterms/) are always loaded first, keeping
-their original retrieval time. Medications already in the table are skipped, so the script can be
-stopped and rerun. Source: https://lhncbc.nlm.nih.gov/RxNav/APIs/RxTermsAPIs.html (public; NLM
-asks for at most 20 requests per second per IP, and this script stays under that).
-Close the app before running: DuckDB allows one writer at a time.
+Drugs already in the table are skipped. The 5 json files from the original handoff
+(data/reference/rxterms/) get loaded first so they keep their retrieval dates.
+NLM allows 20 requests/sec, we use 8. Close the app before running this.
 """
 import argparse
 import datetime
@@ -36,7 +31,7 @@ TABLE = """
 CREATE SCHEMA IF NOT EXISTS reference;
 CREATE TABLE IF NOT EXISTS reference.rxterms (
     rxcui VARCHAR PRIMARY KEY,
-    has_details BOOLEAN,          -- false when RxTerms returned no rxtermsProperties
+    has_details BOOLEAN,
     full_name VARCHAR,
     full_generic_name VARCHAR,
     brand_name VARCHAR,
@@ -48,7 +43,7 @@ CREATE TABLE IF NOT EXISTS reference.rxterms (
     suppress VARCHAR,
     source_url VARCHAR,
     retrieved_utc TIMESTAMPTZ,
-    payload JSON                  -- unchanged API response, read by medication_details()
+    payload JSON  -- raw response, medication_details() reads this
 );
 """
 
@@ -109,14 +104,14 @@ def main():
     parser.add_argument("--from-dir", type=Path, help="also load saved <rxcui>.json files from this folder")
     args = parser.parse_args()
     if not DB.exists():
-        sys.exit(f"Database not found: {DB}. From the repository root run: python run.py data")
+        sys.exit(f"No database at {DB}. Run python run.py data from the repo root first.")
 
     with duckdb.connect(str(DB)) as con:
         con.execute(TABLE)
         catalog = {r[0] for r in con.execute("SELECT rxcui FROM clean.drug_catalog").fetchall()}
         loaded = load_saved(con, SAVED_FILES, catalog)
         if args.from_dir:
-            # Previously saved files from the original handoff win over --from-dir copies.
+            # handoff files take priority over --from-dir
             have = {r[0] for r in con.execute("SELECT rxcui FROM reference.rxterms").fetchall()}
             loaded += load_saved(con, args.from_dir, catalog - have)
         have = {r[0] for r in con.execute("SELECT rxcui FROM reference.rxterms").fetchall()}
@@ -142,7 +137,7 @@ def main():
             "SELECT count(*), count(*) FILTER (WHERE has_details) FROM reference.rxterms").fetchone()
         print(f"reference.rxterms: {total} medications, {details} with strength/form details")
     if failed:
-        sys.exit(f"{len(failed)} requests failed; rerun to retry them.")
+        sys.exit(f"{len(failed)} requests failed, run again to retry them.")
 
 
 if __name__ == "__main__":

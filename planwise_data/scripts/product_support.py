@@ -11,7 +11,7 @@ def product_support(med):
         raise ValueError('unsupported_medication_type: only conventional oral tablets with structured RxTerms information are supported')
     if re.search(r'insulin|vaccine|antigen|live attenuated',info.get('fullGenericName',''),re.I):
         raise ValueError('special_medication_rules: product requires separate rules')
-    return {'status':'supported_type','dose_form':info['rxnormDoseForm'],'reference':f'data/reference/rxterms/{med["rxcui"]}.json'}
+    return {'status':'supported_type','dose_form':info['rxnormDoseForm'],'reference':f'reference.rxterms rxcui={med["rxcui"]}'}
 
 def dispensing_fee(network,supply,med):
     """No fee-class inference from a clinical drug name or term type.
@@ -21,8 +21,7 @@ fee classifications remain usable; other unequal-fee records stay unavailable.
 """
     brand=network.get(f'brand_dispensing_fee_{supply}')
     generic=network.get(f'generic_dispensing_fee_{supply}')
-    catalog=json.loads((ROOT/'data/reference/dispensing_fee_classifications.json').read_text())
-    reviewed=catalog.get(med['ndc'])
+    reviewed=(records('SELECT rxcui,fee_class FROM reference.dispensing_fee_classifications WHERE ndc=?',[med['ndc']]) or [None])[0]
     if reviewed and reviewed['rxcui']==med['rxcui']:
         value=network.get(f'{reviewed["fee_class"]}_dispensing_fee_{supply}')
         basis='reviewed_'+reviewed['fee_class']

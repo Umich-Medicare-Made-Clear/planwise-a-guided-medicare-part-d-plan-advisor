@@ -14,24 +14,18 @@ def load_catalogs():
     meds=records("SELECT rxcui,name AS display_name,tty FROM clean.drug_catalog WHERE name_status='mapped' ORDER BY name")
     pharmacies=records("SELECT pharmacy_number AS location_id,pharmacy_number,npi,name AS organization_name,address,city,state,substr(postal_code,1,5) AS zip_code,source_network_zip FROM clean.pharmacy_directory WHERE nppes_status='A' ORDER BY name,address")
     for p in pharmacies:p['location_name']=f"{p['organization_name']} — {p['address']}, {p['city']}, {p['state']} {p['zip_code']}"
-    verified=R/'data/reference/pharmacy_verified.json'
-    if verified.exists():
-        by_id={p['location_id']:p for p in pharmacies}
-        for p in json.loads(verified.read_text()):by_id[p['location_id']]=p
-        pharmacies=list(by_id.values())
+    # verified pharmacies replace directory rows with the same id
+    by_id={p['location_id']:p for p in pharmacies}
+    for p in records("SELECT location_id,pharmacy_number,npi,organization_name,address,city,state,zip_code,source_network_zip,location_name,verified_aliases,source_url,retrieved_utc::VARCHAR AS retrieved_utc FROM reference.pharmacy_verified"):by_id[p['location_id']]=p
+    pharmacies=list(by_id.values())
     return meds,pharmacies
 
 def medication_details(rxcui,allow_network=False):
+    """Reads saved RxTerms details from reference.rxterms. allow_network isn't used anymore, kept for old callers."""
     if not records('SELECT rxcui FROM clean.drug_catalog WHERE rxcui=?',[str(rxcui)]):raise ValueError('RXCUI is not in the Michigan formulary catalog.')
-    p=R/'data/reference/rxterms'/(str(rxcui)+'.json')
-    if not p.exists():
-        if not allow_network:raise ValueError('Structured strength/form not cached. Fetch RxTerms details explicitly with allow_network=True; do not guess from the name.')
-        import requests
-        url=f'https://rxnav.nlm.nih.gov/REST/RxTerms/rxcui/{rxcui}/allinfo.json'
-        response=requests.get(url,timeout=30);response.raise_for_status();payload=response.json()
-        p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_text(json.dumps({'source_url':url,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'payload':payload},indent=2))
-    data=json.loads(p.read_text())['payload'].get('rxtermsProperties',{})
+    saved=records('SELECT payload FROM reference.rxterms WHERE rxcui=?',[str(rxcui)])
+    if not saved:raise ValueError('Structured strength/form not cached. Run scripts/download_rxterms.py; do not guess from the name.')
+    data=json.loads(saved[0]['payload']).get('rxtermsProperties') or {}
     if str(data.get('rxcui'))!=str(rxcui) or not data.get('strength') or not data.get('rxnormDoseForm'):
         raise ValueError('Structured strength/form is unavailable; clarify the medication rather than inventing values.')
     if data.get('suppress') not in ('',None,'N'):raise ValueError('RxTerms product is suppressed; review before selection.')
