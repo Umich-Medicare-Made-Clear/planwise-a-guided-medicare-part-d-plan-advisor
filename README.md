@@ -1,12 +1,12 @@
 # PlanWise: a guided Medicare Part D plan advisor
 
-PlanWise helps people on Medicare compare stand-alone prescription drug (Part D) plans, even if they don't know insurance terms. It asks simple questions about their medications and pharmacy, estimates yearly costs from CMS plan data, and explains the results in plain language.
+PlanWise helps people on Medicare pick a stand-alone prescription drug (Part D) plan without needing to know insurance terms. You tell it your medications and pharmacy, and it estimates what each plan would cost you for the year and explains the results in plain language.
 
-Scope for this prototype is 12 Michigan stand-alone Part D plans using CMS 2026 Q3 data. All test profiles are synthetic.
+This prototype covers the 12 stand-alone Part D plans in Michigan, using CMS data from 2026 Q3. All test profiles are synthetic.
 
 ## How to run
 
-You need Python 3.11 or newer (we used 3.12) and internet for the first run.
+You need Python 3.11 or newer (we used 3.12) and an internet connection the first time.
 
 ```sh
 git clone https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor.git
@@ -19,70 +19,66 @@ python -m venv .venv
 python run.py
 ```
 
-`python run.py` will:
+`run.py` installs the packages, downloads our data (about 15 MB) from the [data-v2 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v2), runs the tests and starts the app at http://localhost:8501. If you already have the data, it skips the download.
 
-1. Install the packages in `requirements.txt` and `planwise_data/requirements.txt`
-2. Download our prepared data (about 15 MB) from the [data-v2 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v2), check the checksum and unzip it into `planwise_data/data/`. It skips this if the data is already there, and tells you if it's from an older release. Run `python run.py data --update` to get the new one.
-3. Run the cost engine and app tests
-4. Start the app at http://localhost:8501
+You can also run one step at a time: `python run.py setup`, `data`, `test` or `app`. If you have data from an older release, `python run.py data --update` gets the new one. If the download fails, get `planwise_data_v2.zip` from the release page and run `python run.py data --zip path/to/planwise_data_v2.zip`.
 
-You can also run each step on its own with `python run.py setup`, `data`, `test` or `app`.
+### The LLM (optional)
 
-Two more commands for working on the data. You don't need these to run the app.
+An LLM rewords the plain-language summary on the results page and answers questions in the helper chat. It doesn't pick plans or work out costs. Our code does that, and it checks the LLM's wording. If there's no LLM, the app still works and shows the summary our code wrote.
 
-- `python run.py references` rebuilds the reference tables in the database (drug details, brand names, network pharmacies, ZIP locations, plan types and Extra Help premiums, verified pharmacies, fee classifications and sources). This also runs on its own the first time if the tables are missing.
-- `python run.py rebuild --yes` rebuilds the whole database from the original sources. More on this below.
-
-If the download doesn't work, download `planwise_data_v2.zip` from the release page yourself and run:
-
-```sh
-python run.py data --zip path/to/planwise_data_v2.zip
-```
-
-### Plain-language summary
-
-The recommendations page has a plain-language summary. Our code writes it from the estimates, and an LLM rewrites it to read easier. Code checks the LLM's version (the numbers, plans and order can't change) and uses our own version if it fails or there's no LLM. By default it uses [Ollama](https://ollama.com) on your computer:
+By default it uses [Ollama](https://ollama.com) on your computer:
 
 ```sh
 ollama pull qwen3.5:9b
 ```
 
-To use Gemini instead, make a `.env` file at the repo root with:
+To use Gemini instead, make a `.env` file at the repo root (it's gitignored):
 
 ```
 PLANWISE_LLM=gemini
 GEMINI_API_KEY=your key from Google AI Studio
 ```
 
-`OLLAMA_MODEL` and `GEMINI_MODEL` change the model, and `PLANWISE_LLM=off` skips the LLM. Don't commit `.env`.
-
-To see how a model does on a few test profiles, run `python tests/eval_report.py --show` from `app/`.
-
-`PLANWISE_DEBUG=1` in `.env` shows the testing sections in the app (intake and ranking data, drug ids).
+Other settings: `OLLAMA_MODEL` or `GEMINI_MODEL` to change the model, `PLANWISE_LLM=off` to turn it off, and `PLANWISE_DEBUG=1` to show the testing sections in the app.
 
 ## What's in the repo
 
 | Folder | What's in it |
 |---|---|
-| `app/` | Streamlit app with the intake questions and results page |
-| `planwise_data/` | CMS data pipeline, cost engine (`scripts/cost_engine.py`), tests, review notebooks and docs. It has its own [README](planwise_data/README.md). |
-| `planwise_data/data/` | Database and saved lookups. Not in git, `run.py` downloads it. |
-| `notebooks/earlier_milestones/` | Earlier review notebooks for the data integration and intake work |
+| `app/` | The Streamlit app. See its [README](app/README.md). |
+| `planwise_data/` | CMS data pipeline, cost engine, tests and docs. See its [README](planwise_data/README.md). |
+| `planwise_data/data/` | The database. Not in git, `run.py` downloads it. |
+| `notebooks/` | `data_overview.ipynb` shows every table in the database. `earlier_milestones/` has earlier review notebooks. |
 | `docs/handoffs/` | Team handoff notes by date |
 | `test_data/` | 30 synthetic intake profiles |
 | `archive/` | The repo before we reorganized it. [REORGANIZATION_MAP.md](REORGANIZATION_MAP.md) shows where everything moved. |
 
-## About the data
+## Data
 
-`planwise.duckdb` is built from the CMS Prescription Drug Plan Formulary, Pharmacy Network and Pricing files (2026 Q3), plus saved lookups from NLM RxNorm/RxTerms for drug details and the NPPES registry for pharmacies. The data release has the finished database, so you can reproduce our results without the raw files. The table `reference.sources` lists every source with its URL, version and download date.
+We don't own any of the data. All of it is free and public:
 
-To rebuild from the original sources, run `python run.py rebuild --yes`. It's about a 2.5 GB download and needs around 4 GB of free disk. It runs the steps from "To rebuild from source" in the [planwise_data README](planwise_data/README.md), then builds the reference tables and runs the tests. It overwrites the files in `planwise_data/evidence/` and still needs the saved registry lookups in `planwise_data/data/reference/` from the data release. Downloads are checked against `planwise_data/evidence/download_manifest.json`.
+| Source | Owner | What we use it for | Terms |
+|---|---|---|---|
+| [Formulary, Pharmacy Network and Pricing files](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/quarterly-prescription-drug-plan-formulary-pharmacy-network-and-pricing-information), 2026 Q3 | CMS | Plans, drug lists, prices, pharmacy networks | Public domain |
+| [CY 2026 Landscape file](https://www.cms.gov/files/zip/cy2026-landscape-202609.zip) | CMS | Plan types and Extra Help premiums | Public domain |
+| [NPPES NPI Registry](https://npiregistry.cms.hhs.gov/api-page) | CMS | Pharmacy names and addresses | Public domain |
+| [RxNav (RxNorm, RxTerms)](https://lhncbc.nlm.nih.gov/RxNav/) | National Library of Medicine | Drug names, strengths, forms and brand names | Free, see the [terms of service](https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html) |
+| [Census ZCTA Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html), 2025 | U.S. Census Bureau | ZIP code locations, for pharmacy distances | Public domain |
 
-A rebuild might not match our release exactly. CMS may take down the Q3 2026 files once newer quarters come out, and the RxNorm and NPPES lookups return current data.
+This product uses publicly available data courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
+
+Our data release is these sources combined into one DuckDB database, so you can reproduce our results without the raw files. The `reference.sources` table lists each source with its URL, version and download date.
+
+To build it yourself from the original sources, run `python run.py rebuild --yes`. It's about a 2.5 GB download and needs around 4 GB of free disk. It still uses the saved registry lookups from our release, and it overwrites the files in `planwise_data/evidence/`. The result might not match our release exactly, since CMS may take down the Q3 files and RxNav and NPPES return current data. `python run.py references` rebuilds only the reference tables.
+
+## About the code
+
+Our team wrote the code, with help from Claude Sonnet and Claude Opus (Anthropic). Code copied or adapted from somewhere else has a link to the source in a comment next to it. The prompts for the data and cost engine work are in [planwise_data/PROMPT_LOG.md](planwise_data/PROMPT_LOG.md).
 
 ## Publishing a new data release
 
-From the repo root, after updating `planwise_data/data/`:
+After updating `planwise_data/data/`, from the repo root:
 
 ```sh
 tar -a -cf planwise_data_v3.zip -C planwise_data data      # windows
@@ -90,4 +86,4 @@ tar -a -cf planwise_data_v3.zip -C planwise_data data      # windows
 gh release create data-v3 planwise_data_v3.zip --title "Data v3" --notes "what changed"
 ```
 
-Then update `RELEASE_TAG`, `RELEASE_ASSET` and `RELEASE_SHA256` at the top of `run.py` and the release link in this README. You can get the checksum with `sha256sum planwise_data_v3.zip` (or `Get-FileHash planwise_data_v3.zip` on windows). Don't commit the zip.
+Then update `RELEASE_TAG`, `RELEASE_ASSET` and `RELEASE_SHA256` at the top of `run.py` and the release link above. Get the checksum with `sha256sum` (or `Get-FileHash` on windows). Don't commit the zip.
