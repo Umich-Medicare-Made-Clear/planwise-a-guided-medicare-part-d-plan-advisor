@@ -4,9 +4,24 @@ import streamlit as st
 
 from utils.pharmacy_directory import (
     load_pharmacies,
+    nearby_label,
+    nearest_pharmacies,
     pharmacy_label,
     pharmacy_location_record,
 )
+
+
+def pick_nearby(message):
+    """Show the closest pharmacies that take all 12 plans and return the one picked."""
+    st.info(message)
+    zip_code = st.text_input("Your ZIP code", value=st.session_state.get("zip_code", ""), max_chars=5)
+    if len(zip_code) != 5 or not zip_code.isdigit():
+        return None
+    nearby = nearest_pharmacies(zip_code)
+    if not nearby:
+        st.warning("We couldn't find that ZIP code in Michigan. Check the ZIP and try again.")
+        return None
+    return st.radio("Pharmacies near you", nearby, format_func=nearby_label, index=0)
 
 st.title("Your pharmacy preferences")
 st.write(
@@ -27,7 +42,14 @@ no_preference = st.checkbox(
 
 selected_pharmacy = None
 pharmacy = ""
-if not no_preference:
+if no_preference:
+    # cost estimates need a pharmacy, so use one close by
+    selected_pharmacy = pick_nearby(
+        "We'll estimate your costs at a pharmacy near you. "
+        "These are the closest ones that work with all 12 plans we compare."
+    )
+    pharmacy = selected_pharmacy["name"] if selected_pharmacy else ""
+else:
     try:
         pharmacies = load_pharmacies()
     except Exception as e:
@@ -35,13 +57,20 @@ if not no_preference:
         st.warning(f"Could not load the pharmacy directory ({e}). Enter a name instead.")
 
     if pharmacies:
-        selected_pharmacy = st.selectbox(
-            "Search and select your pharmacy",
-            pharmacies,
-            index=None,
-            format_func=pharmacy_label,
-            placeholder="Type a pharmacy name, address, or city",
-        )
+        not_listed = st.checkbox("My pharmacy isn't listed.")
+        if not_listed:
+            selected_pharmacy = pick_nearby(
+                "If your pharmacy isn't listed, it isn't in any of these plans' networks. "
+                "These are the closest pharmacies that work with all 12 plans we compare."
+            )
+        else:
+            selected_pharmacy = st.selectbox(
+                "Search and select your pharmacy",
+                pharmacies,
+                index=None,
+                format_func=pharmacy_label,
+                placeholder="Type a pharmacy name, address, or city",
+            )
         pharmacy = selected_pharmacy["name"] if selected_pharmacy else ""
     else:
         pharmacy = st.text_input(
@@ -72,19 +101,18 @@ with back_col:
 with continue_col:
     if st.button("Continue", use_container_width=True):
 
-        if not pharmacy.strip() and not no_preference:
-            st.error("Please enter a pharmacy or select that you don't have a preference.")
+        if not pharmacy.strip():
+            st.error("Please pick a pharmacy. If you don't have one, enter your ZIP code to see pharmacies near you.")
 
         elif switch_pharmacy is None:
             st.error("Please answer whether you would consider a different pharmacy.")
 
         else:
-            st.session_state.pharmacy = (
-                "No preference" if no_preference else pharmacy.strip()
-            )
+            # with no preference this is the nearby pharmacy they picked
+            st.session_state.pharmacy = pharmacy.strip()
             st.session_state.pharmacy_location = (
                 pharmacy_location_record(selected_pharmacy)
-                if selected_pharmacy and not no_preference
+                if selected_pharmacy
                 else None
             )
             st.session_state.no_pharmacy_preference = no_preference
