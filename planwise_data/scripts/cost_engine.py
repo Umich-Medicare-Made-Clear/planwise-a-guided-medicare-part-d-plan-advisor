@@ -79,6 +79,10 @@ reference.plan_landscape):
 The fill that crosses $2,100 is split: the member pays only the part before the cap.
 Without a plan type we can't apply the cap, so we only estimate when the bigger number
 stays under $2,100 for the year (the cap can't be reached either way).
+
+Drugs with covered=False (the plan doesn't cover it, or the pharmacy is out of network)
+cost the full price every fill. The plan pays nothing, so they don't go toward the
+deductible or the cap, and the member keeps paying for them after the cap.
 """
     premium, deductible = money(plan['premium']), money(plan['deductible'])
     if deductible > 615:
@@ -91,6 +95,13 @@ stays under $2,100 for the year (the cap can't be reached either way).
     events = [(day, d) for d in drugs for day in scheduled_dates(d.get('days_supply', 30))]
     for fill_date, drug in sorted(events, key=lambda e: (e[0], e[1]['ndc'])):
         gross = drug['gross_per_fill']
+        if not drug.get('covered', True):
+            ledger.append({'date': fill_date.isoformat(), 'ndc': drug['ndc'], 'days_supply': drug.get('days_supply', 30),
+                           'medication_name': drug['medication_name'], 'covered': False,
+                           'gross_cost': gross, 'deductible_paid': ZERO,
+                           'post_deductible_payment': gross, 'member_payment': gross,
+                           'deductible_remaining': remaining, 'counted_toward_cap': counted})
+            continue
         before = remaining
         ded_paid = min(remaining, gross) if drug['deductible_applies'] else ZERO
         remaining -= ded_paid
@@ -117,7 +128,7 @@ stays under $2,100 for the year (the cap can't be reached either way).
         if cap_date is None and counted >= THRESHOLD:
             cap_date = fill_date.isoformat()
         ledger.append({'date': fill_date.isoformat(), 'ndc': drug['ndc'], 'days_supply': drug.get('days_supply', 30),
-                       'medication_name': drug['medication_name'],
+                       'medication_name': drug['medication_name'], 'covered': True,
                        'gross_cost': gross, 'deductible_paid': ded_paid,
                        'post_deductible_payment': share, 'member_payment': due,
                        'deductible_remaining': remaining, 'counted_toward_cap': counted})
@@ -135,6 +146,7 @@ stays under $2,100 for the year (the cap can't be reached either way).
             'annual_gross_drug_cost': annual_gross,
             'deductible_paid': sum((r['deductible_paid'] for r in ledger), ZERO),
             'counted_toward_cap': counted, 'cap_reached_on': cap_date,
+            'not_covered_cost': sum((r['member_payment'] for r in ledger if not r['covered']), ZERO),
             'monthly_costs': monthly, 'fill_ledger': ledger,
             'fill_count': len(ledger),
             'peak_monthly_total': max(r['total'] for r in monthly),
@@ -182,15 +194,54 @@ def fee_for(network, supply, med, tty, selected):
         return (value if value is not None else ZERO), f'{kind}_fee_from_product_type', True
 
 
+def full_price(con, med, supply, network):
+    """Price of one fill when the plan pays nothing (drug not covered or pharmacy out of network).
+
+Average price per pill from the plans that do cover the drug, plus the pharmacy fee. The
+real cash price at the counter is usually higher, so this is a low guess. Returns the
+drug row for simulate(), or raises when no plan lists the drug.
+"""
+    price_sql = '''SELECT avg(unit_cost) AS unit_cost, min(tty) AS tty FROM clean.named_plan_drugs
+        WHERE ndc=? AND rxcui=? AND days_supply=? HAVING count(*) > 0'''
+    rows = query(con, price_sql, [med['ndc'], med['rxcui'], supply]) or query(con, price_sql, [med['ndc'], med['rxcui'], 30])
+    if not rows: raise ValueError('Medication lacks unique formulary price match on any plan: ' + med['ndc'])
+    unit_cost, tty = number(rows[0]['unit_cost']), rows[0]['tty']
+    fee, fee_basis, floor = ZERO, 'none', ZERO
+    if network:
+        fee, fee_basis, _ = fee_for(network, supply, med, tty, False)
+        floor = number(network['floor_price'])
+    gross = money(max(unit_cost * number(med['quantity_per_fill']) + number(fee), floor))
+    return {'ndc': med['ndc'], 'rxcui': med['rxcui'], 'medication_name': med['medication_name'],
+            'quantity_per_fill': med['quantity_per_fill'], 'days_supply': supply, 'tier': None,
+            'unit_cost': unit_cost, 'dispensing_fee': fee, 'dispensing_fee_basis': fee_basis,
+            'floor_price': floor, 'gross_per_fill': gross, 'covered': False}
+
+
+def yearly(drug):
+    return money(drug['gross_per_fill'] * len(scheduled_dates(drug['days_supply'])))
+
+
 def compare_plans(intake, db=DB):
     if not isinstance(intake, dict) or not isinstance(intake.get('tier1'), dict):
         return {'status': 'invalid_or_unsupported_input', 'errors': ['Profile must contain a tier1 record'], 'plans': []}
     t = intake['tier1']
     errors = []
     if t.get('lives_in_michigan') != 'Yes': errors.append('Michigan residence must be confirmed')
-    if t.get('extra_help_status') != 'No': errors.append('Only profiles without Extra Help are supported')
+    # extra help drug pricing isn't in the mvp. we estimate without it and flag it on every plan
+    if t.get('extra_help_status') not in ('No', 'Yes', "I don't know"): errors.append('Extra Help answer is required')
     meds = t.get('medications')
     if not isinstance(meds, list): meds = []; errors.append('Medication list is required')
+    # forms we can't price yet (inhalers, liquids, injections...) are left out of the estimate
+    # and flagged, instead of rejecting the whole profile
+    priced, left_out = [], []
+    for med in meds:
+        try:
+            if isinstance(med, dict) and isinstance(med.get('rxcui'), str): product_support(med)
+            priced.append(med)
+        except ValueError as exc:
+            if 'unsupported_medication_type' in str(exc) or 'special_medication_rules' in str(exc): left_out.append(med)
+            else: priced.append(med)  # validation below reports it
+    meds = priced
     if meds:
         try:
             errors.extend(validate_selected_medications(meds))
@@ -206,20 +257,19 @@ def compare_plans(intake, db=DB):
             errors.append('Medication identifiers must be strings'); continue
         if med.get('ndc') in seen: errors.append('Duplicate medication product requires clarification')
         seen.add(med.get('ndc'))
-        try:
-            product_support(med)
-        except (ValueError, TypeError, KeyError) as exc:
-            errors.append(str(exc))
     metadata = {'plan_year': 2026, 'source_release': 'Q3 2026',
                 'schedule': '2026-01-01 then each medication’s selected 30/60/90-day interval through 2026-12-31; 13/7/5 full fills respectively',
                 'validation': 'Prototype: internal arithmetic checks; not independently validated against Plan Finder',
-                'assumptions': ['Synthetic profile; no Extra Help or other payer contributions',
+                'not_included': [m.get('medication_name') for m in left_out],
+                'assumptions': ['Extra Help is not applied, even if the person has it; no other payer contributions',
+                    'Only pills (tablets, capsules, films) are priced; other forms are left out of the estimate and flagged',
                     'In-area retail pharmacy; unchanged medications, prices and enrollment all year',
                     'Price proxy = max(unit cost × quantity + supported dispensing fee, pharmacy floor price)',
                     'All simultaneous fills processed in National Drug Code order',
                     'No drug substitution, mail order, income surcharges or late-enrollment penalties',
                     'Annual premium is separate from drug spending and deductible payments',
                     '$2,100 yearly out-of-pocket cap applied using each plan’s CMS benefit type (basic or enhanced); the fill that crosses it is split',
+                    'Drugs a plan doesn’t cover, and all drugs at a pharmacy outside its network, are priced at the average plan price per unit plus the pharmacy fee and don’t count toward the deductible or cap',
                     'No plan ranking or recommendation is produced'],
                 'preferences': {'tier2': intake.get('tier2', {}), 'tier3': intake.get('tier3', {})}}
     if errors: return {**metadata, 'status': 'invalid_or_unsupported_input', 'errors': sorted(set(errors)), 'plans': []}
@@ -239,18 +289,40 @@ def compare_plans(intake, db=DB):
             output = {k: plan[k] for k in ('contract_id', 'plan_id', 'segment_id', 'plan_name', 'premium', 'deductible', 'drug_benefit_category')}
             output.update(status='estimate_unavailable', annual_total=None, annual_medication_cost=None,
                           annual_premium=money(plan['premium']) * 12, warnings=[], unavailable_reasons=[], flags=[])
+            if t['extra_help_status'] == 'Yes':
+                output['flags'].append({'code': 'extra_help_not_applied', 'medication': None,
+                    'message': "You get Extra Help, but this estimate doesn't include it. With Extra Help you'd likely pay much less."})
+            elif t['extra_help_status'] == "I don't know":
+                output['flags'].append({'code': 'extra_help_not_applied', 'medication': None,
+                    'message': "If you qualify for Extra Help you could pay much less. This estimate doesn't include it."})
+            for med in left_out:
+                output['flags'].append({'code': 'not_included', 'medication': med.get('medication_name'),
+                    'message': "We can't estimate this kind of drug yet, so it's not in the total. Ask the plan what it costs."})
             drugs = []
             try:
                 if plan['plan_suppressed_yn'] != 'N': raise ValueError('Plan suppressed or suppression status unknown')
-                network = query(con, 'SELECT * FROM clean.pharmacy_network WHERE contract_id=? AND plan_id=? AND segment_id=? AND pharmacy_number=?', key + [t['pharmacy_location']['pharmacy_number']])
-                if meds and len(network) != 1: raise ValueError('Selected pharmacy has no unique network match')
-                if meds:
+                pharmacy_number = t['pharmacy_location']['pharmacy_number']
+                network = query(con, 'SELECT * FROM clean.pharmacy_network WHERE contract_id=? AND plan_id=? AND segment_id=? AND pharmacy_number=?', key + [pharmacy_number])
+                if len(network) > 1: raise ValueError('Selected pharmacy has no unique network match')
+                in_network = len(network) == 1 and network[0]['pharmacy_retail'] == 'Y' and network[0]['in_area_flag'] == 1
+                if meds and in_network:
                     n = network[0]
-                    if n['pharmacy_retail'] != 'Y' or n['in_area_flag'] != 1: raise ValueError('An in-area retail pharmacy is required')
                     if n['preferred_status_retail'] not in ('Y', 'N'): raise ValueError('Unknown pharmacy preference status')
                     channel = 'pref' if n['preferred_status_retail'] == 'Y' else 'nonpref'
                     output['pharmacy_status'] = 'preferred' if channel == 'pref' else 'standard'
-                for med in meds:
+                elif meds:
+                    # the plan won't pay at this pharmacy, everything is full price.
+                    # fee and floor price come from another plan's contract with the same pharmacy
+                    output['pharmacy_status'] = 'out_of_network'
+                    other = query(con, '''SELECT * FROM clean.pharmacy_network WHERE pharmacy_number=? AND pharmacy_retail='Y'
+                        ORDER BY in_area_flag DESC, contract_id, plan_id, segment_id LIMIT 1''', [pharmacy_number])
+                    for med in meds:
+                        drugs.append(full_price(con, med, int(med['days_supply']), other[0] if other else None))
+                    total = sum((yearly(d) for d in drugs), ZERO)
+                    output['flags'].append({'code': 'pharmacy_out_of_network', 'medication': None,
+                        'message': f"Your pharmacy isn't in this plan's network, so the plan won't pay for your drugs there. "
+                                   f"We estimated full price, about ${total:,.0f} a year, and it could be more."})
+                for med in (meds if in_network else []):
                     supply = int(med['days_supply'])
                     price_sql = '''SELECT d.*,f.selected_drug_yn FROM clean.named_plan_drugs d
                         JOIN clean.formulary f ON d.formulary_id=f.formulary_id AND d.formulary_version=f.formulary_version
@@ -262,6 +334,11 @@ def compare_plans(intake, db=DB):
                         matches = query(con, price_sql, key + [med['ndc'], med['rxcui'], 30])
                         if len(matches) == 1:
                             flag(output, 'price_from_30_day', med, f"The plan doesn't list a {supply}-day price for this drug, so we used its 30-day price per pill.")
+                    if not matches:
+                        drugs.append(full_price(con, med, supply, n))
+                        flag(output, 'not_covered', med, f"This plan doesn't cover this drug. You'd pay full price, about ${yearly(drugs[-1]):,.0f} a year, "
+                                                         "and it doesn't count toward your deductible or the $2,100 cap.")
+                        continue
                     if len(matches) != 1: raise ValueError(f'Medication lacks unique formulary/{supply}-day price match: ' + med['ndc'])
                     d = matches[0]
                     selected = d['selected_drug_yn'] != 'N'
@@ -316,6 +393,7 @@ def compare_plans(intake, db=DB):
             'coverage_summary': {'plans_considered': len(results), 'plans_estimated': available,
                 'plans_unavailable': len(results) - available,
                 'plans_estimated_with_flags': sum(p['annual_total'] is not None and bool(p['flags']) for p in results),
+                'plans_with_uncovered_drugs': sum(any(f['code'] in ('not_covered', 'pharmacy_out_of_network') for f in p['flags']) for p in results),
                 'complete_comparison': available == len(results)}}
 
 

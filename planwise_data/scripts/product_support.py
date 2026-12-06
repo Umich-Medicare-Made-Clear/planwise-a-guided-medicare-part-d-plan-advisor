@@ -5,10 +5,16 @@ from decimal import Decimal
 from intake_data import medication_details, records
 ROOT=Path(__file__).resolve().parents[1]
 
+# anything taken as a pill. the CMS price is per pill for these, same as plain tablets.
+# inhalers, liquids, injections etc. are priced per gram or mL, and we'd need package sizes for those
+PILL_FORMS=('Oral Tablet','Oral Capsule','Extended Release Oral Tablet','Extended Release Oral Capsule',
+            'Delayed Release Oral Tablet','Delayed Release Oral Capsule','Chewable Tablet','Disintegrating Oral Tablet',
+            'Tablet for Oral Suspension','Sublingual Tablet','Sublingual Film')
+
 def product_support(med):
     info=medication_details(med['rxcui'])
-    if info.get('termType') not in ('SCD','SBD') or info.get('route')!='Oral Pill' or info.get('rxnormDoseForm')!='Oral Tablet':
-        raise ValueError('unsupported_medication_type: only conventional oral tablets with structured RxTerms information are supported')
+    if info.get('termType') not in ('SCD','SBD') or info.get('rxnormDoseForm') not in PILL_FORMS:
+        raise ValueError('unsupported_medication_type: only pills (tablets, capsules, films) with structured RxTerms information are supported')
     if re.search(r'insulin|vaccine|antigen|live attenuated',info.get('fullGenericName',''),re.I):
         raise ValueError('special_medication_rules: product requires separate rules')
     return {'status':'supported_type','dose_form':info['rxnormDoseForm'],'reference':f'reference.rxterms rxcui={med["rxcui"]}'}

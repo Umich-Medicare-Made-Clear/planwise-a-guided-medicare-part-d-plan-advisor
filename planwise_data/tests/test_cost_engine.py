@@ -86,6 +86,17 @@ class Arithmetic(unittest.TestCase):
         x=simulate(dict(premium=0,deductible=615),[drug(gross='200')])
         self.assertEqual(x['annual_gross_drug_cost'],2600)
         self.assertEqual(x['annual_medication_cost'],715)
+    def test_uncovered_drug_skips_deductible_and_cap(self):
+        # 300 full price drug the plan doesn't cover, next to a covered one that hits the cap
+        plan=dict(premium=0,deductible=0,drug_benefit_category='Basic')
+        covered=drug('A',gross='1000',applies=False,r=rule('2','.5'))
+        uncovered={**drug('B',gross='300'),'covered':False}
+        x=simulate(plan,[covered,uncovered])
+        self.assertEqual(x['not_covered_cost'],D('3900'))
+        self.assertEqual(x['counted_toward_cap'],D('2100'))
+        self.assertEqual(x['annual_medication_cost'],D('6000'))
+        plan['deductible']=100
+        self.assertEqual(simulate(plan,[uncovered])['deductible_paid'],0)
     def test_monthly_and_ledger_reconcile(self):
         x=simulate(dict(premium=5,deductible=15),[drug()])
         self.assertEqual(sum(r['total'] for r in x['monthly_costs']),x['annual_total'])
@@ -127,10 +138,27 @@ class Connected(unittest.TestCase):
                 fallback=[r for r in result['plans'] if r['contract_id']=='S5921']
                 self.assertTrue(all(r['annual_total'] is not None for r in fallback))
                 self.assertTrue(all('rule_from_30_day' in [f['code'] for f in r['flags']] for r in fallback))
-    def test_extra_help_rejected(self):
+    def test_extra_help_estimated_without_it(self):
         for answer in ['Yes',"I don't know"]:
             p=deepcopy(self.profile);p['tier1']['extra_help_status']=answer
-            self.assertEqual(compare_plans(p)['plans'],[])
+            plans=compare_plans(p)['plans']
+            self.assertEqual(len(plans),12)
+            self.assertTrue(all('extra_help_not_applied' in [f['code'] for f in x['flags']] for x in plans))
+        p=deepcopy(self.profile);p['tier1']['extra_help_status']=None
+        self.assertEqual(compare_plans(p)['plans'],[])
+    def test_capsule_priced_inhaler_left_out(self):
+        p=deepcopy(self.profile)
+        p['tier1']['medications']=[
+            dict(medication_name='omeprazole 20 MG Delayed Release Oral Capsule',rxcui='198051',ndc='55111015810',strength='20 mg',
+                 dosage_form='Delayed Release Oral Capsule',quantity_per_fill=30.0,days_supply=30,assume_year_round_use=True),
+            dict(medication_name='Ventolin inhaler',rxcui='859088',ndc='00173068220',strength='90 mcg/puff',
+                 dosage_form='Metered Dose Inhaler',quantity_per_fill=1.0,days_supply=30,assume_year_round_use=True)]
+        result=compare_plans(p)
+        self.assertEqual(result['not_included'],['Ventolin inhaler'])
+        self.assertTrue(result['coverage_summary']['complete_comparison'])
+        for x in result['plans']:
+            self.assertEqual(len(x['fill_ledger']),13)
+            self.assertIn('not_included',[f['code'] for f in x['flags']])
     def test_duplicate_drug(self):
         p=deepcopy(self.profile);p['tier1']['medications']*=2
         self.assertIn('Duplicate medication product requires clarification',compare_plans(p)['errors'])
@@ -220,9 +248,28 @@ class ExpandedSupport(unittest.TestCase):
             self.assertEqual(result['coverage_summary']['plans_considered'],12)
             if ident=='008': self.assertGreater(result['coverage_summary']['plans_estimated'],0)
             else:
-                # farxiga is a negotiated drug, plans that cover it get a flagged estimate
-                covered=[x for x in result['plans'] if x['annual_total'] is not None]
-                self.assertTrue(covered)
-                self.assertTrue(all('negotiated_price' in [f['code'] for f in x['flags']] for x in covered))
+                # farxiga is a negotiated drug, plans that cover it get a flagged estimate.
+                # plans that don't cover it get full price and a not_covered flag
+                self.assertTrue(result['coverage_summary']['complete_comparison'])
+                codes={x['plan_name']:[f['code'] for f in x['flags']] for x in result['plans']}
+                covered=[x for x in result['plans'] if 'not_covered' not in codes[x['plan_name']]]
+                uncovered=[x for x in result['plans'] if 'not_covered' in codes[x['plan_name']]]
+                self.assertTrue(covered and uncovered)
+                self.assertTrue(all('negotiated_price' in codes[x['plan_name']] for x in covered))
+                self.assertTrue(all(x['not_covered_cost']>0 for x in uncovered))
+                self.assertGreater(min(x['annual_total'] for x in uncovered),max(x['annual_total'] for x in covered))
+    def test_pharmacy_out_of_network(self):
+        p=json.loads((ROOT/'evidence/integrated_intake_example.json').read_text())
+        # in 11 of the 12 networks
+        p['tier1']['pharmacy_location']={'location_id':'101003301045','pharmacy_number':'101003301045','npi':'1003301045',
+            'organization_name':'ANN ARBOR PHARMACY LLC','address':'2418 E STADIUM BLVD','city':'ANN ARBOR','state':'MI',
+            'zip_code':'48104','source_network_zip':'48104','location_name':'ANN ARBOR PHARMACY LLC'}
+        result=compare_plans(p)
+        self.assertTrue(result['coverage_summary']['complete_comparison'])
+        out=[x for x in result['plans'] if x['pharmacy_status']=='out_of_network']
+        self.assertEqual(len(out),1)
+        self.assertEqual([f['code'] for f in out[0]['flags']],['pharmacy_out_of_network'])
+        self.assertEqual(out[0]['deductible_paid'],0)
+        self.assertEqual(out[0]['not_covered_cost'],out[0]['annual_medication_cost'])
 
 if __name__=='__main__':unittest.main()
