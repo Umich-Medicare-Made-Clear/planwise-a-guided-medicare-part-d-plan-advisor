@@ -48,3 +48,9 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 ## Updates after the reorg
 
 **12/5:** merged Taylor's 6 commits from main (pharmacy dropdown, profile 13 pharmacy fix). Her changes went into `app/` and `test_data/`, and `archive/` was updated to match main as of `d2ffd08` so it still has the latest teammate code. She also deleted `drug_cache_clean.py` and `drug_database_clean.py` since nothing used them, so they're gone from both `app/utils/` and `archive/`.
+
+**12/5:** the app reads everything from `planwise.duckdb` now, so some files in the table above aren't in `app/` anymore. The originals are still in `archive/streamlitapp/`.
+
+- `app/utils/drug_cache.py` and `app/utils/drug_database.py` (rxnorm api calls and a temp sqlite file) were replaced by `app/utils/drug_search.py`, which reads `reference.rxterms`, `reference.brand_names` and `clean.formulary`
+- `app/pharmacy_directory.csv` was deleted. `app/utils/pharmacy_directory.py` reads `reference.pharmacies` instead and also finds the closest pharmacies by ZIP
+- `app/utils/db.py` is new, it opens the database read only
