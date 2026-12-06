@@ -1,0 +1,65 @@
+"""Turn the app's answers into the cost engine's profile and run it.
+
+The cost engine lives in planwise_data/scripts (Rechelle's compare_plans), so we add that folder to the path.
+"""
+import json
+import sys
+from pathlib import Path
+
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "planwise_data" / "scripts"))
+from cost_engine import compare_plans  # noqa: E402
+from product_support import PILL_FORMS  # noqa: E402
+
+# medicaid, ssi and medicare savings program members get extra help automatically
+EXTRA_HELP = {
+    "Medicaid": "Yes",
+    "Supplemental Security Income (SSI)": "Yes",
+    "Medicare Savings Program": "Yes",
+    "Extra Help (Low-Income Subsidy)": "Yes",
+    "I don't receive any of these": "No",
+}
+DAYS = {"30 days": 30, "60 days": 60, "90 days": 90}
+
+
+def is_pill(form):
+    return form in PILL_FORMS
+
+
+def build_profile(state):
+    meds = []
+    if not state.get("no_medications"):
+        for m in state.get("medications", []):
+            meds.append({
+                "medication_name": m["full_name"],
+                "rxcui": m["rxcui"],
+                "ndc": m["ndc"],
+                "strength": m["dosage"],
+                "dosage_form": m.get("form"),
+                "quantity_per_fill": float(m["quantity"]),
+                "days_supply": DAYS.get(m["days_supply"]),
+                "assume_year_round_use": True,  # the engine only does year round use for now
+            })
+    return {
+        "tier1": {
+            "lives_in_michigan": state.get("lives_in_michigan"),
+            "zip_code": state.get("zip_code"),
+            "medications": meds,
+            "pharmacy_location": state.get("pharmacy_location"),
+            "extra_help_status": EXTRA_HELP.get(state.get("assistance")),
+            "first_time_part_d": state.get("part_d_experience"),
+        },
+        "tier2": {"consider_another_retail_pharmacy": state.get("switch_pharmacy")},
+        "tier3": {"explanation_focus": state.get("cost_preference")},
+    }
+
+
+@st.cache_data(show_spinner="Estimating your costs for each plan...")
+def _run(profile_json):
+    return compare_plans(json.loads(profile_json))
+
+
+def estimate(state):
+    """compare_plans() result for what the person entered. Same answers reuse the last result."""
+    return _run(json.dumps(build_profile(state), sort_keys=True))

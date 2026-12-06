@@ -1,6 +1,7 @@
 # Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
 import streamlit as st
 from utils.drug_search import search_drugs, strengths_for
+from utils.estimate import is_pill
 
 st.title("Your medications")
 st.write(
@@ -126,7 +127,13 @@ else:
                 st.subheader("Prescription details")
 
                 dosage = selected_strength_obj.get("strength", "")
+                form = selected_strength_obj.get("form", "")
                 st.info(f"💊 **Dosage:** {dosage}")
+                if not is_pill(form):
+                    st.warning(
+                        f"We can't estimate the cost of this kind of drug ({form.lower()}) yet. "
+                        "You can still add it, and we'll remind you to ask each plan what it costs."
+                    )
 
                 frequency = st.selectbox(
                     "How often do you take it?",
@@ -140,21 +147,19 @@ else:
                     ]
                 )
 
+                # pills are priced per pill. other forms aren't priced, so the unit is just for the list
+                quantity_unit = "pills" if is_pill(form) else "units"
                 quantity = st.number_input(
-                    "Quantity per refill",
-                    min_value=0,
+                    "How many pills do you get each refill?" if is_pill(form) else "How much do you get each refill?",
+                    min_value=1,
                     step=1,
                     value=30
                 )
 
-                quantity_unit = st.selectbox(
-                    "Quantity unit",
-                    ["tablets", "capsules", "mL", "inhalers", "patches", "other"]
-                )
-
+                # the cost estimate only works with these three
                 days_supply = st.selectbox(
                     "How many days does each refill typically last?",
-                    ["30 days", "60 days", "90 days", "Other"]
+                    ["30 days", "60 days", "90 days"]
                 )
 
                 submitted = st.form_submit_button(
@@ -176,6 +181,7 @@ else:
                     med_dict["rxcui"] = selected_strength_obj["rxcui"]
                     med_dict["ndc"] = selected_strength_obj["ndc"]
                     med_dict["full_name"] = selected_strength_obj["full_name"]
+                    med_dict["form"] = form
                     
                     st.session_state.medications.append(med_dict)
                     st.session_state.available_strengths = []

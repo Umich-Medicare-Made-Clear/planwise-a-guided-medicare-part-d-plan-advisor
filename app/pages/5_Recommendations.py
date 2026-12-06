@@ -1,6 +1,7 @@
 
 import streamlit as st
 from utils.intake_data import collect_intake_data
+from utils.estimate import estimate
 
 st.title("Your PlanWise recommendations")
 
@@ -56,6 +57,27 @@ with st.expander("Review your intake answers (testing)"):
     st.subheader("Plan preferences")
 
     st.write(f"**Cost priority:** {st.session_state.get('cost_preference', 'Not provided')}")
+
+
+# cost engine results, sorted by yearly total until the ranking is built
+result = estimate(st.session_state)
+with st.expander("All plans from the cost engine (testing)"):
+    if result.get("errors"):
+        st.error("The cost engine couldn't use these answers: " + "; ".join(result["errors"]))
+    else:
+        rows = [{
+            "Plan": p["plan_name"],
+            "Type": p["drug_benefit_category"],
+            "Yearly total": p["annual_total"],
+            "Premiums": p["annual_premium"],
+            "Drugs": p["annual_medication_cost"],
+            "Not covered": p.get("not_covered_cost"),
+            "Pharmacy": p.get("pharmacy_status"),
+            "Flags": ", ".join(sorted({f["code"] for f in p["flags"]})),
+            "Why no estimate": "; ".join(p["unavailable_reasons"]),
+        } for p in result["plans"]]
+        rows.sort(key=lambda r: (r["Yearly total"] is None, r["Yearly total"] or 0))
+        st.dataframe(rows, use_container_width=True, hide_index=True)
 
 
 st.divider()
