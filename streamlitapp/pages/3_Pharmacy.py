@@ -1,4 +1,5 @@
 
+# Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
 import streamlit as st
 
 from utils.pharmacy_directory import (

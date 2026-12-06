@@ -1,4 +1,5 @@
 
+# Made with assistance from GitHub Copilot/Claude Sonnet 5.5 .
 def collect_intake_data(session_state):
     """
     Collect all user intake answers into one organized dictionary.
