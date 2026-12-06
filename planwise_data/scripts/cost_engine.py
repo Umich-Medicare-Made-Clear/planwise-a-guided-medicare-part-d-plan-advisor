@@ -16,6 +16,8 @@ DB = ROOT / 'data/planwise.duckdb'
 ZERO = Decimal('0')
 CENT = Decimal('.01')
 THRESHOLD = Decimal('2100')
+STANDARD_DEDUCTIBLE = Decimal('615')  # 2026 defined standard benefit
+STANDARD_COINSURANCE = Decimal('.25')
 from product_support import product_support, dispensing_fee
 
 
@@ -61,20 +63,30 @@ def payment(gross, rule):
 
 
 def simulate(plan, drugs):
-    """Shared deductible ledger for cases safely below catastrophic threshold.
+    """Shared deductible ledger, with the $2,100 yearly out-of-pocket cap.
 
-Total modeled gross covered spending is an upper bound on qualifying spending
-within this restricted no-other-payer scope. Higher spending is blocked because
-plan supplemental-benefit classification is absent, rather than using member
-payments alone as a substitute for true out-of-pocket accumulation.
+Once the amount that counts toward the cap reaches $2,100, the member pays $0 for the
+rest of the year. What counts depends on the plan type (drug_benefit_category, from
+reference.plan_landscape):
+
+- Basic plan: what the member pays.
+- Enhanced plan: Medicare also counts the plan's extra help, up to what the member would
+  have paid on the standard benefit ($615 deductible, then 25% of the price). For a $200
+  fill after the deductible with a $10 copay, $50 counts. When the plan doesn't lower a
+  fill (a $60 copay on that same fill), only the $60 the member pays counts. So each fill
+  counts the bigger of the two.
+
+The fill that crosses $2,100 is split: the member pays only the part before the cap.
+Without a plan type we can't apply the cap, so we only estimate when the bigger number
+stays under $2,100 for the year (the cap can't be reached either way).
 """
     premium, deductible = money(plan['premium']), money(plan['deductible'])
     if deductible > 615:
         raise ValueError('Plan deductible exceeds the supported 2026 maximum')
+    enhanced = {'Enhanced': True, 'Basic': False}.get(plan.get('drug_benefit_category'))
     annual_gross = sum((d['gross_per_fill'] * len(scheduled_dates(d.get('days_supply', 30))) for d in drugs), ZERO)
-    if annual_gross >= THRESHOLD:
-        raise ValueError('annual_limit_rules_unresolved: modeled gross spending reaches $2,100; additional plan benefit information is required')
     remaining = deductible
+    standard_left, counted, cap_date = STANDARD_DEDUCTIBLE, ZERO, None
     ledger = []
     events = [(day, d) for d in drugs for day in scheduled_dates(d.get('days_supply', 30))]
     for fill_date, drug in sorted(events, key=lambda e: (e[0], e[1]['ndc'])):
@@ -90,11 +102,27 @@ payments alone as a substitute for true out-of-pocket accumulation.
             rule = drug.get('pre_rule') or rule
         share = payment(rest, rule) if rest else ZERO
         due = money(ded_paid + share)
+        # what this fill counts toward the $2,100 cap
+        standard_ded = min(standard_left, gross)
+        standard_left -= standard_ded
+        standard = standard_ded + (gross - standard_ded) * STANDARD_COINSURANCE
+        counts = due if enhanced is False else max(due, standard)
+        if enhanced is not None and counts > THRESHOLD - counted:
+            # crosses the cap, member pays the part before it
+            part = (THRESHOLD - counted) / counts
+            ded_paid, due = money(ded_paid * part), money(due * part)
+            share = due - ded_paid
+            counts = THRESHOLD - counted
+        counted += counts
+        if cap_date is None and counted >= THRESHOLD:
+            cap_date = fill_date.isoformat()
         ledger.append({'date': fill_date.isoformat(), 'ndc': drug['ndc'], 'days_supply': drug.get('days_supply', 30),
                        'medication_name': drug['medication_name'],
                        'gross_cost': gross, 'deductible_paid': ded_paid,
                        'post_deductible_payment': share, 'member_payment': due,
-                       'deductible_remaining': remaining})
+                       'deductible_remaining': remaining, 'counted_toward_cap': counted})
+    if enhanced is None and counted >= THRESHOLD:
+        raise ValueError('annual_limit_rules_unresolved: spending that counts toward the $2,100 cap could reach it; applying the cap needs the plan type (basic or enhanced)')
     medication_total = sum((r['member_payment'] for r in ledger), ZERO)
     monthly = []
     for month in range(1, 13):
@@ -106,6 +134,7 @@ payments alone as a substitute for true out-of-pocket accumulation.
             'annual_total': premium * 12 + medication_total,
             'annual_gross_drug_cost': annual_gross,
             'deductible_paid': sum((r['deductible_paid'] for r in ledger), ZERO),
+            'counted_toward_cap': counted, 'cap_reached_on': cap_date,
             'monthly_costs': monthly, 'fill_ledger': ledger,
             'fill_count': len(ledger),
             'peak_monthly_total': max(r['total'] for r in monthly),
@@ -118,9 +147,39 @@ def query(con, sql, args=()):
     return [dict(zip(names, row)) for row in cur.fetchall()]
 
 
-def rule_from(row, channel):
-    return {'type': row['cost_type_' + channel], 'amount': row['cost_amt_' + channel],
+def rule_from(row, channel, scale=Decimal(1)):
+    """scale is for using a 30-day rule on a longer fill: copays and min/max go up, coinsurance stays the same"""
+    rule = {'type': row['cost_type_' + channel], 'amount': row['cost_amt_' + channel],
             'minimum': row['cost_min_amt_' + channel], 'maximum': row['cost_max_amt_' + channel]}
+    if scale != 1:
+        for k in ('minimum', 'maximum') + (('amount',) if str(rule['type']) == '1' else ()):
+            if rule[k] is not None: rule[k] = number(rule[k]) * scale
+    return rule
+
+
+# Things we don't know or that need the plan's ok don't stop an estimate anymore. We estimate
+# anyway and add a flag to the plan, so the app can say what we assumed and ranking still works.
+def flag(output, code, med, message):
+    output['flags'].append({'code': code, 'medication': med['medication_name'], 'message': message})
+
+
+def fee_for(network, supply, med, tty, selected):
+    """Pharmacy fee for one fill. Returns (fee, basis, estimated)."""
+    if selected:
+        value = network.get(f'selected_dispensing_fee_{supply}')
+        if value is not None: return value, 'selected', False
+        # plan finder uses the brand fee when the plan doesn't report one for negotiated drugs
+        value = network.get(f'brand_dispensing_fee_{supply}')
+        if value is not None: return value, 'brand_fee_for_selected_drug', True
+    try:
+        value, basis = dispensing_fee(network, supply, med)
+        return value, basis, False
+    except ValueError:
+        # brand and generic fees differ and the drug isn't reviewed, go by the product type
+        kind, other = ('brand', 'generic') if tty in ('SBD', 'BPCK') else ('generic', 'brand')
+        value = network.get(f'{kind}_dispensing_fee_{supply}')
+        if value is None: value = network.get(f'{other}_dispensing_fee_{supply}')
+        return (value if value is not None else ZERO), f'{kind}_fee_from_product_type', True
 
 
 def compare_plans(intake, db=DB):
@@ -160,6 +219,7 @@ def compare_plans(intake, db=DB):
                     'All simultaneous fills processed in National Drug Code order',
                     'No drug substitution, mail order, income surcharges or late-enrollment penalties',
                     'Annual premium is separate from drug spending and deductible payments',
+                    '$2,100 yearly out-of-pocket cap applied using each plan’s CMS benefit type (basic or enhanced); the fill that crosses it is split',
                     'No plan ranking or recommendation is produced'],
                 'preferences': {'tier2': intake.get('tier2', {}), 'tier3': intake.get('tier3', {})}}
     if errors: return {**metadata, 'status': 'invalid_or_unsupported_input', 'errors': sorted(set(errors)), 'plans': []}
@@ -170,11 +230,15 @@ def compare_plans(intake, db=DB):
     with duckdb.connect(str(db), read_only=True) as con:
         years = {r['contract_year'] for r in query(con, 'SELECT DISTINCT contract_year FROM clean.formulary')}
         if years != {2026}: raise ValueError('Database must contain only the 2026 formulary snapshot')
-        for plan in query(con, 'SELECT * FROM clean.plans ORDER BY contract_id,plan_id,segment_id'):
+        # plan type (basic or enhanced) from download_landscape.py, needed for the $2,100 cap
+        has_types = query(con, "SELECT 1 FROM information_schema.tables WHERE table_schema='reference' AND table_name='plan_landscape'")
+        plans_sql = ('SELECT p.*, l.drug_benefit_category FROM clean.plans p LEFT JOIN reference.plan_landscape l USING (contract_id,plan_id,segment_id)'
+                     if has_types else 'SELECT *, NULL AS drug_benefit_category FROM clean.plans p')
+        for plan in query(con, plans_sql + ' ORDER BY p.contract_id,p.plan_id,p.segment_id'):
             key = [plan[k] for k in ('contract_id', 'plan_id', 'segment_id')]
-            output = {k: plan[k] for k in ('contract_id', 'plan_id', 'segment_id', 'plan_name', 'premium', 'deductible')}
+            output = {k: plan[k] for k in ('contract_id', 'plan_id', 'segment_id', 'plan_name', 'premium', 'deductible', 'drug_benefit_category')}
             output.update(status='estimate_unavailable', annual_total=None, annual_medication_cost=None,
-                          annual_premium=money(plan['premium']) * 12, warnings=[], unavailable_reasons=[])
+                          annual_premium=money(plan['premium']) * 12, warnings=[], unavailable_reasons=[], flags=[])
             drugs = []
             try:
                 if plan['plan_suppressed_yn'] != 'N': raise ValueError('Plan suppressed or suppression status unknown')
@@ -188,32 +252,51 @@ def compare_plans(intake, db=DB):
                     output['pharmacy_status'] = 'preferred' if channel == 'pref' else 'standard'
                 for med in meds:
                     supply = int(med['days_supply'])
-                    matches = query(con, '''SELECT d.*,f.selected_drug_yn FROM clean.named_plan_drugs d
+                    price_sql = '''SELECT d.*,f.selected_drug_yn FROM clean.named_plan_drugs d
                         JOIN clean.formulary f ON d.formulary_id=f.formulary_id AND d.formulary_version=f.formulary_version
                           AND d.contract_year=f.contract_year AND d.ndc=f.ndc AND d.rxcui=f.rxcui
-                        WHERE d.contract_id=? AND d.plan_id=? AND d.segment_id=? AND d.ndc=? AND d.rxcui=? AND d.days_supply=?''', key + [med['ndc'], med['rxcui'], supply])
+                        WHERE d.contract_id=? AND d.plan_id=? AND d.segment_id=? AND d.ndc=? AND d.rxcui=? AND d.days_supply=?'''
+                    matches = query(con, price_sql, key + [med['ndc'], med['rxcui'], supply])
+                    if not matches and supply != 30:
+                        # unit price is per pill, so the 30-day row works for a longer fill
+                        matches = query(con, price_sql, key + [med['ndc'], med['rxcui'], 30])
+                        if len(matches) == 1:
+                            flag(output, 'price_from_30_day', med, f"The plan doesn't list a {supply}-day price for this drug, so we used its 30-day price per pill.")
                     if len(matches) != 1: raise ValueError(f'Medication lacks unique formulary/{supply}-day price match: ' + med['ndc'])
                     d = matches[0]
-                    if d['selected_drug_yn'] != 'N': raise ValueError('selected_drug_rules_unresolved: negotiated selected-drug rules require separate review')
+                    selected = d['selected_drug_yn'] != 'N'
+                    if selected:
+                        flag(output, 'negotiated_price', med, 'Medicare negotiated the price of this drug. Our estimate could be a little off.')
                     if query(con, 'SELECT 1 FROM clean.indications WHERE contract_id=? AND plan_id=? AND rxcui=?', key[:2]+[med['rxcui']]):
-                        raise ValueError('indication_specific_coverage_unresolved')
-                    for flag in ('prior_authorization_yn', 'step_therapy_yn'):
-                        if d[flag] != 'N': raise ValueError('Coverage restriction requires review: ' + flag + ' ' + med['ndc'])
+                        flag(output, 'indication_coverage', med, 'The plan may only cover this drug for some conditions. Ask the plan if it covers it for yours.')
+                    if d['prior_authorization_yn'] != 'N':
+                        flag(output, 'prior_authorization', med, "The plan needs your doctor to get approval before it covers this drug. We estimated the cost as if it's approved.")
+                    if d['step_therapy_yn'] != 'N':
+                        flag(output, 'step_therapy', med, "The plan may want you to try a different drug first. We estimated the cost as if this one is approved.")
                     if d['quantity_limit_yn'] == 'Y':
                         q, days = number(d['quantity_limit_amount']), number(d['quantity_limit_days'])
                         if days == 0 or number(med['quantity_per_fill']) / supply > q / days:
-                            raise ValueError('Quantity exceeds modeled quantity limit: ' + med['ndc'])
+                            flag(output, 'over_quantity_limit', med, 'You take more than the plan usually covers. Your doctor may need to ask for an exception. We priced what you take.')
                         output['warnings'].append('Quantity limit checked as units/day; verify dispensing-specific limit for ' + med['ndc'])
                     elif d['quantity_limit_yn'] != 'N': raise ValueError('Unknown quantity-limit flag')
-                    fee, fee_basis = dispensing_fee(n, supply, med)
+                    fee, fee_basis, fee_estimated = fee_for(n, supply, med, d['tty'], selected)
+                    if fee_estimated:
+                        flag(output, 'pharmacy_fee_estimated', med, "We estimated the pharmacy's fee for this drug.")
                     gross = money(max(number(d['unit_cost']) * number(med['quantity_per_fill']) + number(fee), number(n['floor_price'])))
-                    rules = query(con, '''SELECT * FROM clean.cost_sharing_days WHERE contract_id=? AND plan_id=? AND segment_id=? AND tier=? AND days_supply_days=? AND coverage_level=1''', key + [d['tier'], supply])
-                    if len(rules) != 1: raise ValueError(f'No unique initial-coverage payment rule for {supply} days, tier {d["tier"]}; no shorter-fill rate substituted')
-                    r = rules[0]; rule = rule_from(r, channel); payment(gross, rule)
+                    rule_sql = '''SELECT * FROM clean.cost_sharing_days WHERE contract_id=? AND plan_id=? AND segment_id=? AND tier=? AND days_supply_days=? AND coverage_level=?'''
+                    rule_days, scale = supply, Decimal(1)
+                    rules = query(con, rule_sql, key + [d['tier'], supply, 1])
+                    if not rules and supply != 30:
+                        rules = query(con, rule_sql, key + [d['tier'], 30, 1])
+                        if len(rules) == 1:
+                            rule_days, scale = 30, Decimal(supply) / 30
+                            flag(output, 'rule_from_30_day', med, f"The plan doesn't list what you pay for a {supply}-day fill on this drug's tier, so we used its 30-day amount for each 30 days.")
+                    if len(rules) != 1: raise ValueError(f'No unique initial-coverage payment rule for {supply} days, tier {d["tier"]}')
+                    r = rules[0]; rule = rule_from(r, channel, scale); payment(gross, rule)
                     if r['ded_applies_yn'] not in ('Y', 'N'): raise ValueError('Unknown deductible applicability')
-                    pre = query(con, '''SELECT * FROM clean.cost_sharing_days WHERE contract_id=? AND plan_id=? AND segment_id=? AND tier=? AND days_supply_days=? AND coverage_level=0''', key + [d['tier'], supply])
+                    pre = query(con, rule_sql, key + [d['tier'], rule_days, 0])
                     if len(pre) > 1: raise ValueError('Ambiguous pre-deductible rule')
-                    pre_rule = rule_from(pre[0], channel) if pre and r['ded_applies_yn'] == 'N' else None
+                    pre_rule = rule_from(pre[0], channel, scale) if pre and r['ded_applies_yn'] == 'N' else None
                     if pre_rule: payment(gross, pre_rule)
                     drugs.append({'ndc': med['ndc'], 'rxcui': med['rxcui'], 'medication_name': med['medication_name'],
                                   'quantity_per_fill': med['quantity_per_fill'], 'days_supply': supply, 'tier': d['tier'],
@@ -232,6 +315,7 @@ def compare_plans(intake, db=DB):
     return {**metadata, 'status': 'completed', 'plans': results,
             'coverage_summary': {'plans_considered': len(results), 'plans_estimated': available,
                 'plans_unavailable': len(results) - available,
+                'plans_estimated_with_flags': sum(p['annual_total'] is not None and bool(p['flags']) for p in results),
                 'complete_comparison': available == len(results)}}
 
 

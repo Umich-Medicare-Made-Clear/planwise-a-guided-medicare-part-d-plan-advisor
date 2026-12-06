@@ -52,8 +52,40 @@ class Arithmetic(unittest.TestCase):
         x=simulate(dict(premium=200,deductible=615),[])
         self.assertEqual(x['annual_total'],2400)
     def test_threshold_blocks_unsupported(self):
+        # member pays $170 x 13 = $2,210 themselves
         with self.assertRaisesRegex(ValueError,'annual_limit_rules_unresolved'):
-            simulate(dict(premium=0,deductible=615),[drug(gross='200')])
+            simulate(dict(premium=0,deductible=0),[drug(gross='170',r=rule(amount='170'))])
+    def test_threshold_counts_standard_share(self):
+        # member only pays $10 copays, but $615 + 25% of the rest counts in an enhanced plan
+        with self.assertRaisesRegex(ValueError,'annual_limit_rules_unresolved'):
+            simulate(dict(premium=0,deductible=0),[drug(gross='600')])
+    def test_cap_basic_plan(self):
+        # member pays $170 x 12 = $2,040, then only $60 of the 13th fill, cap on 12/27
+        x=simulate(dict(premium=0,deductible=0,drug_benefit_category='Basic'),[drug(gross='170',r=rule(amount='170'))])
+        self.assertEqual(x['annual_medication_cost'],2100)
+        self.assertEqual(x['cap_reached_on'],'2026-12-27')
+        self.assertEqual([r['member_payment'] for r in x['fill_ledger']][-1],60)
+    def test_cap_enhanced_plan_lowers_cost(self):
+        # $10 copays on $600 fills, but the standard share counts ($600, $161.25, then $150 each)
+        # cap is reached on the 11th fill, member pays 92.5% of it, then $0
+        x=simulate(dict(premium=0,deductible=0,drug_benefit_category='Enhanced'),[drug(gross='600')])
+        self.assertEqual(x['annual_medication_cost'],D('109.25'))
+        self.assertEqual(x['cap_reached_on'],x['fill_ledger'][10]['date'])
+        same_basic=simulate(dict(premium=0,deductible=0,drug_benefit_category='Basic'),[drug(gross='600')])
+        self.assertEqual(same_basic['annual_medication_cost'],130)
+        self.assertIsNone(same_basic['cap_reached_on'])
+    def test_cap_enhanced_plan_no_extra_help(self):
+        # $50 copay on a $100 fill is more than the 25% standard share, so only what the member pays counts
+        args=[drug(gross='100',r=rule(amount='50'))]
+        enhanced=simulate(dict(premium=0,deductible=615,drug_benefit_category='Enhanced'),args)
+        basic=simulate(dict(premium=0,deductible=615,drug_benefit_category='Basic'),args)
+        self.assertEqual(enhanced['annual_medication_cost'],basic['annual_medication_cost'])
+        self.assertEqual(enhanced['counted_toward_cap'],enhanced['annual_medication_cost'])
+    def test_high_gross_below_threshold(self):
+        # $2,600 gross used to be blocked, counts at most $615 + 25% of $1,985
+        x=simulate(dict(premium=0,deductible=615),[drug(gross='200')])
+        self.assertEqual(x['annual_gross_drug_cost'],2600)
+        self.assertEqual(x['annual_medication_cost'],715)
     def test_monthly_and_ledger_reconcile(self):
         x=simulate(dict(premium=5,deductible=15),[drug()])
         self.assertEqual(sum(r['total'] for r in x['monthly_costs']),x['annual_total'])
@@ -91,9 +123,10 @@ class Connected(unittest.TestCase):
                 self.assertEqual(len(row['fill_ledger']),2*len(scheduled_dates(supply)))
                 self.assertTrue(all(d['days_supply']==supply for d in row['medication_inputs']))
             if supply==60:
-                bad=[r for r in result['plans'] if r['contract_id']=='S5921']
-                self.assertTrue(all(r['annual_total'] is None for r in bad))
-                self.assertTrue(all('payment rule' in ' '.join(r['unavailable_reasons']) for r in bad))
+                # no 60-day rule for these plans, the 30-day rule is used and flagged
+                fallback=[r for r in result['plans'] if r['contract_id']=='S5921']
+                self.assertTrue(all(r['annual_total'] is not None for r in fallback))
+                self.assertTrue(all('rule_from_30_day' in [f['code'] for f in r['flags']] for r in fallback))
     def test_extra_help_rejected(self):
         for answer in ['Yes',"I don't know"]:
             p=deepcopy(self.profile);p['tier1']['extra_help_status']=answer
@@ -136,10 +169,11 @@ class Robustness(unittest.TestCase):
             if row['annual_total'] is not None:
                 self.assertEqual(row['fill_count'],18)
                 self.assertEqual(row['peak_monthly_total'],max(m['total'] for m in row['monthly_costs']))
-    def test_completeness_reports_missing_longer_fills(self):
+    def test_completeness_with_longer_fill_fallback(self):
         from development_profiles import build_profiles
         result=compare_plans(build_profiles()['two_medications_60_days'])
-        self.assertFalse(result['coverage_summary']['complete_comparison'])
+        self.assertTrue(result['coverage_summary']['complete_comparison'])
+        self.assertGreater(result['coverage_summary']['plans_estimated_with_flags'],0)
         self.assertEqual(result['coverage_summary']['plans_considered'],12)
         for p in result['plans']:
             if p['annual_total'] is None:
@@ -154,6 +188,22 @@ class ExpandedSupport(unittest.TestCase):
         from product_support import dispensing_fee
         with self.assertRaisesRegex(ValueError,'classification_unresolved'):
             dispensing_fee({'brand_dispensing_fee_30':D('2'),'generic_dispensing_fee_30':D('1')},30,{'ndc':'00074434190','rxcui':'966158'})
+    def test_30_day_rule_for_longer_fill(self):
+        from cost_engine import rule_from
+        row=dict(cost_type_pref='1',cost_amt_pref=D('10'),cost_min_amt_pref=D('0'),cost_max_amt_pref=D('0'))
+        self.assertEqual(rule_from(row,'pref',D(3))['amount'],30)
+        row.update(cost_type_pref='2',cost_amt_pref=D('.25'),cost_max_amt_pref=D('40'))
+        self.assertEqual(rule_from(row,'pref',D(3))['amount'],D('.25'))
+        self.assertEqual(rule_from(row,'pref',D(3))['maximum'],120)
+    def test_fee_estimated_when_unknown(self):
+        from cost_engine import fee_for
+        n={'brand_dispensing_fee_30':D('2'),'generic_dispensing_fee_30':D('1'),'selected_dispensing_fee_30':None}
+        med={'ndc':'00074434190','rxcui':'966158'}
+        self.assertEqual(fee_for(n,30,med,'SBD',False),(D('2'),'brand_fee_from_product_type',True))
+        self.assertEqual(fee_for(n,30,med,'SCD',False)[0],D('1'))
+        self.assertEqual(fee_for(n,30,med,'SBD',True),(D('2'),'brand_fee_for_selected_drug',True))
+        n['selected_dispensing_fee_30']=D('.5')
+        self.assertEqual(fee_for(n,30,med,'SBD',True),(D('.5'),'selected',False))
     def test_equal_fees_need_no_classification(self):
         from product_support import dispensing_fee
         self.assertEqual(dispensing_fee({'brand_dispensing_fee_30':D('2'),'generic_dispensing_fee_30':D('2')},30,{'ndc':'00074434190','rxcui':'966158'})[0],D('2'))
@@ -170,8 +220,9 @@ class ExpandedSupport(unittest.TestCase):
             self.assertEqual(result['coverage_summary']['plans_considered'],12)
             if ident=='008': self.assertGreater(result['coverage_summary']['plans_estimated'],0)
             else:
-                self.assertEqual(result['coverage_summary']['plans_estimated'],0)
-                self.assertTrue(any('selected_drug_rules_unresolved' in x['issue_codes'] for x in result['plans']))
-                self.assertTrue(all(x['annual_total'] is None for x in result['plans']))
+                # farxiga is a negotiated drug, plans that cover it get a flagged estimate
+                covered=[x for x in result['plans'] if x['annual_total'] is not None]
+                self.assertTrue(covered)
+                self.assertTrue(all('negotiated_price' in [f['code'] for f in x['flags']] for x in covered))
 
 if __name__=='__main__':unittest.main()
