@@ -29,9 +29,9 @@ REQUIREMENTS = [ROOT / "requirements.txt", DATA_DIR / "requirements.txt"]
 APP = ROOT / "app" / "app.py"
 
 # update these 3 when we publish a new data release
-RELEASE_TAG = "data-v2"
-RELEASE_ASSET = "planwise_data_v2.zip"
-RELEASE_SHA256 = "74e6321f7dbbc93e46e3ea49ba84350d14c513da2455d340604243e02ecca4a5"
+RELEASE_TAG = "data-v3"
+RELEASE_ASSET = "planwise_data_v3.zip"
+RELEASE_SHA256 = "2fa870ccf5590c5c7c29b40ddd0dc7e48024a0054571f7874f7c42b1d1c3aaae"
 RELEASE_URL = (
     "https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor"
     f"/releases/download/{RELEASE_TAG}/{RELEASE_ASSET}"
