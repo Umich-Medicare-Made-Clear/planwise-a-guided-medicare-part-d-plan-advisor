@@ -1,10 +1,7 @@
-import json
-
 import altair as alt
-import requests
 import streamlit as st
 
-from utils import llm_api
+from utils import llm_api, report
 from utils.estimate import EXTRA_HELP, drug_names, estimate, pharmacy_savings
 from utils.intake_data import collect_intake_data
 from utils.ranking import add_savings, rank_plans
@@ -133,31 +130,26 @@ if not result["normalized_intake"]["tier1"]["medications"] and not left_out:
     limits.append("You didn't add any medications, so plans are compared by premium only.")
 st.info("\n\n".join(limits))
 
-# plain-language summary. it's made once per set of answers and kept in the session
-if llm_api.provider() != "off":
-    st.header("Your results in plain words")
-    facts = llm_api.report_facts(ranking, names, st.session_state.get("cost_preference"), result.get("not_included", []))
-    key = json.dumps(facts, sort_keys=True, default=str)
-    saved = st.session_state.get("report")
-    with st.container(border=True):
-        if saved and saved["key"] == key:
-            st.markdown(saved["text"])
-        else:
-            try:
-                with st.spinner("Writing your summary. This can take up to a minute..."):
-                    stream = llm_api.stream_report(facts)
-                    text = st.write_stream(stream)
-                saved = st.session_state.report = {"key": key, "text": text}
-            except (llm_api.LLMUnavailable, requests.RequestException) as error:
-                saved = None
-                st.write("The plain-language summary isn't available right now. Everything below has the same information.")
-                st.caption(str(error))
-        if saved:
-            off = llm_api.check_amounts(saved["text"], facts)
-            if off:
-                st.warning("Some amounts in this summary don't match our estimates ("
-                           + ", ".join(f"${a:,}" for a in off) + "). Use the numbers in the plan details below.")
-            st.caption("Written by an AI model from the estimates below. It can make mistakes, so check the details.")
+# plain-language summary. code writes it (utils/report.py) and the llm rewrites it to read easier.
+# it's made once per set of answers and kept in the session
+st.header("Your results in plain words")
+focus = st.session_state.get("cost_preference")
+not_included = result.get("not_included", [])
+key = (report.build(ranking, names, not_included)[0], focus, llm_api.provider(), llm_api.model())
+saved = st.session_state.get("report")
+if not saved or saved["key"] != key:
+    try:
+        with st.spinner("Writing your summary. This can take up to a minute..."):
+            saved = report.write(ranking, names, not_included, focus)
+    except llm_api.LLMUnavailable as error:
+        draft, values = report.build(ranking, names, not_included)
+        saved = {"text": report.fill(draft, values), "source": "draft", "problems": [], "draft": draft, "error": str(error)}
+    saved["key"] = key
+    st.session_state.report = saved
+with st.container(border=True):
+    st.markdown(saved["text"])
+    if saved["source"] != "draft":
+        st.caption("Reworded by an AI model so it's easier to read. The plans, their order and all the numbers come from our estimates.")
 
 st.divider()
 
@@ -211,3 +203,5 @@ with st.expander("Review your intake answers (testing)"):
     st.json(intake_data, expanded=False)
     st.markdown("**Ranking data for the report**")
     st.json(ranking, expanded=False)
+    st.markdown(f"**Summary:** {st.session_state.report['source']}, model {llm_api.provider()} {llm_api.model()}")
+    st.json({k: v for k, v in st.session_state.report.items() if k != "key"}, expanded=False)

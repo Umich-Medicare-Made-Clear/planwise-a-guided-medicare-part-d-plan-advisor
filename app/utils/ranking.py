@@ -84,7 +84,7 @@ def build_row(p, info, extra_help, names):
         "cost_used_for_ranking": cost,
         "facts": {
             "annual_total": p["annual_total"], "annual_premium": p["annual_premium"], "monthly_premium": p["premium"],
-            "annual_drug_cost": p["annual_medication_cost"], "deductible": p["deductible"],
+            "annual_drug_cost": p["annual_medication_cost"], "deductible": p["deductible"], "deductible_paid": p.get("deductible_paid"),
             "highest_month": p.get("peak_monthly_total"), "cap_reached_on": p.get("cap_reached_on"),
             "not_covered_cost": p.get("not_covered_cost"), "drugs_not_covered": uncovered,
             "pharmacy_status": p.get("pharmacy_status"), "extra_steps": steps,
@@ -214,7 +214,7 @@ def rank_plans(result, priority="cost", extra_help=False, info=None, names=None)
     if priority != "cost":
         method.append(f"You said {PRIORITY_TEXT[priority]} matters most, so among plans that cover all your drugs and cost within "
                       f"{dollars(BAND)} a year of the cheapest, those come first.")
-    return {"priority": priority, "extra_help": extra_help, "method": method, "plans": ranked}
+    return {"priority": priority, "extra_help": extra_help, "has_drugs": has_drugs, "method": method, "plans": ranked}
 
 
 def add_savings(ranking, savings):

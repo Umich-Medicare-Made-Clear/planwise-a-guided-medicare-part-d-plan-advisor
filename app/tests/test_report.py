@@ -1,0 +1,115 @@
+"""Checks on the report our code writes and on check(). They don't call the llm, a fake one stands in.
+Run from app/: python -m unittest discover -s tests"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from utils import llm_api, report  # noqa: E402
+from utils.ranking import rank_plans  # noqa: E402
+from test_ranking import info, plan  # noqa: E402
+
+
+def ranking(extra_help=False):
+    plans = [plan(str(i), 1000 + 100 * i, flags=[("prior_authorization", "drug x")] if i == 0 else ()) for i in range(4)]
+    plans.append(plan("9", 1500, flags=[("not_covered", "drug y")]))
+    return rank_plans({"plans": plans}, extra_help=extra_help, info=info(**{p["plan_id"]: 3 for p in plans}))
+
+
+class Draft(unittest.TestCase):
+    def setUp(self):
+        self.draft, self.values = report.build(ranking(), {"drug x": "Drug X 10 mg"})
+
+    def test_draft_passes_its_own_checks(self):
+        for extra_help in (False, True):
+            draft, values = report.build(ranking(extra_help), {})
+            self.assertEqual(report.check(draft, draft, values), [])
+
+    def test_numbers_and_names_are_codes(self):
+        plain = report.CODE.sub("", self.draft)
+        self.assertNotIn("$", plain)
+        self.assertNotIn("Plan 0", plain)
+        self.assertEqual(report.fill("{p1.name} costs {p1.total}", self.values), "Plan 0 costs $1,000")
+        self.assertIn("prior authorization", self.draft)  # plan 0 has it
+
+    def test_other_plans_included(self):
+        filled = report.fill(self.draft, self.values)
+        self.assertIn("Plan 1", filled)
+        self.assertIn("don't cover drug y", filled.replace("doesn't", "don't"))
+
+
+class Checks(unittest.TestCase):
+    def setUp(self):
+        self.draft, self.values = report.build(ranking(), {})
+
+    def problems(self, old, new):
+        self.assertIn(old, self.draft)
+        return " ".join(report.check(self.draft.replace(old, new, 1), self.draft, self.values))
+
+    def test_typed_dollar_amount(self):
+        self.assertIn("dollar amounts", self.problems("{p1.total}", "$1,000"))
+
+    def test_typed_plan_name(self):
+        draft, values = report.build(ranking(), {})
+        values = {**values, "p1.name": "Humana Value Rx Plan (PDP)"}
+        text = draft.replace("{p1.name}", "Humana Value Rx Plan {p1.name}", 1)
+        self.assertIn("plan names", " ".join(report.check(text, draft, values)))
+
+    def test_made_up_code(self):
+        self.assertIn("don't exist", self.problems("{p1.total}", "{p1.total} {p7.total}"))
+
+    def test_missing_code(self):
+        self.assertIn("missing", self.problems("{p1.total}", "a lot"))
+
+    def test_plans_out_of_order(self):
+        text = self.draft.replace("{p2.name}", "{p3.name}", 1).replace("{p3.name}", "{p2.name}", 2)
+        text = text.replace("{p2.name}", "{p3.name}", 1)
+        self.assertIn("same order", " ".join(report.check(text, self.draft, self.values)))
+
+    def test_missing_heading(self):
+        self.assertIn("headings", self.problems("### Other plans to consider", "### More plans"))
+
+    def test_term_not_in_draft(self):
+        self.assertIn("step therapy", self.problems("{p1.name}", "{p1.name} has step therapy and"))
+
+    def test_banned_phrase(self):
+        self.assertIn("best choice", self.problems("{p1.name}", "{p1.name} is your best choice and"))
+
+    def test_typed_number(self):
+        self.assertIn("numbers", self.problems("{p1.name}", "{p1.name}, one of 12 plans,"))
+
+    def test_long_sentences(self):
+        long = " ".join(["word"] * 40) + "."
+        self.assertIn("too long", self.problems("### Other plans to consider", long + " " + long + "\n\n### Other plans to consider").lower())
+
+
+class Write(unittest.TestCase):
+    def test_first_try(self):
+        draft, values = report.build(ranking(), {})
+        out = report.write(ranking(), {}, complete=lambda system, user: "Sure, here it is:\n\n" + draft.replace("{p1.name}", "**{p1.name}**"))
+        self.assertEqual(out["source"], "llm")
+        self.assertTrue(out["text"].startswith("### Your best match"))  # chatter and bold taken out
+
+    def test_retry_then_draft(self):
+        calls = []
+
+        def bad(system, user):
+            calls.append(user)
+            return "### Your best match\nTake Plan 0, it costs $5."
+
+        out = report.write(ranking(), {}, complete=bad)
+        self.assertEqual(out["source"], "draft")
+        self.assertEqual(len(calls), 2)
+        self.assertIn("Fix these problems", calls[1])
+        self.assertIn("Plan 0", out["text"])
+        self.assertNotIn("{", out["text"])
+
+    def test_no_llm(self):
+        def off(system, user):
+            raise llm_api.LLMUnavailable("off")
+        with self.assertRaises(llm_api.LLMUnavailable):
+            report.write(ranking(), {}, complete=off)
+
+
+if __name__ == "__main__":
+    unittest.main()
