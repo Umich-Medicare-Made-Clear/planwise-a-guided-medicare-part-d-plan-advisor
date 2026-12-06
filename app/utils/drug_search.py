@@ -1,6 +1,7 @@
 """Drug search for the medications page.
 
-Uses reference.rxterms (built by download_rxterms.py) and clean.formulary, so only drugs
+Uses reference.rxterms (built by download_rxterms.py), reference.brand_names
+(download_brand_names.py) and clean.formulary, so only drugs
 on our 12 plans' formularies show up, and each strength comes with the NDC the plans use.
 Search by name first (e.g. "Atorvastatin (Oral Pill)"), then pick a strength.
 """
@@ -17,10 +18,12 @@ def search_drugs(query, limit=10):
     rows = records("""
         SELECT display_name, min(CASE WHEN display_name ILIKE ? THEN 0 ELSE 1 END) AS starts_with
         FROM reference.rxterms
-        WHERE has_details AND (display_name ILIKE ? OR brand_name ILIKE ? OR full_generic_name ILIKE ?)
+        WHERE has_details AND (display_name ILIKE ? OR brand_name ILIKE ? OR full_generic_name ILIKE ?
+            -- brands that aren't on the formularies
+            OR rxcui IN (SELECT rxcui FROM reference.brand_names WHERE brand_name ILIKE ?))
         GROUP BY display_name
         ORDER BY starts_with, display_name
-        LIMIT ?""", [f"{text}%", f"%{text}%", f"%{text}%", f"%{text}%", limit])
+        LIMIT ?""", [f"{text}%", f"%{text}%", f"%{text}%", f"%{text}%", f"%{text}%", limit])
     return [row["display_name"] for row in rows]
 
 
