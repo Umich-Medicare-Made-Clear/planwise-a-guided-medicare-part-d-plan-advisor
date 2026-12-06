@@ -22,7 +22,7 @@ python run.py
 `python run.py` will:
 
 1. Install the packages in `requirements.txt` and `planwise_data/requirements.txt`
-2. Download our prepared data (about 22 MB) from the [data-v1 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v1), check the checksum and unzip it into `planwise_data/data/`. It skips this if the data is already there.
+2. Download our prepared data (about 15 MB) from the [data-v2 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v2), check the checksum and unzip it into `planwise_data/data/`. It skips this if the data is already there.
 3. Run the cost engine tests
 4. Start the app at http://localhost:8501
 
@@ -33,10 +33,10 @@ Two more commands for working on the data. You don't need these to run the app.
 - `python run.py references` rebuilds the reference tables in the database (drug details, brand names, network pharmacies, ZIP locations, verified pharmacies, fee classifications and sources). This also runs on its own the first time if the tables are missing.
 - `python run.py rebuild --yes` rebuilds the whole database from the original sources. More on this below.
 
-If the download doesn't work, download `planwise_data_v1.zip` from the release page yourself and run:
+If the download doesn't work, download `planwise_data_v2.zip` from the release page yourself and run:
 
 ```sh
-python run.py data --zip path/to/planwise_data_v1.zip
+python run.py data --zip path/to/planwise_data_v2.zip
 ```
 
 ## What's in the repo
@@ -64,9 +64,9 @@ A rebuild might not match our release exactly. CMS may take down the Q3 2026 fil
 From the repo root, after updating `planwise_data/data/`:
 
 ```sh
-tar -a -cf planwise_data_v2.zip -C planwise_data data      # windows
-# mac/linux: (cd planwise_data && zip -r ../planwise_data_v2.zip data)
-gh release create data-v2 planwise_data_v2.zip --title "Data v2" --notes "what changed"
+tar -a -cf planwise_data_v3.zip -C planwise_data data      # windows
+# mac/linux: (cd planwise_data && zip -r ../planwise_data_v3.zip data)
+gh release create data-v3 planwise_data_v3.zip --title "Data v3" --notes "what changed"
 ```
 
-Then update `RELEASE_TAG`, `RELEASE_ASSET` and `RELEASE_SHA256` at the top of `run.py` and the release link in this README. You can get the checksum with `sha256sum planwise_data_v2.zip` (or `Get-FileHash planwise_data_v2.zip` on windows). Don't commit the zip.
+Then update `RELEASE_TAG`, `RELEASE_ASSET` and `RELEASE_SHA256` at the top of `run.py` and the release link in this README. You can get the checksum with `sha256sum planwise_data_v3.zip` (or `Get-FileHash planwise_data_v3.zip` on windows). Don't commit the zip.
