@@ -3,10 +3,10 @@
 import streamlit as st
 
 from utils.pharmacy_directory import (
+    dropdown_label,
     load_pharmacies,
     nearby_label,
     nearest_pharmacies,
-    pharmacy_label,
     pharmacy_location_record,
 )
 
@@ -51,7 +51,7 @@ if no_preference:
     pharmacy = selected_pharmacy["name"] if selected_pharmacy else ""
 else:
     try:
-        pharmacies = load_pharmacies()
+        pharmacies = load_pharmacies(st.session_state.get("zip_code"))  # closest first
     except Exception as e:
         pharmacies = []
         st.warning(f"Could not load the pharmacy directory ({e}). Enter a name instead.")
@@ -68,8 +68,8 @@ else:
                 "Search and select your pharmacy",
                 pharmacies,
                 index=None,
-                format_func=pharmacy_label,
-                placeholder="Type a pharmacy name, address, or city",
+                format_func=dropdown_label,
+                placeholder="Type a pharmacy name, address, or city. The closest ones are at the top.",
             )
         pharmacy = selected_pharmacy["name"] if selected_pharmacy else ""
     else:

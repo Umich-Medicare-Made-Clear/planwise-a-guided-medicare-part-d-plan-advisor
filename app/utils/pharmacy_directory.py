@@ -1,4 +1,6 @@
 # Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
+import math
+
 import streamlit as st
 
 from utils.db import records
@@ -9,16 +11,47 @@ from utils.db import records
 
 
 @st.cache_data(show_spinner=False)
-def load_pharmacies() -> list[dict]:
+def load_pharmacies(zip_code: str | None = None) -> list[dict]:
+    """All pharmacies for the dropdown. With a ZIP they're sorted closest first and have "miles"
+    (between ZIP centers, so pharmacies in the same ZIP are sorted by name)."""
     # name is the doing business as name when there is one (CVS PHARMACY #08136),
     # organization_name is the registry name the cost engine checks against
-    return records("""
+    here = zip_location(zip_code) if zip_code else None
+    if here is None:
+        return records("""
+            SELECT pharmacy_number, npi, network_zip AS source_network_zip,
+                   coalesce(other_names[1], organization_name) AS name, organization_name,
+                   address, city, state, zip_code, phone, NULL AS miles
+            FROM reference.pharmacies
+            WHERE found AND nppes_status = 'A'
+            ORDER BY name, city""")
+    lat, lon = here["latitude"], here["longitude"]
+    rows = records("""
         SELECT pharmacy_number, npi, network_zip AS source_network_zip,
                coalesce(other_names[1], organization_name) AS name, organization_name,
-               address, city, state, zip_code, phone
-        FROM reference.pharmacies
-        WHERE found AND nppes_status = 'A'
-        ORDER BY name, city""")
+               address, city, state, zip_code, phone,
+               3959 * 2 * asin(sqrt(pow(sin(radians(lat - ?) / 2), 2)
+                   + cos(radians(?)) * cos(radians(lat)) * pow(sin(radians(lon - ?) / 2), 2))) AS miles
+        FROM (
+            -- same as nearest_pharmacies, the network zip when the pharmacy zip isn't in the census file
+            SELECT p.*, coalesce(a.latitude, b.latitude) AS lat, coalesce(a.longitude, b.longitude) AS lon
+            FROM reference.pharmacies p
+            LEFT JOIN reference.zip_locations a ON a.zip_code = p.zip_code
+            LEFT JOIN reference.zip_locations b ON b.zip_code = p.network_zip
+            WHERE p.found AND p.nppes_status = 'A'
+        )
+        ORDER BY miles NULLS LAST, name, city""", [lat, lat, lon])
+    # a few have a po box zip that's not in the census file, zip_location() finds the closest one
+    for p in rows:
+        if p["miles"] is None and (there := zip_location(p["zip_code"])):
+            p["miles"] = miles_between(here, there)
+    return sorted(rows, key=lambda p: (p["miles"] is None, p["miles"] or 0))
+
+
+def miles_between(a, b):
+    lat1, lon1, lat2, lon2 = map(math.radians, [a["latitude"], a["longitude"], b["latitude"], b["longitude"]])
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 3959 * 2 * math.asin(math.sqrt(h))
 
 
 @st.cache_data(show_spinner=False)
@@ -68,6 +101,13 @@ def nearest_pharmacies(zip_code: str, limit: int = 5) -> list[dict]:
 def nearby_label(p: dict) -> str:
     distance = "in or near your ZIP" if p["miles"] < 1 else f"about {p['miles']:.0f} miles"
     return f"{pharmacy_label(p)} ({distance}, {p['phone']})"
+
+
+def dropdown_label(p: dict) -> str:
+    if p.get("miles") is None:
+        return pharmacy_label(p)
+    distance = "in or near your ZIP" if p["miles"] < 1 else f"about {p['miles']:.0f} miles"
+    return f"{pharmacy_label(p)} ({distance})"
 
 
 def pharmacy_label(p: dict) -> str:
