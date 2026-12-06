@@ -1,14 +1,21 @@
 """Connect Taylor's tiered intake to the prepared CMS database."""
 from pathlib import Path
-import json,math,datetime,re
+import json,math,datetime,re,functools
 from decimal import Decimal
 import duckdb
 R=Path(__file__).resolve().parents[1];DB=R/'data/planwise.duckdb'
 
 def records(sql,params=None):
+    """Read only lookups. Each query is run once per process and remembered, opening the database
+    every time was most of the time compare_plans() took. Callers get copies, so changing a row is safe.
+    If a script writes to the database and then reads it back here, call _cached_records.cache_clear() in between."""
+    return [dict(r) for r in _cached_records(sql,tuple(params or ()))]
+
+@functools.lru_cache(maxsize=4096)
+def _cached_records(sql,params):
     with duckdb.connect(str(DB),read_only=True) as con:
-        cur=con.execute(sql,params or [])
-        return [dict(zip([x[0] for x in cur.description],row)) for row in cur.fetchall()]
+        cur=con.execute(sql,list(params))
+        return tuple(dict(zip([x[0] for x in cur.description],row)) for row in cur.fetchall())
 
 def load_catalogs():
     meds=records("SELECT rxcui,name AS display_name,tty FROM clean.drug_catalog WHERE name_status='mapped' ORDER BY name")
