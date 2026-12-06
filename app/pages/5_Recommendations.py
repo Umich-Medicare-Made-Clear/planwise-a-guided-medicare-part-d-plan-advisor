@@ -1,7 +1,8 @@
 
 import streamlit as st
 from utils.intake_data import collect_intake_data
-from utils.estimate import estimate
+from utils.estimate import EXTRA_HELP, estimate, pharmacy_savings
+from utils.ranking import add_savings, rank_plans
 
 st.title("Your PlanWise recommendations")
 
@@ -57,27 +58,36 @@ with st.expander("Review your intake answers (testing)"):
     st.subheader("Plan preferences")
 
     st.write(f"**Cost priority:** {st.session_state.get('cost_preference', 'Not provided')}")
+    st.write(f"**What matters most:** {st.session_state.get('plan_priority', 'Not provided')}")
 
 
-# cost engine results, sorted by yearly total until the ranking is built
+# cost engine results and the ranking. the real results layout comes next
 result = estimate(st.session_state)
-with st.expander("All plans from the cost engine (testing)"):
+with st.expander("Ranked plans (testing)"):
     if result.get("errors"):
         st.error("The cost engine couldn't use these answers: " + "; ".join(result["errors"]))
     else:
+        ranking = rank_plans(
+            result,
+            priority=st.session_state.get("plan_priority", "cost"),
+            extra_help=EXTRA_HELP.get(st.session_state.get("assistance")) == "Yes",
+        )
+        with st.spinner("Checking pharmacies near you..."):
+            add_savings(ranking, pharmacy_savings(st.session_state))
+        for line in ranking["method"]:
+            st.caption(line)
         rows = [{
+            "Rank": p["rank"],
             "Plan": p["plan_name"],
-            "Type": p["drug_benefit_category"],
-            "Yearly total": p["annual_total"],
-            "Premiums": p["annual_premium"],
-            "Drugs": p["annual_medication_cost"],
-            "Not covered": p.get("not_covered_cost"),
-            "Pharmacy": p.get("pharmacy_status"),
-            "Flags": ", ".join(sorted({f["code"] for f in p["flags"]})),
-            "Why no estimate": "; ".join(p["unavailable_reasons"]),
-        } for p in result["plans"]]
-        rows.sort(key=lambda r: (r["Yearly total"] is None, r["Yearly total"] or 0))
+            "Group": p["group_label"],
+            "Yearly total": p["facts"]["annual_total"],
+            "Premium with Extra Help": p["facts"]["extra_help_monthly_premium"],
+            "Stars": p["facts"]["star_rating"],
+            "Why": " ".join(r["text"] for r in p["reasons"]),
+        } for p in ranking["plans"]]
         st.dataframe(rows, use_container_width=True, hide_index=True)
+        with st.expander("Ranking data for the report (testing)"):
+            st.json(ranking, expanded=False)
 
 
 st.divider()

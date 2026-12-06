@@ -51,7 +51,7 @@ def build_profile(state):
             "first_time_part_d": state.get("part_d_experience"),
         },
         "tier2": {"consider_another_retail_pharmacy": state.get("switch_pharmacy")},
-        "tier3": {"explanation_focus": state.get("cost_preference")},
+        "tier3": {"explanation_focus": state.get("cost_preference"), "plan_priority": state.get("plan_priority")},
     }
 
 
@@ -63,3 +63,32 @@ def _run(profile_json):
 def estimate(state):
     """compare_plans() result for what the person entered. Same answers reuse the last result."""
     return _run(json.dumps(build_profile(state), sort_keys=True))
+
+
+def pharmacy_savings(state, at_least=60):
+    """For people who'd use a different pharmacy: for each plan, the most they'd save a year at one of
+    the 5 closest pharmacies that take all 12 plans. Only shown as a note, it doesn't change the order.
+
+    Returns {(contract_id, plan_id, segment_id): {pharmacy, miles, amount, total_there}}.
+    Skipped with Extra Help, since our totals don't include it.
+    """
+    from utils.pharmacy_directory import nearest_pharmacies, pharmacy_label, pharmacy_location_record
+    state = dict(state)
+    if state.get("switch_pharmacy") != "Yes" or EXTRA_HELP.get(state.get("assistance")) != "No":
+        return {}
+    current = (state.get("pharmacy_location") or {}).get("pharmacy_number")
+    here = estimate(state)["plans"]
+    best = {}
+    for pharmacy in nearest_pharmacies(state.get("zip_code", "")):
+        if pharmacy["pharmacy_number"] == current:
+            continue
+        there = estimate({**state, "pharmacy_location": pharmacy_location_record(pharmacy)})["plans"]
+        for a, b in zip(here, there):
+            if a["annual_total"] is None or b["annual_total"] is None:
+                continue
+            key = (a["contract_id"], a["plan_id"], a["segment_id"])
+            saved = a["annual_total"] - b["annual_total"]
+            if saved >= at_least and saved > best.get(key, {}).get("amount", 0):
+                best[key] = {"pharmacy": pharmacy_label(pharmacy), "address": f"{pharmacy['address'].title()}, {pharmacy['city'].title()}",
+                             "miles": round(pharmacy["miles"], 1), "amount": saved, "total_there": b["annual_total"]}
+    return best
