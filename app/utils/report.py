@@ -14,6 +14,7 @@ import re
 
 from utils import llm_api
 from utils.ranking import BAND, PRIORITY_TEXT, TIE
+from utils.results import top_plans
 
 HEADINGS = ["Your best match", "Other plans to consider", "Questions to ask before you enroll"]
 CODE = re.compile(r"\{([a-z0-9_.]+)\}")
@@ -35,12 +36,6 @@ STEP_QUESTION = {
 TERMS = ["prior authorization", "step therapy", "quantity limit", "extra help"]
 BANNED = ["best choice", "you should enroll", "you should choose", "you should pick", "we recommend", "i recommend",
           "don't worry", "do not worry", "guarantee", "stop taking", "side effect", "change your medication"]
-
-FOCUS = {
-    "Estimated annual total": "They care most about the total for the year, so make that easy to find.",
-    "Monthly premium and prescription payments": "They care most about what they pay each month, so make the premium and drug costs easy to find.",
-    "Why costs may vary during the year": "They want to know why some months cost more, so explain the deductible and the yearly limit well.",
-}
 
 INSTRUCTIONS = """You rewrite a short report about Medicare drug plans so it's easier to read for an older adult who is new to insurance.
 
@@ -270,11 +265,7 @@ def questions(d, ranking, best, names, not_included):
 def build(ranking, names=None, not_included=()):
     """The report written by code, with codes in place of the numbers. Returns (draft, values)."""
     names = names or {}
-    plans = ranking["plans"]
-    covered = [p for p in plans if p["group"] == 1]
-    best = covered[0] if covered else plans[0]
-    same_group = [p for p in plans if p["group"] == best["group"] and p is not best]
-    shown = same_group[:2]
+    best, *shown = top_plans(ranking)
     d = Draft()
     d.code("rule.cap", "$2,100")  # used in the definitions, so it's always allowed
     parts = [
@@ -283,6 +274,12 @@ def build(ranking, names=None, not_included=()):
         "### " + HEADINGS[2], "\n".join("- " + q for q in questions(d, ranking, best, names, not_included)),
     ]
     return "\n\n".join(parts), d.values
+
+
+def sections(text):
+    """{heading: text} for the 3 sections, so the page can put each one next to what it explains."""
+    parts = re.split(r"^#+\s*(.+?)\s*$", text, flags=re.M)
+    return {heading: body.strip() for heading, body in zip(parts[1::2], parts[2::2])}
 
 
 def fill(text, values):
@@ -391,14 +388,14 @@ def check(text, draft, values):
     return problems
 
 
-def write(ranking, names=None, not_included=(), focus=None, complete=None):
+def write(ranking, names=None, not_included=(), complete=None):
     """Returns {"text", "source", "problems", "draft"}. source is "llm", "llm_retry" or "draft".
 
     complete(system, user) -> str, defaults to the provider in llm_api. Raises llm_api.LLMUnavailable
     if there isn't one, the page then shows the draft."""
     complete = complete or llm_api.complete
     draft, values = build(ranking, names, not_included)
-    ask = f"{FOCUS.get(focus, 'Give a balanced overview.')}\n\nDraft:\n\n{draft}"
+    ask = f"Draft:\n\n{draft}"
     history = []
     for source in ("llm", "llm_retry"):
         text = tidy(complete(INSTRUCTIONS, ask))
@@ -406,6 +403,6 @@ def write(ranking, names=None, not_included=(), focus=None, complete=None):
         history.append({"source": source, "problems": problems})
         if not problems:
             return {"text": fill(text, values), "source": source, "problems": history, "draft": draft}
-        ask = (f"{FOCUS.get(focus, 'Give a balanced overview.')}\n\nDraft:\n\n{draft}\n\nYour last version:\n\n{text}\n\n"
+        ask = (f"Draft:\n\n{draft}\n\nYour last version:\n\n{text}\n\n"
                "Fix these problems and write the whole report again:\n" + "\n".join("- " + p for p in problems))
     return {"text": fill(draft, values), "source": "draft", "problems": history, "draft": draft}

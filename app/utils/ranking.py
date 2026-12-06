@@ -91,6 +91,9 @@ def build_row(p, info, extra_help, names):
             "star_rating": extra.get("star_rating"), "extra_help_monthly_premium": lis,
             "why_no_estimate": p["unavailable_reasons"],
             "monthly_totals": [m["total"] for m in p.get("monthly_costs", [])],
+            # deductible paid each month, for the month by month chart
+            "monthly_deductible": [sum((r.get("deductible_paid") or 0 for r in p.get("fill_ledger", []) if int(r["date"][5:7]) == m), Decimal(0))
+                                   for m in range(1, 13)] if p.get("fill_ledger") else [],
         },
         "flags": p["flags"],
         "reasons": [],

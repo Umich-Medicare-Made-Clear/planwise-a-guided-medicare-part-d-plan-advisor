@@ -41,7 +41,7 @@ python run.py data --zip path/to/planwise_data_v2.zip
 
 ### Plain-language summary
 
-The recommendations page has a summary written by an LLM from our estimates. The rest of the app works without it. By default it uses [Ollama](https://ollama.com) on your computer:
+The recommendations page has a plain-language summary. Our code writes it from the estimates, and an LLM rewrites it to read easier. Code checks the LLM's version (the numbers, plans and order can't change) and uses our own version if it fails or there's no LLM. By default it uses [Ollama](https://ollama.com) on your computer:
 
 ```sh
 ollama pull qwen3.5:9b
@@ -54,7 +54,9 @@ PLANWISE_LLM=gemini
 GEMINI_API_KEY=your key from Google AI Studio
 ```
 
-`OLLAMA_MODEL` and `GEMINI_MODEL` change the model, and `PLANWISE_LLM=off` turns the summary off. Don't commit `.env`.
+`OLLAMA_MODEL` and `GEMINI_MODEL` change the model, and `PLANWISE_LLM=off` skips the LLM. Don't commit `.env`.
+
+To see how a model does on a few test profiles, run `python tests/eval_report.py --show` from `app/`.
 
 ## What's in the repo
 

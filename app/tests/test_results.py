@@ -1,0 +1,60 @@
+"""Checks on what the results page and the pdf show. Run from app/: python -m unittest discover -s tests"""
+import sys
+import unittest
+from decimal import Decimal as D
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from utils import report, results  # noqa: E402
+from utils.pdf_report import make_pdf  # noqa: E402
+from utils.ranking import rank_plans  # noqa: E402
+from test_ranking import info, plan  # noqa: E402
+
+
+def ranking(extra_help=False, months=None):
+    plans = [plan(str(i), 1000 + 100 * i, flags=[("prior_authorization", "drug x")] if i == 1 else ()) for i in range(3)]
+    plans.append(plan("9", 1500, flags=[("not_covered", "drug y")]))
+    if months:
+        plans[0]["monthly_costs"] = [{"total": D(t)} for t, _ in months]
+        plans[0]["fill_ledger"] = [{"date": f"2026-{m + 1:02d}-01", "deductible_paid": D(d)} for m, (_, d) in enumerate(months)]
+        plans[0]["deductible"] = D(300)
+    return rank_plans({"plans": plans}, extra_help=extra_help, info=info(**{p["plan_id"]: 3 for p in plans}))
+
+
+class Results(unittest.TestCase):
+    def test_top_plans_same_group(self):
+        top = results.top_plans(ranking())
+        self.assertEqual([p["plan_id"] for p in top], ["0", "1", "2"])
+
+    def test_side_by_side_rows(self):
+        r = ranking()
+        rows = dict(results.side_by_side(results.top_plans(r), r))
+        self.assertEqual(rows["Yearly total"], ["$1,000", "$1,100", "$1,200"])
+        self.assertEqual(rows["Approval steps"][1], "drug x: prior authorization")
+        rows = dict(results.side_by_side(results.top_plans(ranking(extra_help=True)), ranking(extra_help=True)))
+        self.assertIn("Premium with Extra Help", rows)
+        self.assertNotIn("Yearly total", rows)
+
+    def test_months_stay_in_deductible_until_paid(self):
+        # $100 of the deductible in jan, nothing in feb, $200 in mar pays it off
+        months = [(100, 100), (0, 0), (250, 200)] + [(50, 0)] * 9
+        rows = results.month_rows(ranking(months=months)["plans"][0])
+        self.assertEqual([r["phase"] for r in rows[:4]], ["Paying the deductible"] * 3 + ["Plan shares the cost"])
+
+    def test_compare_rows_mark_best(self):
+        rows, title = results.compare_rows(ranking())
+        self.assertTrue(rows[0]["best"] and rows[0]["plan"].endswith("(best match)"))
+        self.assertEqual(title, "Estimated total for the year")
+        self.assertEqual(rows[-1]["color"], results.ORANGE)  # doesn't cover drug y
+
+    def test_pdf(self):
+        for extra_help in (False, True):
+            r = ranking(extra_help)
+            draft, values = report.build(r, {})
+            pdf = make_pdf(r, report.sections(report.fill(draft, values)), [("ZIP code", "48104"), ("Medications", "Drug X — 10 mg ★")],
+                           {}, [], reworded=False)
+            self.assertTrue(pdf.startswith(b"%PDF"))
+
+
+if __name__ == "__main__":
+    unittest.main()
