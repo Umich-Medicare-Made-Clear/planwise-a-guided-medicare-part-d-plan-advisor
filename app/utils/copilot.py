@@ -1,0 +1,192 @@
+"""The helper chat on the right side of every page.
+
+Same idea as the report: our code gives the model the facts (which page they're on, what they've
+told us, their results, any drug they mention), and the model only explains them in plain words.
+It doesn't pick plans or work out costs. Dollar amounts in its answers are checked against the facts.
+
+No LangChain. It's one chat with the context built in code, nothing to chain, and the 9b model
+isn't reliable at calling tools. llm_api already switches between Ollama and Gemini.
+"""
+import re
+
+import streamlit as st
+
+from utils import llm_api, report, results
+from utils.drug_search import all_drugs
+from utils.estimate import EXTRA_HELP, friendly_name
+
+# what each page is for and questions people might have there. keys are the page titles in app.py
+PAGES = {
+    "Welcome": ("This is the start. PlanWise compares the 12 Medicare drug plans in Michigan using your drugs and pharmacy.",
+                ["What does PlanWise do?", "What is Medicare Part D?", "What will I need to have ready?"]),
+    "A little about you": ("Tell us your ZIP code and if you get help like Medicaid or Extra Help. Then press Continue.",
+                           ["What is Extra Help?", "How do I know if I get Extra Help?", "Why do you need my ZIP code?"]),
+    "Your medications": ("Add each prescription you take. Type the name, pick the strength, then fill in how much you get.",
+                         ["Where do I find the strength?", "What if my drug isn't listed?", "What does days supply mean?"]),
+    "Pharmacy preferences": ("Pick the pharmacy where you fill your prescriptions. The closest ones are at the top.",
+                             ["What is a preferred pharmacy?", "What if my pharmacy isn't listed?", "Does my pharmacy change the cost?"]),
+    "Plan preferences": ("Pick what matters most to you. We still put the lowest cost plans first unless others cost about the same.",
+                         ["What is a quality rating?", "What are approval steps?", "Which one should I pick?"]),
+    "Your recommendations": ("Your results are ready. Ask me about anything on this page.",
+                             ["Why is this plan my best match?", "What is a deductible?", "What should I do next?"]),
+}
+
+INSTRUCTIONS = """You are the PlanWise helper, a friendly guide next to a website that helps older adults in Michigan compare Medicare drug plans (Part D). Many users are new to insurance.
+
+How to answer:
+- Short and plain: 2 to 5 short sentences, everyday words, about a 6th grade reading level. No bold, no headings.
+- Use only the facts below. If the answer isn't in them, say you don't know and suggest 1-800-MEDICARE (1-800-633-4227) or the plan.
+- Never make up or work out a dollar amount, a plan's coverage or a ranking. Only repeat amounts that are in the facts.
+- Don't tell them which plan to enroll in. You can explain why PlanWise ranked a plan where it is.
+- No medical advice. For questions about their drugs or health, tell them to ask their doctor or pharmacist.
+- You can't change their answers. Tell them which page and button to use instead.
+- If they seem stuck, tell them the next step on the page they're on.
+
+What PlanWise can and can't do:
+- It compares the 12 stand-alone Medicare drug plans in Michigan with 2026 data. Medicare Advantage plans aren't included.
+- It estimates costs for pills (tablets and capsules). Inhalers, injections, liquids and creams are listed but not priced.
+- With Extra Help it compares plans by premium. It can't estimate drug costs with Extra Help yet.
+- It doesn't enroll anyone. To enroll, use medicare.gov/plan-compare or call 1-800-MEDICARE.
+
+What words mean:
+{glossary}
+
+Facts about this person:
+{facts}
+"""
+
+
+def md(text):
+    return str(text).replace("$", "\\$")
+
+
+@st.cache_data(show_spinner=False)
+def drug_index():
+    """lowercase name or brand -> drug, for spotting drugs in a question."""
+    index = {}
+    for d in all_drugs():
+        index.setdefault(re.sub(r"\s*\(.*\)$", "", d["display_name"]).lower(), d)
+        for brand in d["brands"]:
+            index.setdefault(brand.lower(), d)
+    return index
+
+
+def drug_lookup(question):
+    """Drugs from our list that the question mentions, so the model doesn't have to guess."""
+    words = question.lower()
+    found = []
+    for name, d in drug_index().items():
+        if len(name) >= 4 and re.search(r"\b" + re.escape(name) + r"\b", words) and d not in found:
+            found.append(d)
+    lines = []
+    for d in found[:3]:
+        brands = f" (brand: {', '.join(d['brands'])})" if d["brands"] else ""
+        kind = "PlanWise can estimate its cost" if "Pill" in d["display_name"] else "PlanWise lists it but can't estimate its cost yet"
+        lines.append(f"{d['display_name']}{brands} is on at least one of the 12 plans' drug lists. {kind}. "
+                     "Add it on the Your medications page.")
+    return lines
+
+
+def facts(state, page):
+    out = [f"They're on the page: {page}. {PAGES.get(page, ('', []))[0]}"]
+    if state.get("zip_code"):
+        out.append(f"ZIP code: {state['zip_code']}")
+    if state.get("assistance"):
+        out.append(f"Help with costs: {state['assistance']} (counts as Extra Help: {EXTRA_HELP.get(state['assistance'], 'No')})")
+    meds = state.get("medications") or []
+    if meds:
+        out.append("Medications they added: " + "; ".join(
+            f"{friendly_name(m)}, {m['quantity']} {m.get('quantity_unit', '')} every {m['days_supply']}" for m in meds))
+    elif state.get("no_medications"):
+        out.append("They said they don't take any prescriptions.")
+    if state.get("pharmacy"):
+        out.append(f"Pharmacy: {state['pharmacy']}")
+    if state.get("plan_priority"):
+        out.append(f"What matters most to them: {state['plan_priority']}")
+
+    ranking = state.get("ranking")
+    if ranking and page == "Your recommendations":
+        names = {m["full_name"]: friendly_name(m) for m in meds}
+        draft, values = report.build(ranking, names)
+        out.append("Their results (from PlanWise's estimates):\n" + report.fill(draft, values).replace("### ", ""))
+        rows, title = results.compare_rows(ranking)
+        out.append(f"All plans in rank order ({title}):\n" + "\n".join(
+            f"{r['rank']}. {r['plan']}: {r['label']}, {r['group']}, {r['stars']} stars" for r in rows))
+        table = results.side_by_side(results.top_plans(ranking), ranking, names)
+        out.append("Top plans side by side:\n" + "\n".join(f"{label}: {' | '.join(values)}" for label, values in table))
+        out.append("How PlanWise ranked them:\n" + "\n".join("- " + m for m in ranking["method"]))
+    return "\n\n".join(out)
+
+
+def system_prompt(state, page, question):
+    text = facts(state, page)
+    lookup = drug_lookup(question)
+    if lookup:
+        text += "\n\nDrugs mentioned in their question:\n" + "\n".join(lookup)
+    glossary = "\n".join(f"- {term}: {meaning}" for term, meaning in results.GLOSSARY.items())
+    return INSTRUCTIONS.format(glossary=glossary, facts=text)
+
+
+def unmatched_amounts(answer, system):
+    """Dollar amounts in the answer that aren't in what we gave the model."""
+    allowed = report.CODE.sub("", system)
+    have = {a.replace(",", "") for a in re.findall(r"\$\s?(\d[\d,]*(?:\.\d+)?)", allowed)}
+    have |= {h.split(".")[0] for h in have}
+    said = {a.replace(",", "").rstrip(".") for a in re.findall(r"\$\s?(\d[\d,]*(?:\.\d+)?)", answer)}
+    return sorted(a for a in said if a not in have and a.split(".")[0] not in have)
+
+
+def answer(question, page):
+    """Streams the answer into the current container and returns the text."""
+    state = st.session_state
+    system = system_prompt(state, page, question)
+    history = state.copilot_messages[-8:]  # the last few turns are enough
+    try:
+        stream = (piece.replace("$", "\\$") for piece in llm_api.stream_chat(system, history))
+        text = st.write_stream(stream).replace("\\$", "$")
+    except llm_api.LLMUnavailable as error:
+        text = "Sorry, the helper isn't available right now. " + str(error)
+        st.write(text)
+        return text
+    off = unmatched_amounts(text, system)
+    if off:
+        warning = ("Some amounts in this answer (" + ", ".join("$" + a for a in off) +
+                   ") aren't in your estimates. Please go by the numbers on the page.")
+        st.caption(md(warning))
+        text += "\n\n_" + warning + "_"
+    return text
+
+
+@st.fragment
+def panel(page):
+    """The helper. A fragment, so asking a question doesn't reload the page next to it."""
+    state = st.session_state
+    state.setdefault("copilot_messages", [])
+    tip, suggestions = PAGES.get(page, ("", []))
+    with st.container(border=True):
+        st.markdown("#### 💬 PlanWise helper")
+        st.caption("Ask me anything about Medicare drug plans or this page.")
+        if tip:
+            st.info(tip, icon="👉")
+        box = st.container(height=430)
+        with box:
+            if not state.copilot_messages:
+                st.chat_message("assistant").write("Hi! I can explain words like premium or deductible, "
+                                                   "help with the questions on each page, and walk you through your results.")
+            for m in state.copilot_messages:
+                st.chat_message(m["role"]).markdown(md(m["content"]))
+        clicked = None
+        for i, s in enumerate(suggestions):
+            if st.button(s, key=f"copilot_suggest_{page}_{i}", width="stretch"):
+                clicked = s
+        question = st.chat_input("Type your question", key="copilot_input") or clicked
+        if question:
+            state.copilot_messages.append({"role": "user", "content": question})
+            with box:
+                st.chat_message("user").markdown(md(question))
+                with st.chat_message("assistant"):
+                    text = answer(question, page)
+            state.copilot_messages.append({"role": "assistant", "content": text})
+        if state.copilot_messages and st.button("Clear chat", key="copilot_clear", type="tertiary"):
+            state.copilot_messages = []
+            st.rerun(scope="fragment")

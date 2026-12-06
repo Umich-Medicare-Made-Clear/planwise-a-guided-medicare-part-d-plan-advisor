@@ -1,6 +1,8 @@
 
 import streamlit as st
 
+from utils import copilot
+
 st.set_page_config(
     page_title="PlanWise",
     page_icon="💊",
@@ -57,5 +59,28 @@ page = st.navigation(
     position="hidden"
 )
 
-# Run the selected page
-page.run()
+# the page on the left, the helper chat on the right (utils/copilot.py). it can be hidden
+st.session_state.setdefault("copilot_open", True)
+if st.session_state.copilot_open:
+    main, side = st.columns([2.2, 1], gap="large")
+else:
+    main, side = st.columns([6, 1])
+
+with side:
+    if st.session_state.copilot_open:
+        if st.button("Hide helper", key="copilot_hide", type="tertiary", icon=":material/close:"):
+            st.session_state.copilot_open = False
+            st.rerun()
+    elif st.button("Ask for help", key="copilot_show", icon=":material/chat:"):
+        st.session_state.copilot_open = True
+        st.rerun()
+
+# Run the selected page. the helper goes after it, so it can see what the page just worked out
+# (like the results), and in finally so it still shows when a page stops early
+try:
+    with main:
+        page.run()
+finally:
+    if st.session_state.copilot_open:
+        with side:
+            copilot.panel(page.title)

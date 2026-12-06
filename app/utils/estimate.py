@@ -65,7 +65,7 @@ def build_profile(state):
             "first_time_part_d": state.get("part_d_experience"),
         },
         "tier2": {"consider_another_retail_pharmacy": state.get("switch_pharmacy")},
-        "tier3": {"explanation_focus": state.get("cost_preference"), "plan_priority": state.get("plan_priority")},
+        "tier3": {"plan_priority": state.get("plan_priority")},
     }
 
 

@@ -27,7 +27,6 @@ def collect_intake_data(session_state):
         "switch_pharmacy": session_state.get("switch_pharmacy", ""),
 
         # Plan preferences
-        "cost_preference": session_state.get("cost_preference", ""),
         "plan_priority": session_state.get("plan_priority", "")
     }
 

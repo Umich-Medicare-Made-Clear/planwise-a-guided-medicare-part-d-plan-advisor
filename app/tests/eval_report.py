@@ -32,10 +32,10 @@ def profiles():
     no_drugs = deepcopy(two_drugs)
     no_drugs["tier1"]["medications"] = []
     return {
-        "two drugs, why costs vary": (two_drugs, False, "Why costs may vary during the year"),
-        "farxiga not covered on some plans": (farxiga, False, "Estimated annual total"),
-        "extra help": (extra_help, True, "Balanced overview"),
-        "no drugs": (no_drugs, False, "Monthly premium and prescription payments"),
+        "two drugs": (two_drugs, False),
+        "farxiga not covered on some plans": (farxiga, False),
+        "extra help": (extra_help, True),
+        "no drugs": (no_drugs, False),
     }
 
 
@@ -46,7 +46,7 @@ def main():
     parser.add_argument("--only", default="")
     args = parser.parse_args()
     rows = []
-    for name, (profile, extra_help, focus) in profiles().items():
+    for name, (profile, extra_help) in profiles().items():
         if args.only not in name:
             continue
         result = compare_plans(profile)
@@ -60,7 +60,7 @@ def main():
                 print(f"\n===== {name}\n{report.fill(draft, values)}")
             continue
         start = time.time()
-        out = report.write(ranking, {}, not_included, focus)
+        out = report.write(ranking, {}, not_included)
         seconds = time.time() - start
         tries = " | ".join(f"{h['source']}: " + ("ok" if not h["problems"] else "; ".join(h["problems"])) for h in out["problems"])
         rows.append((name, out["source"], tries, f"{seconds:.0f}s", report.reading(out["text"])))
