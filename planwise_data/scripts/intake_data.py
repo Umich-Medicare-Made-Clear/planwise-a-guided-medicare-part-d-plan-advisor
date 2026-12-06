@@ -12,7 +12,8 @@ def records(sql,params=None):
 
 def load_catalogs():
     meds=records("SELECT rxcui,name AS display_name,tty FROM clean.drug_catalog WHERE name_status='mapped' ORDER BY name")
-    pharmacies=records("SELECT pharmacy_number AS location_id,pharmacy_number,npi,name AS organization_name,address,city,state,substr(postal_code,1,5) AS zip_code,source_network_zip FROM clean.pharmacy_directory WHERE nppes_status='A' ORDER BY name,address")
+    # all michigan network pharmacies from download_pharmacies.py, dba names count as aliases
+    pharmacies=records("SELECT pharmacy_number AS location_id,pharmacy_number,npi,organization_name,address,city,state,zip_code,network_zip AS source_network_zip,other_names AS verified_aliases FROM reference.pharmacies WHERE found AND nppes_status='A' ORDER BY organization_name,address")
     for p in pharmacies:p['location_name']=f"{p['organization_name']} — {p['address']}, {p['city']}, {p['state']} {p['zip_code']}"
     # verified pharmacies replace directory rows with the same id
     by_id={p['location_id']:p for p in pharmacies}
