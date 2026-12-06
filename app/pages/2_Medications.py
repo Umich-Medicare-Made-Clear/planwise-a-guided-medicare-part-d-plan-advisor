@@ -1,11 +1,6 @@
 # Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
 import streamlit as st
-from utils.drug_cache import search_drugs_cached, get_strengths_for_drug_cached
-from utils.drug_database import init_db
-
-if "db_initialized" not in st.session_state:
-    init_db()
-    st.session_state.db_initialized = True
+from utils.drug_search import search_drugs, strengths_for
 
 st.title("Your medications")
 st.write(
@@ -39,7 +34,7 @@ def on_search_change():
     query = st.session_state.search_query_input
     
     if query and len(query.strip()) >= 2:
-        results = search_drugs_cached(query, limit=10)
+        results = search_drugs(query, limit=10)
         st.session_state.search_results = results
     else:
         st.session_state.search_results = []
@@ -71,7 +66,6 @@ else:
             st.caption(f"🔍 Searching for: '{st.session_state.search_query_input}'")
         
         selected_drug = None
-        selected_drug_rxcui = None
         selected_strength_obj = None
         
         if st.session_state.search_results:
@@ -80,20 +74,16 @@ else:
             if len(st.session_state.search_results) > 0:
                 st.caption("💊 Select a medication:")
                 
-                med_names = [drug['generic_name'] for drug in st.session_state.search_results]
-                selected_option = st.selectbox(
+                selected_drug = st.selectbox(
                     "Available medications:",
-                    options=med_names,
+                    options=st.session_state.search_results,
                     key="drug_selectbox",
                     label_visibility="collapsed"
                 )
-                
-                selected_drug = next((drug for drug in st.session_state.search_results if drug['generic_name'] == selected_option), None)
-                selected_drug_rxcui = selected_drug.get("rxcui") if selected_drug else None
-                
-                if selected_drug_rxcui:
+
+                if selected_drug:
                     with st.spinner("Loading dosage options..."):
-                        available_strengths = get_strengths_for_drug_cached(selected_drug_rxcui)
+                        available_strengths = strengths_for(selected_drug)
                         st.session_state.available_strengths = available_strengths
                     
                     if available_strengths:
@@ -121,7 +111,7 @@ else:
             st.warning("❌ No medications found. Try a different search term.")
 
         if selected_drug:
-            medication_name = selected_drug["generic_name"]
+            medication_name = selected_drug
             if selected_strength_obj:
                 default_strength = selected_strength_obj.get("strength", "")
             else:
@@ -182,12 +172,10 @@ else:
                         "days_supply": days_supply
                     }
                     
-                    if selected_drug:
-                        med_dict["rxcui"] = selected_drug.get("rxcui", "")
-                    
-                    if selected_strength_obj:
-                        med_dict["rxcui"] = selected_strength_obj.get("rxcui", "")
-                        med_dict["ndc"] = selected_strength_obj.get("ndc", "")
+                    # ids from planwise.duckdb, the cost engine needs these
+                    med_dict["rxcui"] = selected_strength_obj["rxcui"]
+                    med_dict["ndc"] = selected_strength_obj["ndc"]
+                    med_dict["full_name"] = selected_strength_obj["full_name"]
                     
                     st.session_state.medications.append(med_dict)
                     st.session_state.available_strengths = []

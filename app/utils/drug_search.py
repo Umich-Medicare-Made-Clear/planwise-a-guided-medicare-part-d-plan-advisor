@@ -1,0 +1,36 @@
+"""Drug search for the medications page.
+
+Uses reference.rxterms (built by download_rxterms.py) and clean.formulary, so only drugs
+on our 12 plans' formularies show up, and each strength comes with the NDC the plans use.
+Search by name first (e.g. "Atorvastatin (Oral Pill)"), then pick a strength.
+"""
+import streamlit as st
+
+from utils.db import records
+
+
+@st.cache_data(show_spinner=False)
+def search_drugs(query, limit=10):
+    text = query.strip()
+    if len(text) < 2:
+        return []
+    rows = records("""
+        SELECT display_name, min(CASE WHEN display_name ILIKE ? THEN 0 ELSE 1 END) AS starts_with
+        FROM reference.rxterms
+        WHERE has_details AND (display_name ILIKE ? OR brand_name ILIKE ? OR full_generic_name ILIKE ?)
+        GROUP BY display_name
+        ORDER BY starts_with, display_name
+        LIMIT ?""", [f"{text}%", f"%{text}%", f"%{text}%", f"%{text}%", limit])
+    return [row["display_name"] for row in rows]
+
+
+@st.cache_data(show_spinner=False)
+def strengths_for(display_name):
+    """Each strength/form for this drug, with its rxcui and the NDC from the formulary files."""
+    return records("""
+        SELECT r.rxcui, r.full_name, r.strength, r.rxnorm_dose_form AS form, f.ndc
+        FROM reference.rxterms r
+        JOIN (SELECT DISTINCT rxcui, ndc FROM clean.formulary) f ON f.rxcui = r.rxcui  -- 1 ndc per rxcui
+        WHERE r.display_name = ?
+        ORDER BY form, try_cast(regexp_extract(r.strength, '^[0-9.]+') AS DOUBLE), r.strength""",
+        [display_name])
