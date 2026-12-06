@@ -3,7 +3,8 @@
     python run.py                  install packages, get data, run tests, start the app
     python run.py setup            install packages and get data
     python run.py data             get data only, use --zip PATH if you downloaded it yourself
-    python run.py test             run the cost engine tests
+    python run.py data --update    download the data again, after we publish a new release
+    python run.py test             run the cost engine and ranking tests
     python run.py app              start the app
     python run.py references       rebuild the reference tables in the database
     python run.py rebuild --yes    rebuild the whole database from CMS/NLM/NPPES (2.5 GB download)
@@ -23,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "planwise_data"
 DATABASE = DATA_DIR / "data" / "planwise.duckdb"
+RELEASE_FILE = DATA_DIR / "data" / "release.txt"  # which release the data came from, written after unzipping
 REQUIREMENTS = [ROOT / "requirements.txt", DATA_DIR / "requirements.txt"]
 APP = ROOT / "app" / "app.py"
 
@@ -39,12 +41,12 @@ MIN_PYTHON = (3, 11)
 
 # scripts in planwise_data/scripts, in the order they run
 REFERENCE_SCRIPTS = ["download_rxterms.py", "download_brand_names.py", "download_pharmacies.py",
-                     "download_zip_locations.py", "build_reference_tables.py"]
+                     "download_zip_locations.py", "download_landscape.py", "build_reference_tables.py"]
 REBUILD_SCRIPTS = [  # same order as planwise_data/README.md
     "download_full.py", "download_drug_catalog.py", "build_database.py", "enrich_and_validate.py",
     "pharmacy_directory.py", "final_checks.py", "test_lookups.py", *REFERENCE_SCRIPTS,
 ]
-REFERENCE_TABLES = ["rxterms", "brand_names", "pharmacies", "zip_locations", "pharmacy_verified",
+REFERENCE_TABLES = ["rxterms", "brand_names", "pharmacies", "zip_locations", "plan_landscape", "pharmacy_verified",
                     "dispensing_fee_classifications", "sources"]
 
 
@@ -109,13 +111,25 @@ def extract(zip_path):
         if not all(name.startswith("data/") and ".." not in name for name in names):
             fail(f"{zip_path.name} should only contain a data/ folder.")
         archive.extractall(DATA_DIR)
+    RELEASE_FILE.write_text(RELEASE_TAG + "\n", encoding="utf-8")
     print(f"   Checksum matches, unzipped {len(names)} files into {DATA_DIR.name}/data/")
 
 
-def get_data(zip_path=None):
+def check_release():
+    """Warns if the data is from an older release. Doesn't download or delete anything, since the
+    database might have reference tables built on this computer."""
+    have = RELEASE_FILE.read_text(encoding="utf-8").strip() if RELEASE_FILE.exists() else None
+    if have == RELEASE_TAG:
+        return
+    print(f"   Your data is from {have or 'an older release'}, this version of PlanWise expects {RELEASE_TAG}.\n"
+          "   Close the app and run python run.py data --update to get the new data.")
+
+
+def get_data(zip_path=None, update=False):
     step("Getting data")
-    if DATABASE.exists() and zip_path is None:
-        print(f"   Already have {DATABASE.relative_to(ROOT)}, delete it if you want to download again")
+    if DATABASE.exists() and zip_path is None and not update:
+        print(f"   Already have {DATABASE.relative_to(ROOT)}")
+        check_release()
         return
     if zip_path is not None:
         extract(Path(zip_path).resolve())
@@ -175,10 +189,11 @@ def rebuild(confirmed):
 
 
 def run_tests():
-    step("Running cost engine tests")
+    step("Running cost engine and ranking tests")
     if not DATABASE.exists():
         fail("No data yet, run python run.py data")
     code = run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test*.py"], cwd=DATA_DIR)
+    code = code or run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test*.py"], cwd=ROOT / "app")
     if code != 0:
         fail("Tests failed, check the output above.")
 
@@ -197,6 +212,7 @@ def main():
                         choices=["all", "setup", "data", "test", "app", "references", "rebuild"])
     parser.add_argument("--zip", help="use a release zip you already downloaded")
     parser.add_argument("--yes", action="store_true", help="confirm the big download for rebuild")
+    parser.add_argument("--update", action="store_true", help="download the data again even if you have it")
     args = parser.parse_args()
 
     check_python()
@@ -210,7 +226,7 @@ def main():
     if args.command in ("all", "setup"):
         install_packages()
     if args.command in ("all", "setup", "data"):
-        get_data(args.zip)
+        get_data(args.zip, args.update)
     if args.command in ("all", "setup", "test", "app"):
         ensure_references()
     if args.command in ("all", "test"):
