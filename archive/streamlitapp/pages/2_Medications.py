@@ -1,3 +1,4 @@
+# Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
 import streamlit as st
 from utils.drug_cache import search_drugs_cached, get_strengths_for_drug_cached
 from utils.drug_database import init_db

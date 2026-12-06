@@ -27,6 +27,8 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 | `streamlitapp/utils/*.py` | `app/utils/` (same names) | Drug search, intake packaging, LLM stubs |
 | `streamlitapp/.streamlit/secrets.toml` | `app/.streamlit/secrets.toml` | Holds only a comment, no key yet |
 | `streamlitapp/README.md` | `app/README.md` | |
+| `streamlitapp/pharmacy_directory.csv` | `app/pharmacy_directory.csv` | Added by Taylor on 12/5, pharmacy dropdown list |
+| `streamlitapp/utils/pharmacy_directory.py` | `app/utils/pharmacy_directory.py` | Added by Taylor on 12/5, loads the csv |
 | `Planwise_Nov28_Handoff.zip` | `planwise_data/` (**unpacked**) | Latest self-contained snapshot. It includes every script from the older ZIPs, so this is the one to use. |
 | `Planwise_Cost_Engine_Handoff.zip` (Nov 15) | stays zipped in `archive/` | Older snapshot; everything in it is in Nov28 in a newer version |
 | `Cost_Engine_Integration_Review_Update.zip` (Nov 22) | stays zipped in `archive/` | Older snapshot; everything in it is in Nov28 in a newer version |
@@ -42,3 +44,7 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 | `NOV28_COST_ENGINE_HANDOFF.md` | `docs/handoffs/2026-11-28_cost-engine-and-pharmacy-handoff.md` | Also in `planwise_data/` under its original name |
 | `PlanWise_30_Synthetic_Intake_Profiles.json` | `test_data/synthetic-intake-profiles-30.json` | Taylor's 30 test personas |
 | `requirements.txt`, `.gitignore`, `.devcontainer/` | same paths at root | Copied back unchanged |
+
+## Updates after the reorg
+
+**12/5:** merged Taylor's 6 commits from main (pharmacy dropdown, profile 13 pharmacy fix). Her changes went into `app/` and `test_data/`, and `archive/` was updated to match main as of `d2ffd08` so it still has the latest teammate code. She also deleted `drug_cache_clean.py` and `drug_database_clean.py` since nothing used them, so they're gone from both `app/utils/` and `archive/`.

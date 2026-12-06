@@ -1,4 +1,5 @@
 
+# Made with assistance from GitHub Copilot/Claude Sonnet 5.5 .
 def collect_intake_data(session_state):
     """
     Collect all user intake answers into one organized dictionary.
@@ -19,6 +20,7 @@ def collect_intake_data(session_state):
 
         # Pharmacy preferences
         "pharmacy": session_state.get("pharmacy", ""),
+        "pharmacy_location": session_state.get("pharmacy_location"),
         "no_pharmacy_preference": session_state.get(
             "no_pharmacy_preference", False
         ),
