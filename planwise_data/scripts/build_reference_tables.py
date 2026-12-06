@@ -2,7 +2,7 @@
 
     python scripts/build_reference_tables.py
 
-Run after build_database.py, download_rxterms.py and download_brand_names.py. Tables get rebuilt every run.
+Run after build_database.py and the download_*.py scripts. Tables get rebuilt every run.
 
 reference.pharmacy_verified - from data/reference/pharmacy_verified.json
 reference.dispensing_fee_classifications - from data/reference/dispensing_fee_classifications.json
@@ -80,6 +80,14 @@ def build_sources(con):
         rows.append(("nlm_rxnorm_brand_names", "NLM RxNorm brand versions (SBD) of each generic in the catalog",
                      "https://rxnav.nlm.nih.gov/REST/rxcui/{rxcui}/related.json?tty=SBD", None,
                      first, last, count, "reference.brand_names, brand search in the app"))
+
+    if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='reference' "
+                   "AND table_name='pharmacies'").fetchone()[0]:
+        first, last, count = con.execute(
+            "SELECT min(retrieved_utc)::VARCHAR, max(retrieved_utc)::VARCHAR, count(*) FROM reference.pharmacies").fetchone()
+        rows.append(("nppes_network_pharmacies", "NPPES registry lookups for every Michigan retail pharmacy in the plans' networks",
+                     "https://npiregistry.cms.hhs.gov/api/?version=2.1&number={npi}", None, first, last, count,
+                     "reference.pharmacies, pharmacy search in the app"))
 
     first, last, count = con.execute(
         "SELECT min(retrieved_utc)::VARCHAR, max(retrieved_utc)::VARCHAR, count(*) FROM reference.pharmacy_verified").fetchone()
