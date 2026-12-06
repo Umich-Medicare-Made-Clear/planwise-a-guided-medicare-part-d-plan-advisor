@@ -39,13 +39,13 @@ MIN_PYTHON = (3, 11)
 
 # scripts in planwise_data/scripts, in the order they run
 REFERENCE_SCRIPTS = ["download_rxterms.py", "download_brand_names.py", "download_pharmacies.py",
-                     "build_reference_tables.py"]
+                     "download_zip_locations.py", "build_reference_tables.py"]
 REBUILD_SCRIPTS = [  # same order as planwise_data/README.md
     "download_full.py", "download_drug_catalog.py", "build_database.py", "enrich_and_validate.py",
     "pharmacy_directory.py", "final_checks.py", "test_lookups.py", *REFERENCE_SCRIPTS,
 ]
-REFERENCE_TABLES = ["rxterms", "brand_names", "pharmacies", "pharmacy_verified", "dispensing_fee_classifications",
-                    "sources"]
+REFERENCE_TABLES = ["rxterms", "brand_names", "pharmacies", "zip_locations", "pharmacy_verified",
+                    "dispensing_fee_classifications", "sources"]
 
 
 def step(message):

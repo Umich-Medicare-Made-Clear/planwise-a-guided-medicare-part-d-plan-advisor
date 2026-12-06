@@ -89,6 +89,13 @@ def build_sources(con):
                      "https://npiregistry.cms.hhs.gov/api/?version=2.1&number={npi}", None, first, last, count,
                      "reference.pharmacies, pharmacy search in the app"))
 
+    if con.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema='reference' "
+                   "AND table_name='zip_locations'").fetchone()[0]:
+        url, first, last, count = con.execute("SELECT min(source_url), min(retrieved_utc)::VARCHAR, "
+                                              "max(retrieved_utc)::VARCHAR, count(*) FROM reference.zip_locations").fetchone()
+        rows.append(("census_zcta_gazetteer", "Census Gazetteer ZIP code tabulation areas, center point of each Michigan ZIP",
+                     url, "2025", first, last, count, "reference.zip_locations, closest pharmacy"))
+
     first, last, count = con.execute(
         "SELECT min(retrieved_utc)::VARCHAR, max(retrieved_utc)::VARCHAR, count(*) FROM reference.pharmacy_verified").fetchone()
     rows.append(("nppes_verified_pharmacies", "NPPES registry lookups for verified pharmacy locations",
