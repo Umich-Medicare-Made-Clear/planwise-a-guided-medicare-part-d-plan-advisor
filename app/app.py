@@ -59,14 +59,35 @@ page = st.navigation(
     position="hidden"
 )
 
+# easier to read for older users. bigger text everywhere (Streamlit sizes things in rem, so this
+# scales it all), lines that aren't too long, bigger buttons, and the helper stays in view when
+# you scroll
+st.html("""<style>
+html { font-size: 18px; }
+[data-testid="stMainBlockContainer"] { max-width: 1650px; margin: 0 auto; padding-top: 2.5rem; padding-left: 3rem; padding-right: 3rem; }
+[data-testid="stCaptionContainer"] { font-size: 0.95rem; }
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button { min-height: 2.8rem; }
+/* the helper: smaller text and buttons around the chat, the chat itself stays full size */
+.st-key-copilot_side [data-testid="stCaptionContainer"], .st-key-copilot_side .stButton button,
+.st-key-copilot_side [data-testid="stButtonGroup"] button { font-size: 0.8rem; }
+.st-key-copilot_side .stButton button { min-height: 2rem; padding-top: 0.1rem; padding-bottom: 0.1rem; }
+div[data-testid="stColumn"]:has(.st-key-copilot_side) {
+    position: sticky; top: 3.5rem; align-self: flex-start; max-height: calc(100vh - 4.5rem); overflow-y: auto;
+}
+</style>""")
+
+# which step they're on, so they know how far along they are
+STEPS = ["A little about you", "Your medications", "Pharmacy preferences", "Plan preferences", "Your recommendations"]
+
 # the page on the left, the helper chat on the right (utils/copilot.py). it can be hidden
 st.session_state.setdefault("copilot_open", True)
 if st.session_state.copilot_open:
-    main, side = st.columns([2.2, 1], gap="large")
+    main, side = st.columns([1.9, 1], gap="large")  # helper about 520 px wide on a big screen
 else:
     main, side = st.columns([6, 1])
+helper = side.container(key="copilot_side")
 
-with side:
+with helper:
     if st.session_state.copilot_open:
         if st.button("Hide helper", key="copilot_hide", type="tertiary", icon=":material/close:"):
             st.session_state.copilot_open = False
@@ -79,8 +100,11 @@ with side:
 # (like the results), and in finally so it still shows when a page stops early
 try:
     with main:
+        if page.title in STEPS:
+            n = STEPS.index(page.title) + 1
+            st.progress(n / len(STEPS), text=f"Step {n} of {len(STEPS)}: {page.title}")
         page.run()
 finally:
     if st.session_state.copilot_open:
-        with side:
+        with helper:
             copilot.panel(page.title)

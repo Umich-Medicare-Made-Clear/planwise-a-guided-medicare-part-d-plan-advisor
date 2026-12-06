@@ -25,8 +25,8 @@ PAGES = {
                          ["Where do I find the strength?", "What if my drug isn't listed?", "What does days supply mean?"]),
     "Pharmacy preferences": ("Pick the pharmacy where you fill your prescriptions. The closest ones are at the top.",
                              ["What is a preferred pharmacy?", "What if my pharmacy isn't listed?", "Does my pharmacy change the cost?"]),
-    "Plan preferences": ("Pick what matters most to you. We still put the lowest cost plans first unless others cost about the same.",
-                         ["What is a quality rating?", "What are approval steps?", "Which one should I pick?"]),
+    "Plan preferences": ("Pick what matters most to you. If you have a plan now, pick it too, so we can compare.",
+                         ["What is a quality rating?", "What are approval steps?", "Where do I find my plan's name?"]),
     "Your recommendations": ("Your results are ready. Ask me about anything on this page.",
                              ["Why is this plan my best match?", "What is a deductible?", "What should I do next?"]),
 }
@@ -47,6 +47,10 @@ What PlanWise can and can't do:
 - It estimates costs for pills (tablets and capsules). Inhalers, injections, liquids and creams are listed but not priced.
 - With Extra Help it compares plans by premium. It can't estimate drug costs with Extra Help yet.
 - It doesn't enroll anyone. To enroll, use medicare.gov/plan-compare or call 1-800-MEDICARE.
+- {data_year}
+
+When to enroll:
+{enroll}
 
 What words mean:
 {glossary}
@@ -103,6 +107,8 @@ def facts(state, page):
         out.append(f"Pharmacy: {state['pharmacy']}")
     if state.get("plan_priority"):
         out.append(f"What matters most to them: {state['plan_priority']}")
+    if state.get("current_plan"):
+        out.append(f"Their plan now: {state['current_plan']['plan_name']}")
 
     ranking = state.get("ranking")
     if ranking and page == "Your recommendations":
@@ -115,6 +121,9 @@ def facts(state, page):
         table = results.side_by_side(results.top_plans(ranking), ranking, names)
         out.append("Top plans side by side:\n" + "\n".join(f"{label}: {' | '.join(values)}" for label, values in table))
         out.append("How PlanWise ranked them:\n" + "\n".join("- " + m for m in ranking["method"]))
+        versus = results.versus_current(ranking, state.get("current_plan"))
+        if versus:
+            out.append("Compared with their plan now: " + versus)
     return "\n\n".join(out)
 
 
@@ -124,7 +133,8 @@ def system_prompt(state, page, question):
     if lookup:
         text += "\n\nDrugs mentioned in their question:\n" + "\n".join(lookup)
     glossary = "\n".join(f"- {term}: {meaning}" for term, meaning in results.GLOSSARY.items())
-    return INSTRUCTIONS.format(glossary=glossary, facts=text)
+    return INSTRUCTIONS.format(glossary=glossary, facts=text, data_year=results.DATA_YEAR_NOTE,
+                               enroll="\n".join("- " + line for line in results.ENROLL))
 
 
 def unmatched_amounts(answer, system):
@@ -157,29 +167,33 @@ def answer(question, page):
     return text
 
 
+def ask_suggestion(key):
+    """A suggestion chip was clicked. Keep the question for the panel and unselect the chip."""
+    st.session_state.copilot_pending = st.session_state[key]
+    st.session_state[key] = None
+
+
 @st.fragment
 def panel(page):
-    """The helper. A fragment, so asking a question doesn't reload the page next to it."""
+    """The helper. A fragment, so asking a question doesn't reload the page next to it.
+    Kept compact so most of it is the chat itself."""
     state = st.session_state
     state.setdefault("copilot_messages", [])
     tip, suggestions = PAGES.get(page, ("", []))
-    with st.container(border=True):
-        st.markdown("#### 💬 PlanWise helper")
-        st.caption("Ask me anything about Medicare drug plans or this page.")
+    with st.container(border=True, gap="small"):
+        st.markdown("**💬 PlanWise helper**")
         if tip:
-            st.info(tip, icon="👉")
-        box = st.container(height=430)
+            st.caption("👉 " + tip)
+        box = st.container(height=470)
         with box:
             if not state.copilot_messages:
                 st.chat_message("assistant").write("Hi! I can explain words like premium or deductible, "
                                                    "help with the questions on each page, and walk you through your results.")
             for m in state.copilot_messages:
                 st.chat_message(m["role"]).markdown(md(m["content"]))
-        clicked = None
-        for i, s in enumerate(suggestions):
-            if st.button(s, key=f"copilot_suggest_{page}_{i}", width="stretch"):
-                clicked = s
-        question = st.chat_input("Type your question", key="copilot_input") or clicked
+        key = f"copilot_suggest_{page}"
+        st.pills("Try asking", suggestions, key=key, on_change=ask_suggestion, args=(key,), label_visibility="collapsed")
+        question = st.chat_input("Type your question", key="copilot_input") or state.pop("copilot_pending", None)
         if question:
             state.copilot_messages.append({"role": "user", "content": question})
             with box:

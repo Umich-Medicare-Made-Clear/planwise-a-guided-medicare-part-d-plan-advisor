@@ -36,8 +36,13 @@ st.subheader("Preferred pharmacy")
 
 st.write("Where do you typically fill your prescriptions?")
 
+# answers are filled back in if they come back to change something
+saved = st.session_state
+saved_number = (saved.get("pharmacy_location") or {}).get("pharmacy_number")
+
 no_preference = st.checkbox(
-    "I don't have a preferred pharmacy."
+    "I don't have a preferred pharmacy.",
+    value=bool(saved.get("no_pharmacy_preference"))
 )
 
 selected_pharmacy = None
@@ -64,10 +69,11 @@ else:
                 "These are the closest pharmacies that work with all 12 plans we compare."
             )
         else:
+            picked = next((i for i, p in enumerate(pharmacies) if p["pharmacy_number"] == saved_number), None)
             selected_pharmacy = st.selectbox(
                 "Search and select your pharmacy",
                 pharmacies,
-                index=None,
+                index=picked,
                 format_func=dropdown_label,
                 placeholder="Type a pharmacy name, address, or city. The closest ones are at the top.",
             )
@@ -83,10 +89,11 @@ st.divider()
 # Willingness to switch pharmacies
 st.subheader("Would you consider using a different pharmacy?")
 
+SWITCH = ["Yes", "No", "I'm not sure"]
 switch_pharmacy = st.radio(
     "Some plans offer lower prescription costs at certain preferred pharmacies.",
-    ["Yes", "No", "I'm not sure"],
-    index=None
+    SWITCH,
+    index=SWITCH.index(saved["switch_pharmacy"]) if saved.get("switch_pharmacy") in SWITCH else None
 )
 
 st.divider()

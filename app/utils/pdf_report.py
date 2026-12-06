@@ -138,7 +138,7 @@ class Report(FPDF):
         self.ln(3)
 
 
-def make_pdf(ranking, sections, answers, names, not_included, reworded):
+def make_pdf(ranking, sections, answers, names, not_included, reworded, current=None):
     """sections is report.sections() of the plain-language report. answers is [(label, value)] of what
     the person told us. Returns the pdf as bytes."""
     pdf = Report(format="letter")
@@ -161,11 +161,13 @@ def make_pdf(ranking, sections, answers, names, not_included, reworded):
     best = plans[0]
     pdf.heading(("Your best match: " if best["group"] == 1 or not ranking["has_drugs"] else "Closest match: ") + best["plan_name"])
     pdf.text("\n".join(("Yes:  " if ok else "Check:  ") + text for ok, text in results.checks(best, ranking, names)))
+    if results.versus_current(ranking, current):
+        pdf.text(results.versus_current(ranking, current))
     pdf.text(sections.get("Your best match", ""))
     for note in results.notes(ranking, names, not_included):
         pdf.text("Note: " + note, SMALL)
 
-    rows, title = results.compare_rows(ranking)
+    rows, title = results.compare_rows(ranking, current)
     pdf.heading(f"How the {len(rows)} plans compare")
     pdf.bar_chart(rows, title)
     if results.tie_note(ranking):
@@ -184,7 +186,8 @@ def make_pdf(ranking, sections, answers, names, not_included, reworded):
 
     pdf.heading("Before you enroll")
     pdf.text(sections.get("Questions to ask before you enroll", ""))
-    pdf.text("You can look up any plan on Medicare's Plan Finder at medicare.gov/plan-compare or call 1-800-MEDICARE (1-800-633-4227).")
+    pdf.text("\n".join("- " + line for line in results.ENROLL))
+    pdf.text(results.DATA_YEAR_NOTE, SMALL)
 
     pdf.heading("All plans", 13)
     money = "Premium with Extra Help" if ranking["extra_help"] else "Yearly total" if ranking["has_drugs"] else "Premium"

@@ -58,6 +58,8 @@ GEMINI_API_KEY=your key from Google AI Studio
 
 To see how a model does on a few test profiles, run `python tests/eval_report.py --show` from `app/`.
 
+`PLANWISE_DEBUG=1` in `.env` shows the testing sections in the app (intake and ranking data, drug ids).
+
 ## What's in the repo
 
 | Folder | What's in it |

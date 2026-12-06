@@ -47,6 +47,20 @@ class Results(unittest.TestCase):
         self.assertEqual(title, "Estimated total for the year")
         self.assertEqual(rows[-1]["color"], results.ORANGE)  # doesn't cover drug y
 
+    def test_versus_current_plan(self):
+        r = ranking()
+        current = lambda pid: {"contract_id": "S1", "plan_id": pid, "segment_id": "0", "plan_name": f"Plan {pid}"}  # noqa: E731
+        self.assertEqual(results.versus_current(r, None), None)
+        self.assertEqual(results.versus_current(r, current("0")), "This is the plan you have now.")
+        self.assertIn("$200 a year less than your plan now (Plan 2", results.versus_current(r, current("2")))
+        # their plan is cheaper but doesn't cover a drug
+        r = rank_plans({"plans": [plan("0", 1000), plan("9", 500, flags=[("not_covered", "drug y")])]}, info={})
+        text = results.versus_current(r, current("9"))
+        self.assertIn("$500 a year more", text)
+        self.assertIn("doesn't cover all your drugs", text)
+        rows, _ = results.compare_rows(r, current("9"))
+        self.assertTrue(rows[1]["plan"].endswith("(your plan now)"))
+
     def test_pdf(self):
         for extra_help in (False, True):
             r = ranking(extra_help)

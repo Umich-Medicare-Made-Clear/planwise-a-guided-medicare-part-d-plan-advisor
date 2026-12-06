@@ -113,7 +113,11 @@ def side_by_side(plans, ranking, names=None):
     return rows
 
 
-def compare_rows(ranking):
+def plan_key(p):
+    return (p["contract_id"], p["plan_id"], p["segment_id"])
+
+
+def compare_rows(ranking, current=None):
     """One row per plan for the comparison bar chart. With Extra Help or no drugs it's the monthly premium."""
     extra_help, has_drugs = ranking["extra_help"], ranking["has_drugs"]
     if extra_help:
@@ -127,13 +131,48 @@ def compare_rows(ranking):
     for p in ranking["plans"]:
         value = p["facts"][field]
         name = p["plan_name"].replace(" (PDP)", "")
+        if p is best:
+            name += " (best match)"
+        if current and plan_key(p) == plan_key(current):
+            name += " (your plan now)"
         rows.append({
-            "rank": p["rank"], "plan": f"{name} (best match)" if p is best else name,
+            "rank": p["rank"], "plan": name,
             "value": float(value or 0), "label": money(value) if value is not None else "No estimate",
             "group": p["group_label"], "color": GROUP_COLORS[p["group"]], "best": p is best,
             "stars": "—" if p["facts"]["star_rating"] is None else str(p["facts"]["star_rating"]),
         })
     return rows, title
+
+
+def versus_current(ranking, current):
+    """How the best match compares with the plan they have now, or None if they didn't say."""
+    if not current:
+        return None
+    plan = next((p for p in ranking["plans"] if plan_key(p) == plan_key(current)), None)
+    best = top_plans(ranking)[0]
+    if plan is None:
+        return None
+    if plan is best:
+        return "This is the plan you have now."
+    name = plan["plan_name"]
+    if ranking["extra_help"]:
+        field, unit, money = "extra_help_monthly_premium", "a month in premiums", monthly
+    elif not ranking["has_drugs"]:
+        field, unit, money = "monthly_premium", "a month in premiums", monthly
+    else:
+        field, unit, money = "annual_total", "a year", yearly
+    mine, theirs = best["facts"][field], plan["facts"][field]
+    if mine is None or theirs is None:
+        return f"We couldn't estimate your plan now ({name}), so we can't compare it."
+    diff = theirs - mine
+    if abs(diff) < 1:
+        return f"About the same cost as your plan now ({name}, number {plan['rank']} on our list)."
+    if diff > 0:
+        return f"About {money(diff)} {unit} less than your plan now ({name}, number {plan['rank']} on our list)."
+    why = ("your plan doesn't cover all your drugs" if plan["group"] > best["group"]
+           else "of the approval steps, quality rating or what you said matters most")
+    return (f"About {money(-diff)} {unit} more than your plan now ({name}, number {plan['rank']} on our list). "
+            f"We still put it first because {why}.")
 
 
 def month_rows(plan):
@@ -184,8 +223,21 @@ def notes(ranking, names, not_included):
     return []
 
 
+# the data is 2026. anyone enrolling during open enrollment is picking next year's plans
+DATA_YEAR_NOTE = ("These estimates use 2026 plans and prices. If you're choosing a plan for next year, its prices "
+                  "and drug list may change, so check the plan's details for next year on Medicare's Plan Finder before you enroll.")
+
+ENROLL = [
+    "Medicare Open Enrollment is October 15 to December 7 every year. A plan you pick then starts on January 1.",
+    "If you get Extra Help or Medicaid, or you move or lose other coverage, you may be able to change plans at other times. "
+    "Ask 1-800-MEDICARE.",
+    "To enroll, use Medicare's Plan Finder at medicare.gov/plan-compare, call 1-800-MEDICARE (1-800-633-4227), or call the plan. "
+    "Have your Medicare card and your list of drugs ready.",
+]
+
 ABOUT = [
     "These are estimates from Medicare's 2026 plan data for Michigan (third quarter), not price quotes. Your real costs may be different.",
+    DATA_YEAR_NOTE,
     "We compare the 12 stand-alone drug plans (Part D) available in Michigan. Medicare Advantage plans with drug coverage aren't included.",
     "Costs assume you fill every prescription all year at the pharmacy you picked, with the quantity and days you told us.",
     "Prices can change during the year, and plans can change their drug lists.",

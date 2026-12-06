@@ -9,6 +9,7 @@ from utils.estimate import EXTRA_HELP, drug_names, estimate, friendly_name, phar
 from utils.intake_data import collect_intake_data
 from utils.pdf_report import make_pdf
 from utils.ranking import add_savings, rank_plans
+from utils.settings import DEBUG
 
 G = results.GLOSSARY
 
@@ -18,19 +19,33 @@ def md(text):
     return str(text).replace("$", "\\$")
 
 
+def text_color():
+    """Chart text in the theme's text color, the default is black even on the dark theme."""
+    return "#efefef" if st.context.theme.type == "dark" else "#191919"
+
+
+def shown(rows, field):
+    """A $0 bar has no length and looks like it's missing, so draw it as a small stub.
+    The label and tooltip still say $0."""
+    top = max(r[field] for r in rows) or 1
+    for r in rows:
+        r["shown"] = max(r[field], top * 0.012)
+    return top
+
+
 def compare_chart(rows, title):
     groups = list(dict.fromkeys(r["group"] for r in rows))
     colors = [next(r["color"] for r in rows if r["group"] == g) for g in groups]
-    top = max(r["value"] for r in rows) or 1
+    top = shown(rows, "value")
     base = alt.Chart(alt.Data(values=rows)).encode(
         y=alt.Y("plan:N", sort=[r["plan"] for r in rows], title=None, axis=alt.Axis(labelLimit=340, labelFontSize=13)))
     bars = base.mark_bar(cornerRadiusEnd=4, size=18).encode(
-        x=alt.X("value:Q", title=title, scale=alt.Scale(domain=[0, top * 1.2]), axis=alt.Axis(format="$,.0f", tickCount=5)),
+        x=alt.X("shown:Q", title=title, scale=alt.Scale(domain=[0, top * 1.2]), axis=alt.Axis(format="$,.0f", tickCount=5)),
         color=alt.Color("group:N", scale=alt.Scale(domain=groups, range=colors),
                         legend=alt.Legend(title=None, orient="top", labelFontSize=13)),
         tooltip=[alt.Tooltip("plan:N", title="Plan"), alt.Tooltip("label:N", title=title),
                  alt.Tooltip("group:N", title="Coverage"), alt.Tooltip("stars:N", title="Stars")])
-    labels = base.mark_text(align="left", dx=6, fontSize=13).encode(x="value:Q", text="label:N")
+    labels = base.mark_text(align="left", dx=6, fontSize=14, color=text_color()).encode(x="shown:Q", text="label:N")
     st.altair_chart((bars + labels).properties(height=34 * len(rows) + 40), width="stretch")
 
 
@@ -39,24 +54,25 @@ def month_chart(rows):
     colors = [next(r["color"] for r in rows if r["phase"] == ph) for ph in phases]
     for r in rows:
         r["short"] = f"${r['cost']:,.0f}"
+    shown(rows, "cost")
     base = alt.Chart(alt.Data(values=rows)).encode(x=alt.X("month:N", sort=None, title=None, axis=alt.Axis(labelAngle=0, labelFontSize=13)))
     bars = base.mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
-        y=alt.Y("cost:Q", title="Premium + drugs", axis=alt.Axis(format="$,.0f", tickCount=4)),
+        y=alt.Y("shown:Q", title="Premium + drugs", axis=alt.Axis(format="$,.0f", tickCount=4)),
         color=alt.Color("phase:N", scale=alt.Scale(domain=phases, range=colors),
                         legend=alt.Legend(title=None, orient="top", labelFontSize=13)),
         tooltip=[alt.Tooltip("month:N", title="Month"), alt.Tooltip("label:N", title="Premium + drugs"),
                  alt.Tooltip("phase:N", title="Part of the year")])
-    labels = base.mark_text(dy=-8, fontSize=12).encode(y="cost:Q", text="short:N")
+    labels = base.mark_text(dy=-9, fontSize=13, color=text_color()).encode(y="shown:Q", text="short:N")
     st.altair_chart((bars + labels).properties(height=300), width="stretch")
 
 
-def best_card(best, ranking, text, reworded):
+def best_card(best, ranking, text, reworded, current):
     f = best["facts"]
     extra_help, has_drugs = ranking["extra_help"], ranking["has_drugs"]
     with st.container(border=True):
         st.caption("YOUR BEST MATCH" if best["group"] == 1 or not has_drugs else "CLOSEST MATCH, NO PLAN COVERS ALL YOUR DRUGS")
         st.subheader(best["plan_name"])
-        st.markdown(f"{best['plan_type']} plan · Quality rating {results.stars(f['star_rating'])}", help=G["Stars"])
+        st.markdown(f"Quality rating {results.stars(f['star_rating'])}", help=G["Stars"])
 
         c1, c2, c3 = st.columns(3)
         if extra_help:
@@ -66,13 +82,16 @@ def best_card(best, ranking, text, reworded):
         elif not has_drugs:
             c1.metric("Monthly premium", results.monthly(f["monthly_premium"]), help=G["Premium"])
             c2.metric("Premiums for the year", results.yearly(f["annual_premium"]))
-            c3.metric("Plan type", best["plan_type"])
+            c3.metric("Quality rating", "—" if f["star_rating"] is None else f"{f['star_rating']} of 5", help=G["Stars"])
         else:
             c1.metric("Estimated total for the year", results.yearly(f["annual_total"]), help=G["Yearly total"])
             c2.metric("Monthly premium", results.monthly(f["monthly_premium"]), help=G["Premium"])
             c3.metric("Your drug costs for the year", results.yearly(f["annual_drug_cost"]), help=G["Drug costs"])
 
         lines = [("✅ " if ok else "⚠️ ") + t for ok, t in results.checks(best, ranking, names)]
+        versus = results.versus_current(ranking, current)
+        if versus:
+            lines.append("📌 " + versus)
         if lines:
             st.markdown(md("  \n".join(lines)))
         if text:
@@ -119,17 +138,38 @@ sections = report.sections(saved["text"])
 reworded = saved["source"] != "draft"
 
 st.write("We compared the 12 Medicare drug plans available in Michigan using your medications, "
-         "your pharmacy and what matters most to you. These are estimates, not price quotes.")
+         "your pharmacy and what matters most to you. These are estimates from 2026 plan data, not price quotes.")
+
+# what they told us, with a way to change each answer without starting over
+current = st.session_state.get("current_plan")
+meds = st.session_state.get("medications", [])
+answers = [
+    ("ZIP code", st.session_state.get("zip_code", ""), "pages/1_About_You.py"),
+    ("Help with costs", st.session_state.get("assistance", "") + (" (Extra Help)" if extra_help else ""), "pages/1_About_You.py"),
+    ("Medications", "; ".join(f"{friendly_name(m)}, {m['quantity']} {m['quantity_unit']} every {m['days_supply']}" for m in meds)
+     or "None", "pages/2_Medications.py"),
+    ("Pharmacy", st.session_state.get("pharmacy", ""), "pages/3_Pharmacy.py"),
+    ("What matters most", st.session_state.get("plan_priority", "Lowest cost for the year"), "pages/4_Plan_Preferences.py"),
+]
+if st.session_state.get("part_d_experience") != "Yes":
+    answers.append(("Your plan now", current["plan_name"] if current else "Not given", "pages/4_Plan_Preferences.py"))
+with st.expander("What you told us (check or change your answers)"):
+    for i, (label, value, page) in enumerate(answers):
+        c1, c2, c3 = st.columns([1.3, 4, 1], vertical_alignment="center")
+        c1.markdown(f"**{label}**")
+        c2.markdown(md(value))
+        if c3.button("Change", key=f"change_{i}"):
+            st.switch_page(page)
 
 # 1. which plan to look at
 top = results.top_plans(ranking)
 best = top[0]
-best_card(best, ranking, sections.get("Your best match"), reworded)
+best_card(best, ranking, sections.get("Your best match"), reworded, current)
 for note in results.notes(ranking, names, not_included):
     st.info(md(note), icon="ℹ️")
 
 # 2. how it compares
-rows, title = results.compare_rows(ranking)
+rows, title = results.compare_rows(ranking, current)
 st.header(f"How the {len(rows)} plans compare")
 st.caption("Ranked from your best match down. Plans that cover all your drugs come first. Hover over a bar for details.")
 compare_chart(rows, title)
@@ -162,18 +202,13 @@ st.header("Before you enroll")
 if sections.get("Questions to ask before you enroll"):
     st.markdown("**Questions to ask the plan or 1-800-MEDICARE**")
     st.markdown(md(sections["Questions to ask before you enroll"]))
-st.markdown("Look up any plan on Medicare's Plan Finder at **medicare.gov/plan-compare** or call **1-800-MEDICARE (1-800-633-4227)**. "
-            "PlanWise is an educational comparison tool and does not enroll you in a plan.")
+st.markdown("**When and how to enroll**")
+st.markdown("\n".join(f"- {line}" for line in results.ENROLL))
+st.warning(results.DATA_YEAR_NOTE, icon="📅")
+st.caption("PlanWise is an educational comparison tool and does not enroll you in a plan.")
 
-answers = [
-    ("ZIP code", st.session_state.get("zip_code", "")),
-    ("Medications", "; ".join(f"{friendly_name(m)}, {m['quantity']} {m['quantity_unit']} every {m['days_supply']}"
-                              for m in st.session_state.get("medications", [])) or "None"),
-    ("Pharmacy", st.session_state.get("pharmacy", "")),
-    ("Extra Help", "Yes" if extra_help else "No"),
-    ("What matters most", st.session_state.get("plan_priority", "Lowest cost for the year")),
-]
-st.download_button("Download this report (PDF)", data=make_pdf(ranking, sections, answers, names, not_included, reworded),
+pdf = make_pdf(ranking, sections, [(label, value) for label, value, _ in answers], names, not_included, reworded, current)
+st.download_button("Download this report (PDF)", data=pdf,
                    file_name="planwise_report.pdf", mime="application/pdf", type="primary", icon=":material/download:")
 
 # 6. reference, collapsed
@@ -199,11 +234,12 @@ with st.expander("How we ranked the plans"):
 with st.expander("About these estimates"):
     st.markdown(md("\n".join(f"- {line}" for line in results.ABOUT)))
 
-# Temporary intake review for testing
-intake_data = collect_intake_data(st.session_state)
-with st.expander("Review your intake answers (testing)"):
-    st.json(intake_data, expanded=False)
-    st.markdown("**Ranking data for the report**")
-    st.json(ranking, expanded=False)
-    st.markdown(f"**Summary:** {saved['source']}, model {llm_api.provider()} {llm_api.model()}")
-    st.json({k: v for k, v in saved.items() if k != "key"}, expanded=False)
+# for us, only with PLANWISE_DEBUG=1
+if DEBUG:
+    intake_data = collect_intake_data(st.session_state)
+    with st.expander("Review your intake answers (testing)"):
+        st.json(intake_data, expanded=False)
+        st.markdown("**Ranking data for the report**")
+        st.json(ranking, expanded=False)
+        st.markdown(f"**Summary:** {saved['source']}, model {llm_api.provider()} {llm_api.model()}")
+        st.json({k: v for k, v in saved.items() if k != "key"}, expanded=False)

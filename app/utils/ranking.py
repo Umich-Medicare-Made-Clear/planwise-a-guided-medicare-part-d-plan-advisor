@@ -56,6 +56,12 @@ def plan_info():
     return info
 
 
+def plan_list():
+    """The 12 plans for the "which plan do you have now" question, by name."""
+    from utils.db import records
+    return records("SELECT contract_id, plan_id, segment_id, plan_name FROM reference.plan_landscape ORDER BY plan_name")
+
+
 def reason(row, code, text, **numbers):
     row["reasons"].append({"code": code, "text": text, **numbers})
 
