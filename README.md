@@ -22,15 +22,15 @@ python run.py
 `python run.py` will:
 
 1. Install the packages in `requirements.txt` and `planwise_data/requirements.txt`
-2. Download our prepared data (about 15 MB) from the [data-v2 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v2), check the checksum and unzip it into `planwise_data/data/`. It skips this if the data is already there.
-3. Run the cost engine tests
+2. Download our prepared data (about 15 MB) from the [data-v2 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v2), check the checksum and unzip it into `planwise_data/data/`. It skips this if the data is already there, and tells you if it's from an older release. Run `python run.py data --update` to get the new one.
+3. Run the cost engine and app tests
 4. Start the app at http://localhost:8501
 
 You can also run each step on its own with `python run.py setup`, `data`, `test` or `app`.
 
 Two more commands for working on the data. You don't need these to run the app.
 
-- `python run.py references` rebuilds the reference tables in the database (drug details, brand names, network pharmacies, ZIP locations, verified pharmacies, fee classifications and sources). This also runs on its own the first time if the tables are missing.
+- `python run.py references` rebuilds the reference tables in the database (drug details, brand names, network pharmacies, ZIP locations, plan types and Extra Help premiums, verified pharmacies, fee classifications and sources). This also runs on its own the first time if the tables are missing.
 - `python run.py rebuild --yes` rebuilds the whole database from the original sources. More on this below.
 
 If the download doesn't work, download `planwise_data_v2.zip` from the release page yourself and run:
@@ -38,6 +38,23 @@ If the download doesn't work, download `planwise_data_v2.zip` from the release p
 ```sh
 python run.py data --zip path/to/planwise_data_v2.zip
 ```
+
+### Plain-language summary
+
+The recommendations page has a summary written by an LLM from our estimates. The rest of the app works without it. By default it uses [Ollama](https://ollama.com) on your computer:
+
+```sh
+ollama pull qwen3.5:9b
+```
+
+To use Gemini instead, make a `.env` file at the repo root with:
+
+```
+PLANWISE_LLM=gemini
+GEMINI_API_KEY=your key from Google AI Studio
+```
+
+`OLLAMA_MODEL` and `GEMINI_MODEL` change the model, and `PLANWISE_LLM=off` turns the summary off. Don't commit `.env`.
 
 ## What's in the repo
 

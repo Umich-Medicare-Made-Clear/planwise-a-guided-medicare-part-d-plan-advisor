@@ -7,3 +7,5 @@ __pycache__/
 planwise_data/data/
 REORGANIZATION_MAP_NOTES.md
 planwise_data_v*.zip
+CHANGES.md
+.env
