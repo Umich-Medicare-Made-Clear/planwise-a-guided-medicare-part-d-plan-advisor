@@ -1,22 +1,19 @@
 # Made with assistance from GitHub Copilot/Claude Sonnet 5.5.
-import csv
-from pathlib import Path
-
 import streamlit as st
 
-CSV_PATH = Path(__file__).resolve().parents[1] / "pharmacy_directory.csv"
+from utils.db import records
 
-# NOTICE
-# The pharmacy list comes from a static file 
-# (streamlitapp/pharmacy_directory.csv). Any changes to the pharmacy 
-# directory require an updated file.
+# The pharmacy list comes from clean.pharmacy_directory in planwise.duckdb
+# (built by planwise_data/scripts/pharmacy_directory.py). Only active NPPES records.
 
 
 @st.cache_data(show_spinner=False)
-def load_pharmacies(csv_path: str = str(CSV_PATH)) -> list[dict]:
-    with open(csv_path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    return sorted(rows, key=lambda r: (r["name"], r["city"]))
+def load_pharmacies() -> list[dict]:
+    return records("""
+        SELECT pharmacy_number, npi, source_network_zip, name, address, city, state, postal_code
+        FROM clean.pharmacy_directory
+        WHERE nppes_status = 'A'
+        ORDER BY name, city""")
 
 
 def pharmacy_label(p: dict) -> str:
