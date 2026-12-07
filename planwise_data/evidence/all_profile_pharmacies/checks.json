@@ -1,0 +1,7 @@
+{
+  "tests_run": 37,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Existing cost-engine regression tests plus all-profile pharmacy connection tests",
+  "external_cost_validation": false
+}
