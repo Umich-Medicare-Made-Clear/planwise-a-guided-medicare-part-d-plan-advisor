@@ -1,0 +1,219 @@
+[
+  {
+    "contract_id": "S4802",
+    "plan_id": "084",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 699
+  },
+  {
+    "contract_id": "S4802",
+    "plan_id": "084",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 699
+  },
+  {
+    "contract_id": "S4802",
+    "plan_id": "148",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 699
+  },
+  {
+    "contract_id": "S4802",
+    "plan_id": "148",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 699
+  },
+  {
+    "contract_id": "S5584",
+    "plan_id": "001",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 740
+  },
+  {
+    "contract_id": "S5584",
+    "plan_id": "002",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 740
+  },
+  {
+    "contract_id": "S5601",
+    "plan_id": "026",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 818
+  },
+  {
+    "contract_id": "S5601",
+    "plan_id": "026",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 818
+  },
+  {
+    "contract_id": "S5617",
+    "plan_id": "221",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 775
+  },
+  {
+    "contract_id": "S5617",
+    "plan_id": "221",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 775
+  },
+  {
+    "contract_id": "S5617",
+    "plan_id": "363",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 760
+  },
+  {
+    "contract_id": "S5617",
+    "plan_id": "363",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 760
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "136",
+    "days_supply": 90,
+    "tier": 4,
+    "rows": 940
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "136",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 629
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "159",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 629
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "192",
+    "days_supply": 90,
+    "tier": 4,
+    "rows": 953
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "192",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 629
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 60,
+    "tier": 1,
+    "rows": 54
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 60,
+    "tier": 2,
+    "rows": 442
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 60,
+    "tier": 3,
+    "rows": 961
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 60,
+    "tier": 4,
+    "rows": 984
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 697
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 90,
+    "tier": 4,
+    "rows": 984
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 697
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 60,
+    "tier": 1,
+    "rows": 267
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 60,
+    "tier": 2,
+    "rows": 631
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 60,
+    "tier": 3,
+    "rows": 1035
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 60,
+    "tier": 4,
+    "rows": 951
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 60,
+    "tier": 5,
+    "rows": 717
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 90,
+    "tier": 4,
+    "rows": 951
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "days_supply": 90,
+    "tier": 5,
+    "rows": 717
+  }
+]

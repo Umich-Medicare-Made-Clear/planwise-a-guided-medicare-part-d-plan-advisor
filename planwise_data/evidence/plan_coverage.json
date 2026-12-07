@@ -1,0 +1,122 @@
+[
+  {
+    "contract_id": "S4802",
+    "plan_id": "084",
+    "plan_name": "Wellcare Classic (PDP)",
+    "formulary_rows": 2992,
+    "pricing_rows": 8976,
+    "network_rows": 54037,
+    "cost_sharing_rows": 28,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S4802",
+    "plan_id": "148",
+    "plan_name": "Wellcare Value Script (PDP)",
+    "formulary_rows": 3266,
+    "pricing_rows": 9798,
+    "network_rows": 54037,
+    "cost_sharing_rows": 40,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5584",
+    "plan_id": "001",
+    "plan_name": "Prescription Blue Select (PDP)",
+    "formulary_rows": 3085,
+    "pricing_rows": 6170,
+    "network_rows": 56390,
+    "cost_sharing_rows": 24,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5584",
+    "plan_id": "002",
+    "plan_name": "Prescription Blue Premium (PDP)",
+    "formulary_rows": 3085,
+    "pricing_rows": 6170,
+    "network_rows": 56390,
+    "cost_sharing_rows": 24,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5601",
+    "plan_id": "026",
+    "plan_name": "SilverScript Choice (PDP)",
+    "formulary_rows": 3405,
+    "pricing_rows": 10215,
+    "network_rows": 60521,
+    "cost_sharing_rows": 28,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5617",
+    "plan_id": "221",
+    "plan_name": "HealthSpring Assurance Rx (PDP)",
+    "formulary_rows": 3287,
+    "pricing_rows": 9861,
+    "network_rows": 53998,
+    "cost_sharing_rows": 28,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5617",
+    "plan_id": "363",
+    "plan_name": "HealthSpring Extra Rx (PDP)",
+    "formulary_rows": 3370,
+    "pricing_rows": 10110,
+    "network_rows": 53998,
+    "cost_sharing_rows": 34,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "136",
+    "plan_name": "Humana Basic Rx Plan (PDP)",
+    "formulary_rows": 3052,
+    "pricing_rows": 6104,
+    "network_rows": 55048,
+    "cost_sharing_rows": 23,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "159",
+    "plan_name": "Humana Premier Rx Plan (PDP)",
+    "formulary_rows": 3156,
+    "pricing_rows": 6312,
+    "network_rows": 55048,
+    "cost_sharing_rows": 24,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5884",
+    "plan_id": "192",
+    "plan_name": "Humana Value Rx Plan (PDP)",
+    "formulary_rows": 3089,
+    "pricing_rows": 6178,
+    "network_rows": 55048,
+    "cost_sharing_rows": 27,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "358",
+    "plan_name": "AARP Medicare Rx Saver from UHC (PDP)",
+    "formulary_rows": 3138,
+    "pricing_rows": 9414,
+    "network_rows": 56558,
+    "cost_sharing_rows": 23,
+    "formulary_rows_without_price": 0
+  },
+  {
+    "contract_id": "S5921",
+    "plan_id": "394",
+    "plan_name": "AARP Medicare Rx Preferred from UHC (PDP)",
+    "formulary_rows": 3601,
+    "pricing_rows": 10803,
+    "network_rows": 56558,
+    "cost_sharing_rows": 27,
+    "formulary_rows_without_price": 0
+  }
+]

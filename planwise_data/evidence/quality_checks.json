@@ -1,0 +1,28 @@
+{
+  "plans_duplicate_keys": 0,
+  "plans_missing_keys": 0,
+  "formulary_duplicate_keys": 0,
+  "formulary_missing_keys": 0,
+  "pricing_duplicate_keys": 0,
+  "pricing_missing_keys": 0,
+  "cost_sharing_duplicate_keys": 0,
+  "cost_sharing_missing_keys": 0,
+  "pharmacy_network_duplicate_keys": 0,
+  "pharmacy_network_missing_keys": 0,
+  "plan_id_bad_width": 0,
+  "segment_id_bad_width": 0,
+  "formulary_id_bad_width": 0,
+  "ndc_bad_format": 0,
+  "contract_years": [
+    2026
+  ],
+  "pricing_negative": 0,
+  "unmapped_cost_days_codes": [],
+  "insulin_cost_duplicate_keys": 0,
+  "excluded_drugs_duplicate_keys": 0,
+  "indications_duplicate_keys": 0,
+  "priced_drug_rows_without_initial_cost_sharing": 22850,
+  "thirty_day_rows_without_initial_cost_sharing": 0,
+  "joined_rows": 100111,
+  "join_row_multiplication": 0
+}

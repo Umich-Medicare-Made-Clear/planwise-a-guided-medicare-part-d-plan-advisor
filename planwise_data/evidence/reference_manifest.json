@@ -1,0 +1,16 @@
+[
+  {
+    "file": "rxnorm_products.json",
+    "url": "https://rxnav.nlm.nih.gov/REST/allconcepts.json?tty=SCD+SBD+GPCK+BPCK",
+    "retrieved_utc": "2026-11-07T14:05:54.394320+00:00",
+    "bytes": 2923430,
+    "sha256": "033a5614ff0ca0da5c562a2a91dbc27750e65a3c7733fdba42c75d5c82fcd1b1"
+  },
+  {
+    "file": "rxnorm_version.json",
+    "url": "https://rxnav.nlm.nih.gov/REST/version.json",
+    "retrieved_utc": "2026-11-07T14:05:55.113196+00:00",
+    "bytes": 48,
+    "sha256": "92c0ec3e3b5c4b447bfd949c89de218d0bdc2463d6592718bde678a24d838bd2"
+  }
+]

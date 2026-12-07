@@ -1,0 +1,142 @@
+[
+  {
+    "file": "basic drugs formulary file  PPUF_2026Q3.zip",
+    "bytes": 8605275,
+    "sha256": "a9fbcd33b20e8147e832c4c2ee48cf0761ce012d6d5d63383fc0f0723e478e3b",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "basic drugs formulary file  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:03:47.926607+00:00"
+  },
+  {
+    "file": "beneficiary cost file  PPUF_2026Q3.zip",
+    "bytes": 649365,
+    "sha256": "3a7026a20105e248fbf7b5d8d91559c4d93fbbf47c66dac76c4f46e2bbedbc80",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "beneficiary cost file  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:03:47.928762+00:00"
+  },
+  {
+    "file": "excluded drugs formulary file  PPUF_2026Q3.zip",
+    "bytes": 36182,
+    "sha256": "6fb2ad653029936e508de51597d273e77f70f52595dd7e650ecb6b5653ad7035",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "excluded drugs formulary file  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:03:47.929691+00:00"
+  },
+  {
+    "file": "geographic locator file  PPUF_2026Q3.zip",
+    "bytes": 29615,
+    "sha256": "88154811321a317a19103286ca66efea1e90ea0ab9aa17f85630769c10982fe1",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "geographic locator file  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:03:47.930651+00:00"
+  },
+  {
+    "file": "indication based coverage formulary file  PPUF_2026Q3.zip",
+    "bytes": 1745,
+    "sha256": "2737c427952ab388aafe84d53d5f2f0c1466951ab813aa7f73c36aa76eb8bfc3",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "indication based coverage formulary file  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:03:47.931645+00:00"
+  },
+  {
+    "file": "insulin beneficiary cost file  PPUF_2026Q3.zip",
+    "bytes": 163592,
+    "sha256": "9dbab891971b03dbd15f19fe62c68fbf77f93da7a2caf2a3ea366304d697fb39",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "insulin beneficiary cost file  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:03:47.932545+00:00"
+  },
+  {
+    "file": "pharmacy networks file  PPUF_2026Q3 part 1.zip",
+    "bytes": 409403545,
+    "sha256": "ca14a8e3e74a9cae7de27582391826c41beda82acd799a463d35fe2cc42513d7",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pharmacy networks file  PPUF_2026Q3 part 1.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:04:39.144925+00:00"
+  },
+  {
+    "file": "pharmacy networks file  PPUF_2026Q3 part 2.zip",
+    "bytes": 408375712,
+    "sha256": "9d6805707203c1d948f6a0d35529beaaa9c64d3da0d0d0ea73dd33dc97732af7",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pharmacy networks file  PPUF_2026Q3 part 2.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:05:27.399494+00:00"
+  },
+  {
+    "file": "pharmacy networks file  PPUF_2026Q3 part 3.zip",
+    "bytes": 409567344,
+    "sha256": "39eccbdff0231a8cd49d48ea919ac9c16ac012256cae58ec4afdb5de08fea094",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pharmacy networks file  PPUF_2026Q3 part 3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:06:13.649427+00:00"
+  },
+  {
+    "file": "pharmacy networks file  PPUF_2026Q3 part 4.zip",
+    "bytes": 407278852,
+    "sha256": "fe2d7c022fc3509577cc9edb501675acc282aa873b67deda74dd67ecd007bfb0",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pharmacy networks file  PPUF_2026Q3 part 4.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:07:04.695884+00:00"
+  },
+  {
+    "file": "pharmacy networks file  PPUF_2026Q3 part 5.zip",
+    "bytes": 404013072,
+    "sha256": "19d93eaf825692cb19012cb7aa7056cf9f50d0952b8a38074f5210618d1614e5",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pharmacy networks file  PPUF_2026Q3 part 5.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:07:50.766229+00:00"
+  },
+  {
+    "file": "pharmacy networks file  PPUF_2026Q3 part 6.zip",
+    "bytes": 246456800,
+    "sha256": "5974bac5fdc474f7a1ca08b4ccc30d9ab553ec70dff04e67eaed7f2f9954ca16",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pharmacy networks file  PPUF_2026Q3 part 6.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:08:20.834940+00:00"
+  },
+  {
+    "file": "plan information  PPUF_2026Q3.zip",
+    "bytes": 430990,
+    "sha256": "653240d250b98d3321b054273c93e59836edd9e40478a7101ed18eff2849b4e8",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "plan information  PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:08:20.836596+00:00"
+  },
+  {
+    "file": "pricing file PPUF_2026Q3.zip",
+    "bytes": 220569571,
+    "sha256": "92abc79c8a8126852d2cbc574b8f727adce810b36faa4bcd3cbf3f95ba531229",
+    "source_url": "https://data.cms.gov/sites/default/files/2026-10/062e9434-ed9d-4e83-abbd-4d64eb375949/SPUF_2026_20261007.zip",
+    "archive_member": "pricing file PPUF_2026Q3.zip",
+    "plan_year": 2026,
+    "release": "Q3 2026",
+    "verified_utc": "2026-11-07T14:08:44.040723+00:00"
+  }
+]
