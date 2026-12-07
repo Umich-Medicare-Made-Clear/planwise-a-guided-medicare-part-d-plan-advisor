@@ -9,7 +9,8 @@
     python run.py references       rebuild the reference tables in the database
     python run.py rebuild --yes    rebuild the whole database from CMS/NLM/NPPES (2.5 GB download)
 
-If the reference tables are missing, they get built the first time you run anything.
+Before testing or starting the app it checks the database has every table. Missing reference tables
+get built, anything else missing means you need python run.py data --update.
 """
 import argparse
 import hashlib
@@ -29,9 +30,9 @@ REQUIREMENTS = [ROOT / "requirements.txt", DATA_DIR / "requirements.txt"]
 APP = ROOT / "app" / "app.py"
 
 # update these 3 when we publish a new data release
-RELEASE_TAG = "data-v3"
-RELEASE_ASSET = "planwise_data_v3.zip"
-RELEASE_SHA256 = "2fa870ccf5590c5c7c29b40ddd0dc7e48024a0054571f7874f7c42b1d1c3aaae"
+RELEASE_TAG = "data-v4"
+RELEASE_ASSET = "planwise_data_v4.zip"
+RELEASE_SHA256 = "e97086708ab38b03313b68d8114b2e70753a05ef35f36b55295aab6749d2f828"
 RELEASE_URL = (
     "https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor"
     f"/releases/download/{RELEASE_TAG}/{RELEASE_ASSET}"
@@ -46,6 +47,13 @@ REBUILD_SCRIPTS = [  # same order as planwise_data/README.md
     "download_full.py", "download_drug_catalog.py", "build_database.py", "enrich_and_validate.py",
     "final_checks.py", "test_lookups.py", *REFERENCE_SCRIPTS,
 ]
+# every table the app and engine need. app/tests/test_run.py checks this matches the database,
+# so update it when a table is added or removed
+CMS_TABLES = ["plans", "formulary", "pricing", "cost_sharing", "insulin_cost", "pharmacy_network",
+              "excluded_drugs", "indications", "geography"]
+DATA_TABLES = ([f"raw.{t}" for t in CMS_TABLES] + [f"clean.{t}" for t in CMS_TABLES] +
+               ["clean.drug_catalog", "clean.cost_sharing_days", "clean.plan_drug_prices", "clean.pharmacies",
+                "clean.named_plan_drugs", "clean.plan_drug_cost_inputs"])
 REFERENCE_TABLES = ["rxterms", "brand_names", "pharmacies", "zip_locations", "plan_landscape", "pharmacy_verified",
                     "dispensing_fee_classifications", "sources"]
 
@@ -152,16 +160,20 @@ def run_scripts(names):
             fail(f"{name} failed, check the output above.")
 
 
-def missing_reference_tables():
+def database_tables():
+    """schema.table for every table and view in the database."""
     importlib.invalidate_caches()  # in case setup just installed duckdb
     try:
         import duckdb
     except ImportError:
         fail("Packages aren't installed yet, run python run.py setup")
-    with duckdb.connect(str(DATABASE), read_only=True) as con:
-        present = {row[0] for row in con.execute(
-            "SELECT table_name FROM information_schema.tables WHERE table_schema = 'reference'").fetchall()}
-    return [table for table in REFERENCE_TABLES if table not in present]
+    try:
+        with duckdb.connect(str(DATABASE), read_only=True) as con:
+            return {f"{schema}.{name}" for schema, name in con.execute(
+                "SELECT table_schema, table_name FROM information_schema.tables").fetchall()}
+    except duckdb.Error as error:
+        fail(f"Can't open {DATABASE.relative_to(ROOT)} ({error}). It may not have downloaded all the way. "
+             "Close the app if it's running, then run python run.py data --update")
 
 
 def build_references():
@@ -171,10 +183,17 @@ def build_references():
     run_scripts(REFERENCE_SCRIPTS)
 
 
-def ensure_references():
+def check_tables():
+    """Stops if a CMS table is missing (that needs the release, not a rebuild here), and builds
+    any missing reference tables, which only take a small download."""
     if not DATABASE.exists():
         fail("No data yet, run python run.py data")
-    missing = missing_reference_tables()
+    present = database_tables()
+    missing = [t for t in DATA_TABLES if t not in present]
+    if missing:
+        fail(f"Your database is missing {', '.join(missing)}. Run python run.py data --update "
+             "to get the current release.")
+    missing = [t for t in REFERENCE_TABLES if f"reference.{t}" not in present]
     if missing:
         print(f"\n   Missing reference tables: {', '.join(missing)}. Building them now.")
         build_references()
@@ -228,7 +247,7 @@ def main():
     if args.command in ("all", "setup", "data"):
         get_data(args.zip, args.update)
     if args.command in ("all", "setup", "test", "app"):
-        ensure_references()
+        check_tables()
     if args.command in ("all", "test"):
         run_tests()
     if args.command in ("all", "app"):

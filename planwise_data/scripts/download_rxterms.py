@@ -2,10 +2,8 @@
 and save them to reference.rxterms. The cost engine needs these to price a drug.
 
     python scripts/download_rxterms.py
-    python scripts/download_rxterms.py --from-dir FOLDER   # load saved <rxcui>.json files first
 
-Drugs already in the table are skipped. The 5 json files from the original handoff
-(data/reference/rxterms/) get loaded first so they keep their retrieval dates.
+Drugs already in the table are skipped.
 NLM allows 20 requests/sec, we use 8. Close the app before running this.
 """
 import argparse
@@ -22,7 +20,6 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "planwise.duckdb"
-SAVED_FILES = ROOT / "data" / "reference" / "rxterms"
 URL = "https://rxnav.nlm.nih.gov/REST/RxTerms/rxcui/{}/allinfo.json"
 MAX_PER_SECOND = 8
 WORKERS = 4
@@ -90,34 +87,17 @@ def insert(con, rows):
         con.executemany("INSERT OR REPLACE INTO reference.rxterms VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
 
 
-def load_saved(con, folder, wanted):
-    rows = []
-    for path in sorted(Path(folder).glob("*.json")):
-        if path.stem in wanted:
-            rows.append(row(path.stem, json.loads(path.read_text())))
-    insert(con, rows)
-    return len(rows)
-
-
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--from-dir", type=Path, help="also load saved <rxcui>.json files from this folder")
-    args = parser.parse_args()
+    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args()
     if not DB.exists():
         sys.exit(f"No database at {DB}. Run python run.py data from the repo root first.")
 
     with duckdb.connect(str(DB)) as con:
         con.execute(TABLE)
         catalog = {r[0] for r in con.execute("SELECT rxcui FROM clean.drug_catalog").fetchall()}
-        loaded = load_saved(con, SAVED_FILES, catalog)
-        if args.from_dir:
-            # handoff files take priority over --from-dir
-            have = {r[0] for r in con.execute("SELECT rxcui FROM reference.rxterms").fetchall()}
-            loaded += load_saved(con, args.from_dir, catalog - have)
         have = {r[0] for r in con.execute("SELECT rxcui FROM reference.rxterms").fetchall()}
         missing = sorted(catalog - have)
-        print(f"{len(catalog)} catalog medications: {loaded} loaded from saved files, "
-              f"{len(have)} in table, {len(missing)} to fetch", flush=True)
+        print(f"{len(catalog)} catalog medications: {len(have)} in table, {len(missing)} to fetch", flush=True)
 
         failed, batch = [], []
         with ThreadPoolExecutor(WORKERS) as pool:
