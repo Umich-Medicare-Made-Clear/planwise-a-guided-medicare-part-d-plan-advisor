@@ -83,7 +83,6 @@ def main():
         if p['pharmacy_connection']['status']=='connected':normalize_pharmacy(p['tier1']['pharmacy_location'])
     summary=dict(profiles_reviewed=len(profiles),connected=len(verified),needs_clarification=len(profiles)-len(verified),identifiers_corrected=sum(x.get('identifier_corrected',False) for x in audit),verified_locations=len(merged),costs_calculated=False)
     save('original_profiles.json',profiles);save('connected_profiles.json',connected)
-    save('ready_profiles.json',[p for p in connected if p['pharmacy_connection']['status']=='connected'])
     save('pharmacy_audit.json',audit);save('plan_network_checks.json',plan_checks);save('summary.json',summary)
     print(json.dumps(summary,indent=2))
 if __name__=='__main__':main()
