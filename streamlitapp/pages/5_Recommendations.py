@@ -1,3 +1,5 @@
+import streamlit as st
+
 from utils.intake_data import collect_intake_data
 from utils.backend_setup import ensure_backend_data
 
