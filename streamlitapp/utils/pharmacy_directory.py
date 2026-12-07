@@ -27,10 +27,18 @@ def pharmacy_label(p: dict) -> str:
 def pharmacy_location_record(p: dict) -> dict:
     """Shape matching `pharmacy_location` in the synthetic intake profiles."""
     return {
+        # required by cost engine
         "location_id": p["pharmacy_number"],
-        "chain_name": p["name"],
+        "pharmacy_number": p["pharmacy_number"],
+        "npi": p["npi"],
         "location_name": p["name"],
+        "zip_code": (p["postal_code"] or p["source_network_zip"])[:5],
+
+        # additional descriptive info to preserve
+        "chain_name": p["name"],
+        "organization_name": p["name"],
         "address": p["address"],
         "city": p["city"],
-        "zip_code": (p["postal_code"] or p["source_network_zip"])[:5],
+        "state": p["state"]
+        "source_network_zip": p["source_network_zip"],
     }
