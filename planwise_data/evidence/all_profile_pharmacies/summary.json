@@ -1,8 +1,8 @@
 {
   "profiles_reviewed": 30,
-  "connected": 24,
-  "needs_clarification": 6,
-  "identifiers_corrected": 19,
-  "directory_locations": 46,
+  "connected": 30,
+  "needs_clarification": 0,
+  "identifiers_corrected": 25,
+  "verified_locations": 32,
   "costs_calculated": false
 }

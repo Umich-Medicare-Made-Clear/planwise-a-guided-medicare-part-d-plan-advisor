@@ -72,6 +72,32 @@ Our data release is these sources combined into one DuckDB database, so you can 
 
 To build it yourself from the original sources, run `python run.py rebuild --yes`. It's about a 2.5 GB download and needs around 4 GB of free disk. It still uses the saved registry lookups from our release, and it overwrites the files in `planwise_data/evidence/`. The result might not match our release exactly, since CMS may take down the Q3 files and RxNav and NPPES return current data. `python run.py references` rebuilds only the reference tables.
 
+### Where each table comes from
+
+Scripts are in `planwise_data/scripts/`. `notebooks/data_overview.ipynb` shows what's in each table.
+
+| Table | Pulled from | Downloaded by |
+|---|---|---|
+| `clean.plans` | CMS quarterly Part D files, "plan information" | `download_full.py` |
+| `clean.formulary` | CMS quarterly Part D files, "basic drugs formulary file" | `download_full.py` |
+| `clean.pricing` | CMS quarterly Part D files, "pricing file" | `download_full.py` |
+| `clean.cost_sharing` | CMS quarterly Part D files, "beneficiary cost file" | `download_full.py` |
+| `clean.insulin_cost` | CMS quarterly Part D files, "insulin beneficiary cost file" | `download_full.py` |
+| `clean.pharmacy_network` | CMS quarterly Part D files, "pharmacy networks file" (6 parts, about 2.3 GB) | `download_full.py` |
+| `clean.excluded_drugs` | CMS quarterly Part D files, "excluded drugs formulary file" | `download_full.py` |
+| `clean.indications` | CMS quarterly Part D files, "indication based coverage formulary file" | `download_full.py` |
+| `clean.geography` | CMS quarterly Part D files, "geographic locator file" | `download_full.py` |
+| `clean.drug_catalog` | NLM RxNav, list of all RxNorm drug products | `download_drug_catalog.py` |
+| `reference.plan_landscape` | CMS CY 2026 landscape file | `download_landscape.py` |
+| `reference.pharmacies` | NPPES registry, every Michigan pharmacy in our plans' networks | `download_pharmacies.py` |
+| `reference.pharmacy_verified` | NPPES registry, the test profiles' pharmacies checked by hand | `connect_selected_profiles.py`, `connect_all_profile_pharmacies.py` |
+| `reference.rxterms` | NLM RxNav, RxTerms | `download_rxterms.py` |
+| `reference.brand_names` | NLM RxNav, RxNorm brand versions of each drug | `download_brand_names.py` |
+| `reference.zip_locations` | Census ZCTA Gazetteer | `download_zip_locations.py` |
+| `reference.dispensing_fee_classifications` | Our own review of drugs where the CMS data doesn't say if the brand or generic fee applies | Nothing, it's saved in `data/reference/` |
+
+The CMS files cover every Part D plan in the country, and we keep only the rows for our 12 plans. The `raw` schema has the same CMS rows as text, the way they are in the files. The other `clean` views (`cost_sharing_days`, `plan_drug_prices`, `pharmacies`, `named_plan_drugs`, `plan_drug_cost_inputs`) are joins of the tables above. `reference.sources` lists every source with its URL and download date.
+
 ## About the code
 
 Our team wrote the code, with help from Claude Sonnet and Claude Opus (Anthropic). Code copied or adapted from somewhere else has a link to the source in a comment next to it. The prompts for the data and cost engine work are in [planwise_data/PROMPT_LOG.md](planwise_data/PROMPT_LOG.md).

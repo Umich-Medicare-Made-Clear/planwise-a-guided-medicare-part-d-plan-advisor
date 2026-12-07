@@ -56,6 +56,7 @@ def select_medication(rxcui,quantity_per_fill,days_supply,ndc=None,assume_year_r
     drug=records('SELECT rxcui,name,tty FROM clean.drug_catalog WHERE rxcui=?',[str(rxcui)])
     if len(drug)!=1:raise ValueError('Select a specific RXCUI from the catalog.')
     options=ndc_choices(rxcui)
+    if not options:raise ValueError('No CMS proxy NDC is available for this RXCUI in the loaded formulary.')
     if ndc is None:
         if len(options)!=1:raise ValueError('Multiple NDCs require explicit product selection: '+', '.join(options))
         ndc=options[0]

@@ -257,7 +257,8 @@ def compare_plans(intake, db=DB):
             errors.append('Medication identifiers must be strings'); continue
         if med.get('ndc') in seen: errors.append('Duplicate medication product requires clarification')
         seen.add(med.get('ndc'))
-    metadata = {'plan_year': 2026, 'source_release': 'Q3 2026',
+    metadata = {'pricing_basis': 'CMS-based estimate using proxy NDCs and plan-average unit costs',
+                'package_specific_price': False, 'plan_year': 2026, 'source_release': 'Q3 2026',
                 'schedule': '2026-01-01 then each medication’s selected 30/60/90-day interval through 2026-12-31; 13/7/5 full fills respectively',
                 'validation': 'Prototype: internal arithmetic checks; not independently validated against Plan Finder',
                 'not_included': [m.get('medication_name') for m in left_out],

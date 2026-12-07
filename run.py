@@ -44,7 +44,7 @@ REFERENCE_SCRIPTS = ["download_rxterms.py", "download_brand_names.py", "download
                      "download_zip_locations.py", "download_landscape.py", "build_reference_tables.py"]
 REBUILD_SCRIPTS = [  # same order as planwise_data/README.md
     "download_full.py", "download_drug_catalog.py", "build_database.py", "enrich_and_validate.py",
-    "pharmacy_directory.py", "final_checks.py", "test_lookups.py", *REFERENCE_SCRIPTS,
+    "final_checks.py", "test_lookups.py", *REFERENCE_SCRIPTS,
 ]
 REFERENCE_TABLES = ["rxterms", "brand_names", "pharmacies", "zip_locations", "plan_landscape", "pharmacy_verified",
                     "dispensing_fee_classifications", "sources"]

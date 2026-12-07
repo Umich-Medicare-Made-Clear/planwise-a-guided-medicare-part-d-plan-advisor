@@ -728,7 +728,23 @@
           "assume_year_round_use": true
         }
       ],
-      "pharmacy_location": null,
+      "pharmacy_location": {
+        "location_id": "101225138662",
+        "pharmacy_number": "101225138662",
+        "npi": "1225138662",
+        "organization_name": "WOODWARD DETROIT CVS LLC",
+        "address": "1037 WOODWARD AVE",
+        "city": "DETROIT",
+        "state": "MI",
+        "zip_code": "48226",
+        "source_network_zip": "48226",
+        "location_name": "WOODWARD DETROIT CVS LLC \u2014 1037 WOODWARD AVE, DETROIT, MI 48226",
+        "verified_aliases": [
+          "CVS PHARMACY #08307"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48226&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.852421+00:00"
+      },
       "extra_help_status": "I don't know",
       "first_time_part_d": "No"
     },
@@ -739,8 +755,8 @@
       "explanation_focus": "Balanced overview"
     },
     "pharmacy_connection": {
-      "status": "needs_clarification",
-      "reason": "No official pharmacy match found for CVS #07385 at 200 Renaissance Center. Original identifier identifies a different pharmacy."
+      "status": "connected",
+      "reason": "Taylor approved replacement of closed CVS; preserve CVS chain and original ZIP. Identity from saved November 28 registry; network from frozen CMS Q3 snapshot."
     }
   },
   {
@@ -780,7 +796,21 @@
           "assume_year_round_use": true
         }
       ],
-      "pharmacy_location": null,
+      "pharmacy_location": {
+        "location_id": "101578414355",
+        "pharmacy_number": "101578414355",
+        "npi": "1578414355",
+        "organization_name": "PUREMED PHARMACY LLC",
+        "address": "8282 WOODWARD AVE",
+        "city": "DETROIT",
+        "state": "MI",
+        "zip_code": "48202",
+        "source_network_zip": "48202",
+        "location_name": "PUREMED PHARMACY LLC \u2014 8282 WOODWARD AVE, DETROIT, MI 48202",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48202&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:38.885500+00:00"
+      },
       "extra_help_status": "No",
       "first_time_part_d": "Yes"
     },
@@ -791,8 +821,8 @@
       "explanation_focus": "Estimated annual total"
     },
     "pharmacy_connection": {
-      "status": "needs_clarification",
-      "reason": "The address has Puremed Pharmacy, but the profile names A and M Pharmacy. An ownership/name change was not verified; confirm intended pharmacy."
+      "status": "connected",
+      "reason": "User authorized Puremed at the intended Detroit address on December 5; not an asserted A and M alias or ownership continuation. Identity from saved November 28 registry; network from frozen CMS Q3 snapshot."
     }
   },
   {
@@ -930,7 +960,23 @@
           "assume_year_round_use": false
         }
       ],
-      "pharmacy_location": null,
+      "pharmacy_location": {
+        "location_id": "101902284540",
+        "pharmacy_number": "101902284540",
+        "npi": "1902284540",
+        "organization_name": "CENTRAL PHARMACY-EAST LLC",
+        "address": "4248 RICHFIELD RD",
+        "city": "FLINT",
+        "state": "MI",
+        "zip_code": "48506",
+        "source_network_zip": "48506",
+        "location_name": "CENTRAL PHARMACY-EAST LLC \u2014 4248 RICHFIELD RD, FLINT, MI 48506",
+        "verified_aliases": [
+          "CENTRAL PHARMACY-EAST, LLC"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48506&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.031688+00:00"
+      },
       "extra_help_status": "No",
       "first_time_part_d": "No"
     },
@@ -941,8 +987,8 @@
       "explanation_focus": "Why costs may vary during the year"
     },
     "pharmacy_connection": {
-      "status": "needs_clarification",
-      "reason": "Central Pharmacy-East appears at 4248 Richfield Rd, not the stated 3097 N Genesee Rd. Confirm intended location."
+      "status": "connected",
+      "reason": "Taylor confirmed current address; original address was previous location. Identity from saved November 28 registry; network from frozen CMS Q3 snapshot."
     }
   },
   {
@@ -1086,7 +1132,21 @@
           "assume_year_round_use": true
         }
       ],
-      "pharmacy_location": null,
+      "pharmacy_location": {
+        "location_id": "101083401400",
+        "pharmacy_number": "101083401400",
+        "npi": "1083401400",
+        "organization_name": "GRATIOT PHARMACY LLC",
+        "address": "245 E WARWICK DR STE B",
+        "city": "ALMA",
+        "state": "MI",
+        "zip_code": "48801",
+        "source_network_zip": "48801",
+        "location_name": "GRATIOT PHARMACY LLC \u2014 245 E WARWICK DR STE B, ALMA, MI 48801",
+        "verified_aliases": [],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48801&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.222891+00:00"
+      },
       "extra_help_status": "I don't know",
       "first_time_part_d": "No"
     },
@@ -1097,8 +1157,8 @@
       "explanation_focus": "Monthly premium and prescription payments"
     },
     "pharmacy_connection": {
-      "status": "needs_clarification",
-      "reason": "Alma Family Pharmacy at the written address is verified as provider 1356713259, but that identifier has no rows in the loaded CMS network snapshot. Do not substitute the original unrelated identifier."
+      "status": "connected",
+      "reason": "Taylor approved verified replacement; same city and ZIP, in-area retail in all 12 scoped plans. Identity from saved November 28 registry; network from frozen CMS Q3 snapshot."
     }
   },
   {
@@ -1726,7 +1786,23 @@
           "assume_year_round_use": false
         }
       ],
-      "pharmacy_location": null,
+      "pharmacy_location": {
+        "location_id": "101710067244",
+        "pharmacy_number": "101710067244",
+        "npi": "1710067244",
+        "organization_name": "ANDERSON PHARMACY INC.",
+        "address": "1108 MARQUETTE ST",
+        "city": "BAY CITY",
+        "state": "MI",
+        "zip_code": "48706",
+        "source_network_zip": "48706",
+        "location_name": "ANDERSON PHARMACY INC. \u2014 1108 MARQUETTE ST, BAY CITY, MI 48706",
+        "verified_aliases": [
+          "ANDERSON PHARMACY"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=48706&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.787976+00:00"
+      },
       "extra_help_status": "No",
       "first_time_part_d": "Yes"
     },
@@ -1737,8 +1813,8 @@
       "explanation_focus": "Balanced overview"
     },
     "pharmacy_connection": {
-      "status": "needs_clarification",
-      "reason": "Anderson Pharmacy is listed at 1108 Marquette ST, while the profile says AVE. Confirm the street before replacing the identifier."
+      "status": "connected",
+      "reason": "Taylor accepted either street suffix; use registry ST spelling. Identity from saved November 28 registry; network from frozen CMS Q3 snapshot."
     }
   },
   {
@@ -1788,7 +1864,23 @@
           "assume_year_round_use": true
         }
       ],
-      "pharmacy_location": null,
+      "pharmacy_location": {
+        "location_id": "101669572996",
+        "pharmacy_number": "101669572996",
+        "npi": "1669572996",
+        "organization_name": "PREVOS FAMILY MARKETS LLC",
+        "address": "211 SOUTH DIVISION",
+        "city": "BELLAIRE",
+        "state": "MI",
+        "zip_code": "49615",
+        "source_network_zip": "49615",
+        "location_name": "PREVOS FAMILY MARKETS LLC \u2014 211 SOUTH DIVISION, BELLAIRE, MI 49615",
+        "verified_aliases": [
+          "FAMILY FARE PHARMACY 645"
+        ],
+        "source_url": "https://npiregistry.cms.hhs.gov/api/?postal_code=49615&state=MI&taxonomy_description=Pharmacy&limit=200&version=2.1",
+        "retrieved_utc": "2026-11-28T15:33:39.457631+00:00"
+      },
       "extra_help_status": "Yes",
       "first_time_part_d": "No"
     },
@@ -1799,8 +1891,8 @@
       "explanation_focus": "Estimated annual total"
     },
     "pharmacy_connection": {
-      "status": "needs_clarification",
-      "reason": "No official match found for Bellaire Pharmacy at 120 North Bridge Street. Original identifier belongs to Bellaire Family Health Center at another address."
+      "status": "connected",
+      "reason": "Taylor approved verified replacement; same city and ZIP, in-area retail in all 12 scoped plans. Identity from saved November 28 registry; network from frozen CMS Q3 snapshot."
     }
   },
   {
