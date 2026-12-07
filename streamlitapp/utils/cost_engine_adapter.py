@@ -74,7 +74,16 @@ def _build_backend_medication(medication, year_round_confirmed):
         raise ValueError("Medication is missing a valid RxCUI.")
 
     # Retrieve authoritative structured medication metadata.
-    info = medication_details(rxcui)
+    #info = medication_details(rxcui)
+    try:
+        info = medication_details(rxcui)
+    except ValueError as exc:
+        medication_name = medication.get("name", "Unknown medication")
+        raise ValueError(
+            f"Medication: {medication_name} | "
+            f"Selected RxCUI: {rxcui} | "
+            f"Backend validation: {exc}"
+        ) from exc
 
     # Your current medications page stores the selected strength
     # in the 'dosage' field (for example, '20 MG').
