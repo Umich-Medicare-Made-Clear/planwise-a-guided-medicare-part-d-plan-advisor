@@ -39,6 +39,5 @@ def pharmacy_location_record(p: dict) -> dict:
         "organization_name": p["name"],
         "address": p["address"],
         "city": p["city"],
-        "state": p["state"]
         "source_network_zip": p["source_network_zip"],
     }
