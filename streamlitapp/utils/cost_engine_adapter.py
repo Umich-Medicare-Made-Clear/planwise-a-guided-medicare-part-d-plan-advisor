@@ -1,5 +1,6 @@
 
 import re
+import math
 
 # These imports assume the backend scripts folder has already
 # been added to sys.path by the Streamlit application.
@@ -7,8 +8,8 @@ from intake_data import medication_details, normalize_pharmacy
 
 
 def _normalize_label(value):
-    """Normalize text for comparison without changing its meaning."""
-    return re.sub(r"[^a-z0-9]", "", str(value).lower())
+    """Normalize capitalization and whitespace only."""
+    return " ".join(str(value).strip().split()).casefold()
 
 
 def _parse_days_supply(value):
@@ -77,8 +78,10 @@ def _build_backend_medication(medication, year_round_confirmed):
     except (TypeError, ValueError):
         raise ValueError("Medication quantity must be a positive number.")
 
-    if quantity <= 0:
-        raise ValueError("Medication quantity must be greater than zero.")
+    if not math.isfinite(quantity) or quantity <= 0:
+        raise ValueError(
+            "Medication quantity must be a finite positive number."
+        )
 
     if not year_round_confirmed:
         raise ValueError(
