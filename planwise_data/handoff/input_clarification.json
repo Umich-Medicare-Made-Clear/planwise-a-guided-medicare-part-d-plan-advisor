@@ -1,0 +1,48 @@
+{
+  "tier1": {
+    "lives_in_michigan": "Yes",
+    "zip_code": "48001",
+    "medications": [
+      {
+        "medication_name": "atorvastatin 20 MG Oral Tablet",
+        "rxcui": "617310",
+        "ndc": "60505257908",
+        "strength": "unknown",
+        "dosage_form": "Oral Tablet",
+        "quantity_per_fill": 30.0,
+        "days_supply": 30,
+        "assume_year_round_use": true
+      },
+      {
+        "medication_name": "lisinopril 10 MG Oral Tablet",
+        "rxcui": "314076",
+        "ndc": "68180098003",
+        "strength": "10 mg",
+        "dosage_form": "Oral Tablet",
+        "quantity_per_fill": 30.0,
+        "days_supply": 30,
+        "assume_year_round_use": true
+      }
+    ],
+    "pharmacy_location": {
+      "location_id": "101649470568",
+      "pharmacy_number": "101649470568",
+      "npi": "1649470568",
+      "organization_name": "KROGER CO OF MICHIGAN",
+      "address": "2600 POINTE TREMBLE RD",
+      "city": "ALGONAC",
+      "state": "MI",
+      "zip_code": "48001",
+      "source_network_zip": "48001",
+      "location_name": "KROGER CO OF MICHIGAN \u2014 2600 POINTE TREMBLE RD, ALGONAC, MI 48001"
+    },
+    "extra_help_status": "No",
+    "first_time_part_d": "Yes"
+  },
+  "tier2": {
+    "consider_another_retail_pharmacy": "Not sure"
+  },
+  "tier3": {
+    "explanation_focus": "Balanced overview"
+  }
+}

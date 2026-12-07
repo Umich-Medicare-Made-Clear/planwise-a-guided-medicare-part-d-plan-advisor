@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Planwise mapped profile response v1",
+  "type": "object",
+  "required": [
+    "engine_result",
+    "mapping_audit",
+    "original_intake"
+  ],
+  "properties": {
+    "engine_result": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Planwise cost output v1",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "completed"
+            },
+            "pricing_basis": {
+              "type": "string"
+            },
+            "package_specific_price": {
+              "const": false
+            },
+            "plan_year": {
+              "const": 2026
+            },
+            "source_release": {
+              "type": "string"
+            },
+            "schedule": {
+              "type": "string"
+            },
+            "validation": {
+              "type": "string"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "preferences": {
+              "type": "object"
+            },
+            "coverage_summary": {
+              "type": "object",
+              "properties": {
+                "plans_considered": {
+                  "type": "integer"
+                },
+                "plans_estimated": {
+                  "type": "integer"
+                },
+                "plans_unavailable": {
+                  "type": "integer"
+                },
+                "complete_comparison": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "plans_considered",
+                "plans_estimated",
+                "plans_unavailable",
+                "complete_comparison"
+              ]
+            },
+            "plans": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "contract_id": {
+                    "type": "string"
+                  },
+                  "plan_id": {
+                    "type": "string"
+                  },
+                  "segment_id": {
+                    "type": "string"
+                  },
+                  "plan_name": {
+                    "type": "string"
+                  },
+                  "premium": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                  },
+                  "deductible": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                  },
+                  "annual_premium": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                  },
+                  "annual_total": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "annual_medication_cost": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "estimated_under_documented_assumptions",
+                      "estimate_unavailable"
+                    ]
+                  },
+                  "warnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "unavailable_reasons": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "issue_codes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "medication_inputs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ndc": {
+                          "type": "string"
+                        },
+                        "rxcui": {
+                          "type": "string"
+                        },
+                        "medication_name": {
+                          "type": "string"
+                        },
+                        "quantity_per_fill": {
+                          "type": "number"
+                        },
+                        "days_supply": {
+                          "type": "integer"
+                        },
+                        "tier": {
+                          "type": "integer"
+                        },
+                        "unit_cost": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "dispensing_fee": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "dispensing_fee_basis": {
+                          "type": "string"
+                        },
+                        "floor_price": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "gross_per_fill": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "deductible_applies": {
+                          "type": "boolean"
+                        },
+                        "rule": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "string",
+                              "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                            },
+                            "minimum": {
+                              "type": "string",
+                              "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                            },
+                            "maximum": {
+                              "type": "string",
+                              "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "amount",
+                            "minimum",
+                            "maximum"
+                          ]
+                        },
+                        "pre_rule": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "amount": {
+                                  "type": "string",
+                                  "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                                },
+                                "minimum": {
+                                  "type": "string",
+                                  "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                                },
+                                "maximum": {
+                                  "type": "string",
+                                  "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "amount",
+                                "minimum",
+                                "maximum"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "ndc",
+                        "rxcui",
+                        "medication_name",
+                        "quantity_per_fill",
+                        "days_supply",
+                        "tier",
+                        "unit_cost",
+                        "dispensing_fee",
+                        "dispensing_fee_basis",
+                        "floor_price",
+                        "gross_per_fill",
+                        "deductible_applies",
+                        "rule",
+                        "pre_rule"
+                      ]
+                    }
+                  },
+                  "monthly_costs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "month": {
+                          "type": "integer"
+                        },
+                        "premium": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "medication_cost": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "total": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        }
+                      },
+                      "required": [
+                        "month",
+                        "premium",
+                        "medication_cost",
+                        "total"
+                      ]
+                    }
+                  },
+                  "fill_ledger": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "date": {
+                          "type": "string"
+                        },
+                        "ndc": {
+                          "type": "string"
+                        },
+                        "days_supply": {
+                          "type": "integer"
+                        },
+                        "medication_name": {
+                          "type": "string"
+                        },
+                        "gross_cost": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "deductible_paid": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "post_deductible_payment": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "member_payment": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "deductible_remaining": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        }
+                      },
+                      "required": [
+                        "date",
+                        "ndc",
+                        "days_supply",
+                        "medication_name",
+                        "gross_cost",
+                        "deductible_paid",
+                        "post_deductible_payment",
+                        "member_payment",
+                        "deductible_remaining"
+                      ]
+                    }
+                  },
+                  "deductible_paid": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                  },
+                  "fill_count": {
+                    "type": "integer"
+                  },
+                  "peak_monthly_total": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                  },
+                  "average_monthly_total": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                  },
+                  "pharmacy_status": {
+                    "enum": [
+                      "preferred",
+                      "standard"
+                    ]
+                  }
+                },
+                "required": [
+                  "contract_id",
+                  "plan_id",
+                  "segment_id",
+                  "plan_name",
+                  "premium",
+                  "deductible",
+                  "annual_premium",
+                  "annual_total",
+                  "annual_medication_cost",
+                  "status",
+                  "warnings",
+                  "unavailable_reasons",
+                  "issue_codes"
+                ],
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "status": {
+                          "const": "estimate_unavailable"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "annual_total": {
+                          "type": "null"
+                        },
+                        "annual_medication_cost": {
+                          "type": "null"
+                        },
+                        "unavailable_reasons": {
+                          "minItems": 1
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "annual_total": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        },
+                        "annual_medication_cost": {
+                          "type": "string",
+                          "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+                        }
+                      },
+                      "required": [
+                        "medication_inputs",
+                        "monthly_costs",
+                        "fill_ledger",
+                        "deductible_paid",
+                        "fill_count",
+                        "peak_monthly_total",
+                        "average_monthly_total"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "status",
+            "pricing_basis",
+            "package_specific_price",
+            "plan_year",
+            "source_release",
+            "schedule",
+            "validation",
+            "assumptions",
+            "preferences",
+            "coverage_summary",
+            "plans"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "invalid_or_unsupported_input"
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "plans": {
+              "type": "array",
+              "maxItems": 0
+            }
+          },
+          "required": [
+            "status",
+            "errors",
+            "plans"
+          ]
+        }
+      ]
+    },
+    "original_intake": {},
+    "mapping_audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "medication_index",
+          "status",
+          "original_medication",
+          "ndc_source"
+        ],
+        "properties": {
+          "medication_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "enum": [
+              "mapped",
+              "unresolved"
+            ]
+          },
+          "original_medication": {},
+          "ndc_source": {},
+          "rxcui": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "cms_proxy_ndc": {
+            "type": "string",
+            "pattern": "^[0-9]{11}$"
+          },
+          "code": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "mapped"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "rxcui",
+                "cms_proxy_ndc",
+                "pricing_basis"
+              ],
+              "properties": {
+                "ndc_source": {
+                  "enum": [
+                    "cms_proxy",
+                    "rxnorm_lookup",
+                    "none",
+                    "actual_product"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "required": [
+                "code",
+                "reason"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "properties": {
+    "tier1": {
+      "type": "object",
+      "properties": {
+        "lives_in_michigan": {
+          "const": "Yes"
+        },
+        "extra_help_status": {
+          "const": "No"
+        },
+        "medications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "medication_name": {
+                "type": "string"
+              },
+              "rxcui": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "ndc": {
+                "type": "string",
+                "pattern": "^[0-9]{11}$"
+              },
+              "strength": {
+                "type": "string"
+              },
+              "dosage_form": {
+                "type": "string"
+              },
+              "quantity_per_fill": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "days_supply": {
+                "enum": [
+                  30,
+                  60,
+                  90
+                ]
+              },
+              "assume_year_round_use": {
+                "const": true
+              }
+            },
+            "required": [
+              "medication_name",
+              "rxcui",
+              "ndc",
+              "strength",
+              "dosage_form",
+              "quantity_per_fill",
+              "days_supply",
+              "assume_year_round_use"
+            ]
+          }
+        },
+        "pharmacy_location": {
+          "type": "object",
+          "properties": {
+            "location_id": {
+              "type": "string"
+            },
+            "pharmacy_number": {
+              "type": "string"
+            },
+            "npi": {
+              "type": "string"
+            },
+            "location_name": {
+              "type": "string"
+            },
+            "zip_code": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "location_id",
+            "pharmacy_number",
+            "npi",
+            "location_name",
+            "zip_code"
+          ]
+        }
+      },
+      "required": [
+        "lives_in_michigan",
+        "extra_help_status",
+        "medications",
+        "pharmacy_location"
+      ]
+    },
+    "tier2": {
+      "type": "object"
+    },
+    "tier3": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "tier1"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Planwise supported cost input v1"
+}

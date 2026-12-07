@@ -1,0 +1,5281 @@
+{
+  "pricing_basis": "CMS-based estimate using proxy NDCs and plan-average unit costs",
+  "package_specific_price": false,
+  "plan_year": 2026,
+  "source_release": "Q3 2026",
+  "schedule": "2026-01-01 then each medication\u2019s selected 30/60/90-day interval through 2026-12-31; 13/7/5 full fills respectively",
+  "validation": "Prototype: internal arithmetic checks; not independently validated against Plan Finder",
+  "assumptions": [
+    "Synthetic profile; no Extra Help or other payer contributions",
+    "In-area retail pharmacy; unchanged medications, prices and enrollment all year",
+    "Price proxy = max(unit cost \u00d7 quantity + supported dispensing fee, pharmacy floor price)",
+    "All simultaneous fills processed in National Drug Code order",
+    "No drug substitution, mail order, income surcharges or late-enrollment penalties",
+    "Annual premium is separate from drug spending and deductible payments",
+    "No plan ranking or recommendation is produced"
+  ],
+  "preferences": {
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    }
+  },
+  "normalized_intake": {
+    "tier1": {
+      "lives_in_michigan": "Yes",
+      "zip_code": "48001",
+      "medications": [
+        {
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "rxcui": "617310",
+          "ndc": "60505257908",
+          "strength": "20 mg",
+          "dosage_form": "Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        },
+        {
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "rxcui": "314076",
+          "ndc": "68180098003",
+          "strength": "10 mg",
+          "dosage_form": "Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "assume_year_round_use": true
+        }
+      ],
+      "pharmacy_location": {
+        "location_id": "101649470568",
+        "pharmacy_number": "101649470568",
+        "npi": "1649470568",
+        "organization_name": "KROGER CO OF MICHIGAN",
+        "address": "2600 POINTE TREMBLE RD",
+        "city": "ALGONAC",
+        "state": "MI",
+        "zip_code": "48001",
+        "source_network_zip": "48001",
+        "location_name": "KROGER CO OF MICHIGAN \u2014 2600 POINTE TREMBLE RD, ALGONAC, MI 48001"
+      },
+      "extra_help_status": "No",
+      "first_time_part_d": "Yes"
+    },
+    "tier2": {
+      "consider_another_retail_pharmacy": "Not sure"
+    },
+    "tier3": {
+      "explanation_focus": "Balanced overview"
+    }
+  },
+  "status": "completed",
+  "plans": [
+    {
+      "contract_id": "S4802",
+      "plan_id": "084",
+      "segment_id": "000",
+      "plan_name": "Wellcare Classic (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "86.06",
+      "annual_medication_cost": "86.06",
+      "annual_premium": "0.00",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "preferred",
+      "annual_gross_drug_cost": "86.06",
+      "deductible_paid": "86.06",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "0.00",
+          "medication_cost": "13.24",
+          "total": "13.24"
+        },
+        {
+          "month": 2,
+          "premium": "0.00",
+          "medication_cost": "0",
+          "total": "0.00"
+        },
+        {
+          "month": 3,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 4,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 5,
+          "premium": "0.00",
+          "medication_cost": "13.24",
+          "total": "13.24"
+        },
+        {
+          "month": 6,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 7,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 8,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 9,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 10,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 11,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        },
+        {
+          "month": 12,
+          "premium": "0.00",
+          "medication_cost": "6.62",
+          "total": "6.62"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "610.57"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "608.38"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "603.95"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "601.76"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "597.33"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "595.14"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "590.71"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "588.52"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "584.09"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "581.90"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "577.47"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "575.28"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "570.85"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "568.66"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "564.23"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "562.04"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "557.61"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "555.42"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "550.99"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "548.80"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "544.37"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "542.18"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "537.75"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "535.56"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "4.43",
+          "deductible_paid": "4.43",
+          "post_deductible_payment": "0",
+          "member_payment": "4.43",
+          "deductible_remaining": "531.13"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.19",
+          "deductible_paid": "2.19",
+          "post_deductible_payment": "0",
+          "member_payment": "2.19",
+          "deductible_remaining": "528.94"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "13.24",
+      "average_monthly_total": "7.17",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.147600",
+          "dispensing_fee": "0.000000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "4.43",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.073000",
+          "dispensing_fee": "0.000000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.19",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S4802",
+      "plan_id": "148",
+      "segment_id": "000",
+      "plan_name": "Wellcare Value Script (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "0.00",
+      "annual_medication_cost": "0.00",
+      "annual_premium": "0.00",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "preferred",
+      "annual_gross_drug_cost": "56.55",
+      "deductible_paid": "0",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 2,
+          "premium": "0.00",
+          "medication_cost": "0",
+          "total": "0.00"
+        },
+        {
+          "month": 3,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 4,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 5,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 6,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 7,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 8,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 9,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 10,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 11,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        },
+        {
+          "month": 12,
+          "premium": "0.00",
+          "medication_cost": "0.00",
+          "total": "0.00"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.29",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.06",
+          "deductible_paid": "0",
+          "post_deductible_payment": "0.00",
+          "member_payment": "0.00",
+          "deductible_remaining": "615.00"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "0.00",
+      "average_monthly_total": "0.00",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.109600",
+          "dispensing_fee": "0.000000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "3.29",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.035400",
+          "dispensing_fee": "0.000000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "1.06",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5584",
+      "plan_id": "001",
+      "segment_id": "000",
+      "plan_name": "Prescription Blue Select (PDP)",
+      "premium": "78.400000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "998.39",
+      "annual_medication_cost": "57.59",
+      "annual_premium": "940.80",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 68180098003",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "preferred",
+      "annual_gross_drug_cost": "57.59",
+      "deductible_paid": "57.59",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "78.40",
+          "medication_cost": "8.86",
+          "total": "87.26"
+        },
+        {
+          "month": 2,
+          "premium": "78.40",
+          "medication_cost": "0",
+          "total": "78.40"
+        },
+        {
+          "month": 3,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 4,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 5,
+          "premium": "78.40",
+          "medication_cost": "8.86",
+          "total": "87.26"
+        },
+        {
+          "month": 6,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 7,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 8,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 9,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 10,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 11,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        },
+        {
+          "month": 12,
+          "premium": "78.40",
+          "medication_cost": "4.43",
+          "total": "82.83"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "612.12"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "610.57"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "607.69"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "606.14"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "603.26"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "601.71"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "598.83"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "597.28"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "594.40"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "592.85"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "589.97"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "588.42"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "585.54"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "583.99"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "581.11"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "579.56"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "576.68"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "575.13"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "572.25"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "570.70"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "567.82"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "566.27"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "563.39"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "561.84"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "2.88",
+          "post_deductible_payment": "0",
+          "member_payment": "2.88",
+          "deductible_remaining": "558.96"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "1.55",
+          "post_deductible_payment": "0",
+          "member_payment": "1.55",
+          "deductible_remaining": "557.41"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "87.26",
+      "average_monthly_total": "83.20",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.087600",
+          "dispensing_fee": "0.250000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.88",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.043400",
+          "dispensing_fee": "0.250000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "1.55",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5584",
+      "plan_id": "002",
+      "segment_id": "000",
+      "plan_name": "Prescription Blue Premium (PDP)",
+      "premium": "106.700000",
+      "deductible": "0.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "1306.40",
+      "annual_medication_cost": "26.00",
+      "annual_premium": "1280.40",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 68180098003",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "preferred",
+      "annual_gross_drug_cost": "57.59",
+      "deductible_paid": "0",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "106.70",
+          "medication_cost": "4.00",
+          "total": "110.70"
+        },
+        {
+          "month": 2,
+          "premium": "106.70",
+          "medication_cost": "0",
+          "total": "106.70"
+        },
+        {
+          "month": 3,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 4,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 5,
+          "premium": "106.70",
+          "medication_cost": "4.00",
+          "total": "110.70"
+        },
+        {
+          "month": 6,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 7,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 8,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 9,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 10,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 11,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        },
+        {
+          "month": 12,
+          "premium": "106.70",
+          "medication_cost": "2.00",
+          "total": "108.70"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.88",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.55",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "0.00"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "110.70",
+      "average_monthly_total": "108.87",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.087600",
+          "dispensing_fee": "0.250000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.88",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.043400",
+          "dispensing_fee": "0.250000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "1.55",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5601",
+      "plan_id": "026",
+      "segment_id": "000",
+      "plan_name": "SilverScript Choice (PDP)",
+      "premium": "78.300000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "1012.14",
+      "annual_medication_cost": "72.54",
+      "annual_premium": "939.60",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "standard",
+      "annual_gross_drug_cost": "72.54",
+      "deductible_paid": "72.54",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "78.30",
+          "medication_cost": "11.16",
+          "total": "89.46"
+        },
+        {
+          "month": 2,
+          "premium": "78.30",
+          "medication_cost": "0",
+          "total": "78.30"
+        },
+        {
+          "month": 3,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 4,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 5,
+          "premium": "78.30",
+          "medication_cost": "11.16",
+          "total": "89.46"
+        },
+        {
+          "month": 6,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 7,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 8,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 9,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 10,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 11,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        },
+        {
+          "month": 12,
+          "premium": "78.30",
+          "medication_cost": "5.58",
+          "total": "83.88"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "612.58"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "609.42"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "607.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "603.84"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "601.42"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "598.26"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "595.84"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "592.68"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "590.26"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "587.10"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "584.68"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "581.52"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "579.10"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "575.94"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "573.52"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "570.36"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "567.94"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "564.78"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "562.36"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "559.20"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "556.78"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "553.62"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "551.20"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "548.04"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.42",
+          "deductible_paid": "2.42",
+          "post_deductible_payment": "0",
+          "member_payment": "2.42",
+          "deductible_remaining": "545.62"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "3.16",
+          "deductible_paid": "3.16",
+          "post_deductible_payment": "0",
+          "member_payment": "3.16",
+          "deductible_remaining": "542.46"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "89.46",
+      "average_monthly_total": "84.35",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.077300",
+          "dispensing_fee": "0.100000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.42",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.102100",
+          "dispensing_fee": "0.100000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "3.16",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5617",
+      "plan_id": "221",
+      "segment_id": "000",
+      "plan_name": "HealthSpring Assurance Rx (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "42.38",
+      "annual_medication_cost": "42.38",
+      "annual_premium": "0.00",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "standard",
+      "annual_gross_drug_cost": "42.38",
+      "deductible_paid": "42.38",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "0.00",
+          "medication_cost": "6.52",
+          "total": "6.52"
+        },
+        {
+          "month": 2,
+          "premium": "0.00",
+          "medication_cost": "0",
+          "total": "0.00"
+        },
+        {
+          "month": 3,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 4,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 5,
+          "premium": "0.00",
+          "medication_cost": "6.52",
+          "total": "6.52"
+        },
+        {
+          "month": 6,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 7,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 8,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 9,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 10,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 11,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        },
+        {
+          "month": 12,
+          "premium": "0.00",
+          "medication_cost": "3.26",
+          "total": "3.26"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "613.24"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "611.74"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "609.98"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "608.48"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "606.72"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "605.22"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "603.46"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "601.96"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "600.20"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "598.70"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "596.94"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "595.44"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "593.68"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "592.18"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "590.42"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "588.92"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "587.16"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "585.66"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "583.90"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "582.40"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "580.64"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "579.14"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "577.38"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "575.88"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "1.76",
+          "deductible_paid": "1.76",
+          "post_deductible_payment": "0",
+          "member_payment": "1.76",
+          "deductible_remaining": "574.12"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "1.50",
+          "deductible_paid": "1.50",
+          "post_deductible_payment": "0",
+          "member_payment": "1.50",
+          "deductible_remaining": "572.62"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "6.52",
+      "average_monthly_total": "3.53",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.045300",
+          "dispensing_fee": "0.400000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "1.76",
+          "deductible_applies": true,
+          "rule": {
+            "type": "2",
+            "amount": "0.100000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.036800",
+          "dispensing_fee": "0.400000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "1.50",
+          "deductible_applies": true,
+          "rule": {
+            "type": "2",
+            "amount": "0.100000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5617",
+      "plan_id": "363",
+      "segment_id": "000",
+      "plan_name": "HealthSpring Extra Rx (PDP)",
+      "premium": "50.400000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "674.61",
+      "annual_medication_cost": "69.81",
+      "annual_premium": "604.80",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 60505257908",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "standard",
+      "annual_gross_drug_cost": "69.81",
+      "deductible_paid": "0",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "50.40",
+          "medication_cost": "10.74",
+          "total": "61.14"
+        },
+        {
+          "month": 2,
+          "premium": "50.40",
+          "medication_cost": "0",
+          "total": "50.40"
+        },
+        {
+          "month": 3,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 4,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 5,
+          "premium": "50.40",
+          "medication_cost": "10.74",
+          "total": "61.14"
+        },
+        {
+          "month": 6,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 7,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 8,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 9,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 10,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 11,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        },
+        {
+          "month": 12,
+          "premium": "50.40",
+          "medication_cost": "5.37",
+          "total": "55.77"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "2.79",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.79",
+          "member_payment": "2.79",
+          "deductible_remaining": "615.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.58",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.58",
+          "member_payment": "2.58",
+          "deductible_remaining": "615.00"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "61.14",
+      "average_monthly_total": "56.22",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.079500",
+          "dispensing_fee": "0.400000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.79",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "6.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "6.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.072600",
+          "dispensing_fee": "0.400000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.58",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "6.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "6.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5884",
+      "plan_id": "136",
+      "segment_id": "000",
+      "plan_name": "Humana Basic Rx Plan (PDP)",
+      "premium": "0.000000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "69.29",
+      "annual_medication_cost": "69.29",
+      "annual_premium": "0.00",
+      "warnings": [
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "standard",
+      "annual_gross_drug_cost": "69.29",
+      "deductible_paid": "69.29",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "0.00",
+          "medication_cost": "10.66",
+          "total": "10.66"
+        },
+        {
+          "month": 2,
+          "premium": "0.00",
+          "medication_cost": "0",
+          "total": "0.00"
+        },
+        {
+          "month": 3,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 4,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 5,
+          "premium": "0.00",
+          "medication_cost": "10.66",
+          "total": "10.66"
+        },
+        {
+          "month": 6,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 7,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 8,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 9,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 10,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 11,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        },
+        {
+          "month": 12,
+          "premium": "0.00",
+          "medication_cost": "5.33",
+          "total": "5.33"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "611.72"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "609.67"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "606.39"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "604.34"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "601.06"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "599.01"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "595.73"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "593.68"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "590.40"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "588.35"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "585.07"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "583.02"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "579.74"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "577.69"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "574.41"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "572.36"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "569.08"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "567.03"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "563.75"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "561.70"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "558.42"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "556.37"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "553.09"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "551.04"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "3.28",
+          "post_deductible_payment": "0",
+          "member_payment": "3.28",
+          "deductible_remaining": "547.76"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "2.05",
+          "post_deductible_payment": "0",
+          "member_payment": "2.05",
+          "deductible_remaining": "545.71"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "10.66",
+      "average_monthly_total": "5.77",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 2,
+          "unit_cost": "0.092800",
+          "dispensing_fee": "0.500000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "3.28",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.051800",
+          "dispensing_fee": "0.500000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.05",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "0.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5884",
+      "plan_id": "159",
+      "segment_id": "000",
+      "plan_name": "Humana Premier Rx Plan (PDP)",
+      "premium": "98.100000",
+      "deductible": "0.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "1246.49",
+      "annual_medication_cost": "69.29",
+      "annual_premium": "1177.20",
+      "warnings": [
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "standard",
+      "annual_gross_drug_cost": "69.29",
+      "deductible_paid": "0",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "98.10",
+          "medication_cost": "10.66",
+          "total": "108.76"
+        },
+        {
+          "month": 2,
+          "premium": "98.10",
+          "medication_cost": "0",
+          "total": "98.10"
+        },
+        {
+          "month": 3,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 4,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 5,
+          "premium": "98.10",
+          "medication_cost": "10.66",
+          "total": "108.76"
+        },
+        {
+          "month": 6,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 7,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 8,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 9,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 10,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 11,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        },
+        {
+          "month": 12,
+          "premium": "98.10",
+          "medication_cost": "5.33",
+          "total": "103.43"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.28",
+          "deductible_paid": "0",
+          "post_deductible_payment": "3.28",
+          "member_payment": "3.28",
+          "deductible_remaining": "0.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.05",
+          "deductible_paid": "0",
+          "post_deductible_payment": "2.05",
+          "member_payment": "2.05",
+          "deductible_remaining": "0.00"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "108.76",
+      "average_monthly_total": "103.87",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.092800",
+          "dispensing_fee": "0.500000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "3.28",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "5.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.051800",
+          "dispensing_fee": "0.500000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.05",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "5.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5884",
+      "plan_id": "192",
+      "segment_id": "000",
+      "plan_name": "Humana Value Rx Plan (PDP)",
+      "premium": "0.000000",
+      "deductible": "601.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "26.00",
+      "annual_medication_cost": "26.00",
+      "annual_premium": "0.00",
+      "warnings": [
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "standard",
+      "annual_gross_drug_cost": "71.24",
+      "deductible_paid": "0",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "0.00",
+          "medication_cost": "4.00",
+          "total": "4.00"
+        },
+        {
+          "month": 2,
+          "premium": "0.00",
+          "medication_cost": "0",
+          "total": "0.00"
+        },
+        {
+          "month": 3,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 4,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 5,
+          "premium": "0.00",
+          "medication_cost": "4.00",
+          "total": "4.00"
+        },
+        {
+          "month": 6,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 7,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 8,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 9,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 10,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 11,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        },
+        {
+          "month": 12,
+          "premium": "0.00",
+          "medication_cost": "2.00",
+          "total": "2.00"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "3.37",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "2.11",
+          "deductible_paid": "0",
+          "post_deductible_payment": "1.00",
+          "member_payment": "1.00",
+          "deductible_remaining": "601.00"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "4.00",
+      "average_monthly_total": "2.17",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.095700",
+          "dispensing_fee": "0.500000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "3.37",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.053700",
+          "dispensing_fee": "0.500000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "2.11",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "1.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5921",
+      "plan_id": "358",
+      "segment_id": "000",
+      "plan_name": "AARP Medicare Rx Saver from UHC (PDP)",
+      "premium": "14.100000",
+      "deductible": "615.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "345.87",
+      "annual_medication_cost": "176.67",
+      "annual_premium": "169.20",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 68180098003",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "preferred",
+      "annual_gross_drug_cost": "176.67",
+      "deductible_paid": "176.67",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "14.10",
+          "medication_cost": "27.18",
+          "total": "41.28"
+        },
+        {
+          "month": 2,
+          "premium": "14.10",
+          "medication_cost": "0",
+          "total": "14.10"
+        },
+        {
+          "month": 3,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 4,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 5,
+          "premium": "14.10",
+          "medication_cost": "27.18",
+          "total": "41.28"
+        },
+        {
+          "month": 6,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 7,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 8,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 9,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 10,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 11,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        },
+        {
+          "month": 12,
+          "premium": "14.10",
+          "medication_cost": "13.59",
+          "total": "27.69"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "607.55"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "601.41"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "593.96"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "587.82"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "580.37"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "574.23"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "566.78"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "560.64"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "553.19"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "547.05"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "539.60"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "533.46"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "526.01"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "519.87"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "512.42"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "506.28"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "498.83"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "492.69"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "485.24"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "479.10"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "471.65"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "465.51"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "458.06"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "451.92"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "7.45",
+          "deductible_paid": "7.45",
+          "post_deductible_payment": "0",
+          "member_payment": "7.45",
+          "deductible_remaining": "444.47"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "6.14",
+          "deductible_paid": "6.14",
+          "post_deductible_payment": "0",
+          "member_payment": "6.14",
+          "deductible_remaining": "438.33"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "41.28",
+      "average_monthly_total": "28.82",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.224600",
+          "dispensing_fee": "0.710000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "7.45",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "2.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.181000",
+          "dispensing_fee": "0.710000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "6.14",
+          "deductible_applies": true,
+          "rule": {
+            "type": "1",
+            "amount": "2.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": null
+        }
+      ],
+      "issue_codes": []
+    },
+    {
+      "contract_id": "S5921",
+      "plan_id": "394",
+      "segment_id": "000",
+      "plan_name": "AARP Medicare Rx Preferred from UHC (PDP)",
+      "premium": "78.300000",
+      "deductible": "130.000000",
+      "status": "estimated_under_documented_assumptions",
+      "annual_total": "1069.60",
+      "annual_medication_cost": "130.00",
+      "annual_premium": "939.60",
+      "warnings": [
+        "Quantity limit checked as units/day; verify dispensing-specific limit for 68180098003",
+        "Uses average retail unit prices, not a pharmacy-specific price quote"
+      ],
+      "unavailable_reasons": [],
+      "pharmacy_status": "preferred",
+      "annual_gross_drug_cost": "206.44",
+      "deductible_paid": "0",
+      "monthly_costs": [
+        {
+          "month": 1,
+          "premium": "78.30",
+          "medication_cost": "20.00",
+          "total": "98.30"
+        },
+        {
+          "month": 2,
+          "premium": "78.30",
+          "medication_cost": "0",
+          "total": "78.30"
+        },
+        {
+          "month": 3,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 4,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 5,
+          "premium": "78.30",
+          "medication_cost": "20.00",
+          "total": "98.30"
+        },
+        {
+          "month": 6,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 7,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 8,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 9,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 10,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 11,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        },
+        {
+          "month": 12,
+          "premium": "78.30",
+          "medication_cost": "10.00",
+          "total": "88.30"
+        }
+      ],
+      "fill_ledger": [
+        {
+          "date": "2026-01-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-01-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-01-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-03-02",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-04-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-05-01",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-05-31",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-06-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-07-30",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-08-29",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-09-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-10-28",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-11-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "60505257908",
+          "days_supply": 30,
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "gross_cost": "8.61",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        },
+        {
+          "date": "2026-12-27",
+          "ndc": "68180098003",
+          "days_supply": 30,
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "gross_cost": "7.27",
+          "deductible_paid": "0",
+          "post_deductible_payment": "5.00",
+          "member_payment": "5.00",
+          "deductible_remaining": "130.00"
+        }
+      ],
+      "fill_count": 26,
+      "peak_monthly_total": "98.30",
+      "average_monthly_total": "89.13",
+      "medication_inputs": [
+        {
+          "ndc": "60505257908",
+          "rxcui": "617310",
+          "medication_name": "atorvastatin 20 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.263300",
+          "dispensing_fee": "0.710000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "8.61",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "5.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "5.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        },
+        {
+          "ndc": "68180098003",
+          "rxcui": "314076",
+          "medication_name": "lisinopril 10 MG Oral Tablet",
+          "quantity_per_fill": 30.0,
+          "days_supply": 30,
+          "tier": 1,
+          "unit_cost": "0.218700",
+          "dispensing_fee": "0.710000",
+          "dispensing_fee_basis": "reviewed_generic",
+          "floor_price": "0.000000",
+          "gross_per_fill": "7.27",
+          "deductible_applies": false,
+          "rule": {
+            "type": "1",
+            "amount": "5.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          },
+          "pre_rule": {
+            "type": "1",
+            "amount": "5.000000",
+            "minimum": "0.000000",
+            "maximum": "0.000000"
+          }
+        }
+      ],
+      "issue_codes": []
+    }
+  ],
+  "coverage_summary": {
+    "plans_considered": 12,
+    "plans_estimated": 12,
+    "plans_unavailable": 0,
+    "complete_comparison": true
+  }
+}
