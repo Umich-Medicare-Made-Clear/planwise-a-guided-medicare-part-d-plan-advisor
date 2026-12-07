@@ -29,15 +29,10 @@ def pharmacy_location_record(p: dict) -> dict:
     return {
         # required by cost engine
         "location_id": p["pharmacy_number"],
-        "pharmacy_number": p["pharmacy_number"],
-        "npi": p["npi"],
+        "chain_name": p["name"],
         "location_name": p["name"],
         "zip_code": (p["postal_code"] or p["source_network_zip"])[:5],
-
-        # additional descriptive info to preserve
-        "chain_name": p["name"],
         "organization_name": p["name"],
         "address": p["address"],
         "city": p["city"],
-        "source_network_zip": p["source_network_zip"],
     }
