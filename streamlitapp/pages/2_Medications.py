@@ -188,6 +188,10 @@ else:
                     if selected_strength_obj:
                         med_dict["rxcui"] = selected_strength_obj.get("rxcui", "")
                         med_dict["ndc"] = selected_strength_obj.get("ndc", "")
+
+                        # NDC was retrieved through the RxNorm lookup.
+                        if med_dict["ndc"]:
+                            med_dict["ndc_source"] = "rxnorm_lookup"
                     
                     st.session_state.medications.append(med_dict)
                     st.session_state.available_strengths = []
