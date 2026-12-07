@@ -1,4 +1,5 @@
-"""Reproduce source-verified corrections and comparison runs for development profiles.
+"""Reproduce source-verified pharmacy corrections for development profiles 008 and 026.
+The tests use the original and connected profiles this writes.
 Uses saved official lookup responses; no network requests during calculation.
 """
 import json
@@ -6,7 +7,7 @@ from pathlib import Path
 from copy import deepcopy
 import duckdb
 from intake_data import normalize_medication,normalize_pharmacy
-from cost_engine import compare_plans,json_default,ROOT
+from cost_engine import json_default,ROOT
 
 REF=ROOT/'data/reference/weekend'
 OUT=ROOT/'evidence/selected_profiles';OUT.mkdir(exist_ok=True)
@@ -38,18 +39,11 @@ if __name__=='__main__':
     by_id={p['location_id']:p for p in old}
     by_id.update({p['location_id']:p for p in locations.values()})
     cache.write_text(json.dumps(list(by_id.values()),indent=2)+'\n')
-    summary=[];audit=[]
     for pid,p in chosen.items():
         save(pid+'_original.json',p)
-        original_result=compare_plans(p);save(pid+'_original_result.json',original_result)
         corrected=deepcopy(p);corrected['tier1']['pharmacy_location']=locations[pid]
         corrected['tier1']['medications']=[normalize_medication(m) for m in p['tier1']['medications']]
         normalize_pharmacy(corrected['tier1']['pharmacy_location'])
         corrected.pop('scope_checks',None);corrected.pop('pharmacy_network_status',None)
         corrected['development_note']='Source-verified pharmacy identifier correction; original profile retained. Not held-out evaluation.'
-        audit.append({'profile_id':pid,'original_pharmacy':p['tier1']['pharmacy_location'],'verified_pharmacy':locations[pid], 'reason':'Preserve the named street location. Original identifier pointed to a different location. Current registry name may differ from the profile label.','original_medications':p['tier1']['medications'],'normalized_medications':corrected['tier1']['medications']})
         save(pid+'_connected.json',corrected)
-        result=compare_plans(corrected);save(pid+'_result.json',result)
-        summary.append({'profile_id':pid,'status':result['status'],'coverage_summary':result.get('coverage_summary'),'errors':result.get('errors',[]),'plans':[{'contract_id':x['contract_id'],'plan_id':x['plan_id'],'plan_name':x['plan_name'],'annual_total':x['annual_total'],'status':x['status'],'issue_codes':x['issue_codes'],'reasons':x['unavailable_reasons']} for x in result['plans']]})
-    save('correction_audit.json',audit);save('summary.json',summary)
-    print(json.dumps(summary,indent=2,default=json_default))

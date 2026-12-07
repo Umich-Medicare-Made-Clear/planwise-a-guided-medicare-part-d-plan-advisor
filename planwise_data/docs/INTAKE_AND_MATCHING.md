@@ -1,6 +1,6 @@
 # Intake requirements and medication matching
 
-Scope: Michigan stand-alone PDPs, 2026 Q3 source snapshot. This document defines the data interface. Taylor's intake v2 is connected through `scripts/intake_data.py` in `PlanWise_Intake_CMS_Connected.ipynb`.
+Scope: Michigan stand-alone PDPs, 2026 Q3 source snapshot. This document defines the data interface. Taylor's intake is connected through `scripts/intake_data.py`. The app builds the intake record in `app/utils/estimate.py`. The Nov 14 intake notebook is in `archive/`.
 
 ## Intake-to-data mapping
 
@@ -32,11 +32,11 @@ Scope: Michigan stand-alone PDPs, 2026 Q3 source snapshot. This document defines
 6. If a CMS RXCUI is absent from the current NLM product catalog, retain it with status `name_unresolved`. A current catalog and Q3 snapshot can differ. Historical/remapped identifiers require an explicit reviewed mapping; never silently replace the source code.
 7. No LLM is required for this lookup workflow. If free-text parsing is later added, it may propose candidates but cannot invent identifiers or make clinical substitution decisions.
 
-## Interface returned to the intake notebook
+## Interface returned to the intake
 
 A medication result contains `status`, `candidates` (RXCUI, full name, term type), and where applicable `ndc_candidates`. A pharmacy selection should contain the original `pharmacy_number`, NPI when valid, and a verified location label. User inputs supply quantity, unit, days_supply and fill schedule separately.
 
-The connected notebook retains Taylor's tier1/tier2/tier3 record structure, populates medication and pharmacy selections, validates identifiers, and produces plan-linked inputs. It does not yet generate annual costs or a recommendation. Structured RxTerms details are cached for the two demo products, with explicit on-demand retrieval available for others.
+The record keeps Taylor's tier1/tier2/tier3 structure. Strength and form for every drug on our plans are in `reference.rxterms`.
 
 ## Sources
 
@@ -45,23 +45,10 @@ The connected notebook retains Taylor's tier1/tier2/tier3 record structure, popu
 - NLM historical identifiers: https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxNorm.getRxcuiHistoryStatus.html
 - NPPES directory API: https://npiregistry.cms.hhs.gov/api-page
 
-## Pharmacy connection across all 30 profiles — November 28, 2026
+## Test profile pharmacies
 
-All 30 of Taylor's pharmacy selections were checked against saved official provider-registry responses and the frozen CMS network. **24 profiles now have verified connections; 6 remain blocked.** Nineteen of the 24 connected profiles needed a corrected identifier. The shared DuckDB directory now contains **46 locations**, including the original entries, and `load_catalogs()` reads the same supplemented directory. This is not a complete Michigan directory.
+All 30 of Taylor's pharmacy selections were checked against saved registry responses and the CMS network. All 30 connect now. 25 needed a corrected identifier, including 6 replacements or address fixes that Taylor approved (profiles 12, 13, 15, 18, 28 and 29). The original profiles are kept as they were.
 
-Use `evidence/all_profile_pharmacies/connected_profiles.json` for all 30 working profiles. Unresolved profiles have `pharmacy_location: null` and a `pharmacy_connection` reason, requiring clarification before calculation. `ready_profiles.json` contains only the 24 profiles with connected pharmacies; “ready” refers to pharmacy validation, not medication support or cost validity. Original profiles are preserved in `original_profiles.json`. Medication lists and quantities were not changed.
+Use `evidence/all_profile_pharmacies/connected_profiles.json` for the working profiles. `original_profiles.json` has the originals, `pharmacy_audit.json` has each original selection, the verified record and the reason, and `plan_network_checks.json` has which plans each pharmacy is in. A connected pharmacy isn't necessarily in every plan's network. The cost engine checks that per plan. Every network pharmacy is in `reference.pharmacies`.
 
-The connection does not imply every pharmacy is in every plan's network. `plan_network_checks.json` records actual plan membership, retail, preferred status and in-area flags. The cost engine still checks these per plan. `pharmacy_audit.json` records each original selection, verified record and correction reason. Lookup evidence is in `data/reference/weekend/all_pharmacies/`. Registry names are current to retrieval; participation comes from the frozen CMS snapshot.
-
-### Locations still requiring clarification or data
-
-| Profile | Reason |
-|---|---|
-| MI_SYN_012 | No official pharmacy match found for CVS #07385 at 200 Renaissance Center. Original identifier identifies a different pharmacy. |
-| MI_SYN_013 | The address has Puremed Pharmacy, but the profile names A and M Pharmacy. An ownership/name change was not verified; confirm intended pharmacy. |
-| MI_SYN_015 | Central Pharmacy-East appears at 4248 Richfield Rd, not the stated 3097 N Genesee Rd. Confirm intended location. |
-| MI_SYN_018 | Alma Family Pharmacy at the written address is verified as provider 1356713259, but that identifier has no rows in the loaded CMS network snapshot. Do not substitute the original unrelated identifier. |
-| MI_SYN_028 | Anderson Pharmacy is listed at 1108 Marquette ST, while the profile says AVE. Confirm the street before replacing the identifier. |
-| MI_SYN_029 | No official match found for Bellaire Pharmacy at 120 North Bridge Street. Original identifier belongs to Bellaire Family Health Center at another address. |
-
-Reproduce these directory and profile updates with `python scripts/connect_all_profile_pharmacies.py` from the project folder using the saved lookup responses. No cost estimates were run for the other 28 profiles as part of this pharmacy-only pass. The earlier 008/026 cost results remain the selected medication demonstrations. Broader medication support and independent cost validation remain separate work.
+Reproduce with `python scripts/connect_all_profile_pharmacies.py` from `planwise_data/`. It uses the saved responses in `data/reference/weekend/all_pharmacies/`.

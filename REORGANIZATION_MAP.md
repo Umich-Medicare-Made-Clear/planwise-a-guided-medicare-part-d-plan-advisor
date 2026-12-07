@@ -8,7 +8,7 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 .
 ├── app/                         Streamlit UI (the "Plan Finder" replica + future LLM report)
 ├── planwise_data/               CMS data pipeline + cost engine (unpacked latest handoff ZIP)
-├── notebooks/earlier_milestones Review notebooks from the Nov 14 data-integration milestone
+├── notebooks/                   data_overview.ipynb, every table in the database
 ├── docs/handoffs/               Teammate handoff notes, renamed by date
 ├── test_data/                   Synthetic intake profiles
 ├── archive/                     Exact snapshot of the repo before reorganizing (untouched)
@@ -54,3 +54,15 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 - `app/utils/drug_cache.py` and `app/utils/drug_database.py` (rxnorm api calls and a temp sqlite file) were replaced by `app/utils/drug_search.py`, which reads `reference.rxterms`, `reference.brand_names` and `clean.formulary`
 - `app/pharmacy_directory.csv` was deleted. `app/utils/pharmacy_directory.py` reads `reference.pharmacies` instead and also finds the closest pharmacies by ZIP
 - `app/utils/db.py` is new, it opens the database read only
+
+**12/6:** merged Rechelle's Dec 6 commit from main. Her 5 new files (`DEC06_BACKEND_HANDOFF.md`, `PlanWise_Dec05_Backend_Validation.ipynb` / `.html`, `PlanWise_Dec05_Runtime.zip`, `PlanWise_Final_Release_Manifest.json`) went into `archive/` and her README change into `archive/README.md`, so `archive/` matches main as of `02933de`. Her pharmacy corrections went into `planwise_data/`.
+
+**12/6:** removed working copies that were only for the old engine or were duplicates. Every one of them is still in `archive/`, as a file or inside one of the handoff zips:
+
+- `notebooks/earlier_milestones/` (all 5 notebooks and html exports, same as the archive copies)
+- `planwise_data/Planwise_Cost_Engine.ipynb` / `.html`, `planwise_data/Cost_Engine_Handoff_Review.ipynb` / `.html` and `planwise_data/NOV28_COST_ENGINE_HANDOFF.md`
+- `planwise_data/handoff/` (old engine input and output schemas and examples)
+- `planwise_data/docs/STANDUP_DRAFTS.md` and `planwise_data/docs/COST_ENGINE_HANDOFF.md`
+- scripts nothing ran anymore: `build_cost_notebook.py`, `build_review_notebook.py`, `integrate_taylor_notebook.py`, `prepare_cost_handoff.py`, `pharmacy_directory.py`
+- old outputs in `planwise_data/evidence/` that nothing reads (old engine results and examples, the 20-pharmacy directory sample)
+- `app/utils/schemas.py` and `app/.streamlit/secrets.toml` (unused)

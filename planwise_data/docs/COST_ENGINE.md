@@ -1,123 +1,85 @@
-# Initial annual cost calculator
+# Cost engine
 
-Built November 14, 2026. This is a restricted, inspectable prototype, not a validated recommendation engine. The earlier integration notebooks remain unchanged.
+`scripts/cost_engine.py` estimates what a person would pay in 2026 on each of the 12 Michigan stand-alone drug plans. Rechelle built it (Nov 14 to Dec 6). The changes since then that let every plan get an estimate are listed in the root `CHANGES.md`. Earlier versions of this doc are in `archive/Planwise_Nov28_Handoff.zip`.
 
-## What works
+It doesn't rank plans. The app does that in `app/utils/ranking.py`.
 
-The calculator accepts the connected intake's `tier1`, `tier2`, and `tier3` record. It validates the medication identifiers and pharmacy selection, queries the prepared DuckDB database, and returns one result for each of the 12 selected Michigan plans. Preferences are retained for later summary generation; they do not change arithmetic or rank plans.
+## What it does
 
-For supported records it calculates annual premiums, estimated member medication expenses, deductible payments, monthly totals, and a dated fill ledger. A single deductible balance is shared across all medications. Deductible payments are already included in medication expenses; the deductible is not added a second time to the total.
+`compare_plans(intake)` takes the intake record (`tier1`, `tier2`, `tier3`), checks the drugs and pharmacy, and returns one result per plan with:
 
-## Explicit starting scope
+- monthly premium, deductible, yearly premium, yearly drug cost and yearly total
+- a cost for each month and a dated ledger of every fill
+- `flags`: things we assumed or couldn't check (see below)
+- `counted_toward_cap` and `cap_reached_on` for the $2,100 limit
 
-- 2026 Michigan stand-alone plans; no Extra Help, other payer contributions, surcharges, or penalties.
-- 30-, 60-, and 90-day in-area retail fills at a pharmacy from the demonstration directory.
-- Full-year enrollment and continued medication use with no changes.
-- Conventional oral tablets passing the product, reference, pricing and payment-rule checks described below. Atorvastatin and lisinopril remain reproducible examples.
-- New products require explicit review of special payment rules and fee classification before enabling. This deliberately does not infer that any medication is safe to price just from its name.
-- Insulin, vaccines, selected negotiated drugs, supplemental excluded drugs, and indication-dependent coverage are not enabled.
-- Prior authorization or step therapy produces an unavailable estimate pending review. Quantity limits are checked as units per day and produce a warning even when the check passes; dispensing-specific limits need external confirmation.
+Money is worked out with `Decimal` and saved as strings.
 
-## Schedule and prices
+## Scope
 
-The calendar model starts January 1 and refills every 30 days through December 31: **13 full purchases**, with the final December 27 fill partly used in 2027. This estimates purchases during the calendar year, not exactly 365 days of medication consumption. It is not a 12-month/360-day shortcut. Changing the starting inventory or first-fill date is not yet supported.
+- 2026 plans, CMS Q3 data, retail fills at one pharmacy, full-year use.
+- Pills only: tablets, capsules, extended and delayed release, chewable, dissolving, under the tongue and films. Inhalers, injections, liquids, eye drops, creams and packs are left out of the total and listed in `not_included`, since their CMS price isn't per unit.
+- No Extra Help pricing. People who have it get an estimate without it and an `extra_help_not_applied` flag. The app ranks them by premium instead.
 
-Estimated prescription price = max(average CMS retail unit price × quantity + supported dispensing fee for the selected supply length, pharmacy floor price). This combination is a documented modeling assumption using the source field meanings; it has not been independently validated against Plan Finder. It is not an exact pharmacy quote. Prices are frozen to Q3 2026 throughout the modeled year.
+## Fills and prices
 
-Preferred/standard retail status selects the applicable payment columns. Copays are capped at modeled prescription price. Coinsurance uses the source fraction, applies the stated minimum and positive maximum, then caps at price. A zero maximum is treated as no upper bound; this interpretation requires comparison-case validation.
+- Fills start Jan 1 and repeat every 30, 60 or 90 days: 13, 7 or 5 full fills. The last one can run into 2027.
+- Price of a fill = the larger of (CMS average unit price x quantity + the pharmacy's dispensing fee) and the pharmacy's floor price. This isn't an exact pharmacy quote, and prices stay at Q3 2026 for the whole year.
+- What the person pays comes from the plan's copay or coinsurance for the tier, phase, days supply and preferred or standard pharmacy. A copay is never more than the price.
+- One deductible is shared across all drugs. When a fill crosses it, the deductible part is paid first and the copay or coinsurance applies to the rest.
 
-When an applicable deductible is crossed within a fill, the deductible portion is paid first and the payment rule applies to the remaining price. A fixed copay is not prorated, but cannot exceed that remainder. This boundary convention requires external validation. For a deductible-exempt tier, the explicit pre-deductible rule is used when available; otherwise the initial rule is used. Simultaneous fills are processed in National Drug Code order. This is reproducible, but the actual pharmacy processing order can differ.
+## The $2,100 limit
 
-## Annual spending limit: deliberately incomplete
+Once what counts toward the limit reaches $2,100, the person pays $0 for the rest of the year. The fill that crosses it is split.
 
-CMS sets the 2026 qualifying out-of-pocket threshold at $2,100 and the standard deductible at $615. The plan's own deductible and tier exemptions come from the database.
+- Basic plans (6 of ours): what the person pays counts.
+- Enhanced plans (the other 6): the plan's extra help also counts, up to what the person would have paid on the standard benefit ($615 deductible, then 25%). When the plan doesn't lower a fill, only what the person pays counts. So each fill counts the bigger of the two.
 
-**Qualifying spending is not necessarily identical to member payments.** Supplemental plan benefits can contribute, and the current plan table lacks benefit-design classification and all information needed to implement that accumulation reliably.
+The plan type comes from `reference.plan_landscape`.
 
-The prototype therefore returns `estimate_unavailable` whenever the total modeled annual gross covered prescription spending reaches $2,100. Below that amount, within the restricted no-other-payer scenario, even the gross spending cannot reach the threshold. This is a conservative scope check, not an implementation of catastrophic coverage and not a claim that a member must pay $2,100. High-spending cases still need benefit-design data and verified threshold-crossing logic. Premiums are excluded from this check.
+## Flags
 
-## Output contract
+The engine estimates every plan it can. When something is unknown or needs the plan's ok, it still estimates and adds a flag with a code, the drug and a plain message:
 
-`compare_plans(intake)` returns a top-level status, scope/assumptions, unchanged explanation preferences, and a `plans` list. Each plan includes identifiers, plan name, monthly premium, deductible, status, annual premium, annual medication cost, annual total, warnings, and unavailable reasons. Successful results include `medication_inputs`, `monthly_costs`, and `fill_ledger`.
+| Code | What we did |
+|---|---|
+| `prior_authorization`, `step_therapy` | Priced as if approved |
+| `over_quantity_limit` | Priced at what the person takes |
+| `negotiated_price` | Priced normally. If the plan has no negotiated drug fee, the brand fee is used, like Plan Finder |
+| `pharmacy_fee_estimated` | Brand and generic fees differ and the drug isn't reviewed: brand fee for brand products, generic fee for generics |
+| `indication_coverage` | Flag only |
+| `not_covered` | The plan doesn't cover the drug. Priced at full price (average price per pill on the plans that cover it, plus the fee). It doesn't count toward the deductible or the limit |
+| `pharmacy_out_of_network` | Same as `not_covered`, for every drug on that plan |
+| `not_included` | Not a pill, left out of the total |
+| `price_from_30_day` | The plan has no 60 or 90 day price for the drug. Its 30-day price per pill is used |
+| `rule_from_30_day` | The plan has no 60 or 90 day copay or coinsurance for the tier. The 30-day one is used for each 30 days |
+| `extra_help_not_applied` | The person has or may have Extra Help |
 
-Money is calculated with Decimal and serialized as decimal strings. Unavailable medication expenses and annual totals are `null`, never zero. A genuine zero is permitted only from a successful calculation. There is no ranking; consumers must not sort unavailable totals as zero or call the cheapest output a verified recommendation.
+A plan gets no estimate only when the CMS data for it doesn't give one clear answer (no single matching price or payment rule for a drug, or an unknown flag value), or when its plan type is missing and the cap could matter. Those plans have `null` totals with a reason and an `issue_code`, never $0.
 
 ## Run and test
 
-From the extracted `planwise_data` directory in the prepared Python environment:
+From `planwise_data/`:
 
 ```sh
-python scripts/cost_engine.py
-python -m unittest discover -s tests -v
+python scripts/cost_engine.py                       # runs evidence/integrated_intake_example.json
+python scripts/cost_engine.py --profile PATH --output PATH
+python -m unittest discover -s tests
 ```
 
-Default input: `evidence/integrated_intake_example.json`.
-Default output: `evidence/cost_engine_example.json`.
-For another validated profile: `python scripts/cost_engine.py --profile PATH --output PATH`.
+`python run.py test` from the repo root runs these tests and the app tests. `scripts/development_profiles.py` builds the test variations (30/60/90 day fills, mixed fills, no drugs, a wrong strength, Extra Help).
 
-The initial suite contains 25 passing tests covering manual arithmetic expectations, one shared deductible, zero-drug/single-drug/multiple-drug profiles, monthly/annual reconciliation, retail payment rules, input rejection, and high-spending blocking. These are internal tests, not independent external validation.
+## Known limits
 
-## Next implementation and team handoff
+- Not checked against Medicare Plan Finder.
+- No Extra Help drug pricing, mail order, insulin or vaccine special rules.
+- Full prices for uncovered drugs are on the low side. Real cash prices are usually higher.
+- The 60 and 90 day schedules buy more pills in the year than the 30 day one (450 and 420 days vs 390), so the same drug looks a little more expensive on longer fills.
 
-1. Alex: independently work sample calculations, including boundary claims, and document aligned Plan Finder comparisons if available.
-2. Taylor: prepare additional synthetic profiles, keeping product review and missing-input flags visible.
-3. Rechelle: validate the price construction and payment boundaries; obtain benefit-design information and implement qualifying-spending accumulation; review and enable more medications.
-4. Meagan: use the returned cost components and status/warnings as summary inputs. Do not present unavailable estimates as complete.
+## References
 
-## Primary references checked November 14, 2026
-
-- CMS final 2026 benefit instructions: https://www.cms.gov/newsroom/fact-sheets/final-cy-2026-part-d-redesign-program-instructions
-- Full final 2026 instructions (HHS copy): https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/final_calendar_year_2026_part_d_redesign_program_instructions_g.pdf
-- CMS final 2025 instructions (continuing supplemental-benefit treatment): https://www.cms.gov/files/document/final-cy-2025-part-d-redesign-program-instructions.pdf
-- CMS 2026 quarterly-file methodology: https://data.cms.gov/sites/default/files/2025-10/cf6b8476-ca42-48c6-9fc4-281b08c6ea87/Methodology-SPUF-2026.pdf
+- CMS final 2026 Part D redesign instructions: https://www.cms.gov/newsroom/fact-sheets/final-cy-2026-part-d-redesign-program-instructions
+- Full 2026 instructions (HHS copy): https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/final_calendar_year_2026_part_d_redesign_program_instructions_g.pdf
+- CMS final 2025 instructions (how supplemental benefits count): https://www.cms.gov/files/document/final-cy-2025-part-d-redesign-program-instructions.pdf
+- CMS 2026 quarterly file methodology: https://data.cms.gov/sites/default/files/2025-10/cf6b8476-ca42-48c6-9fc4-281b08c6ea87/Methodology-SPUF-2026.pdf
 - CMS record layout: https://data.cms.gov/sites/default/files/2025-10/83da019f-fa24-483e-87de-cc089780a6a5/SPUFRecordLayout-2026.pdf
-- Frozen download provenance: `evidence/download_manifest.json`.
-
-## Supply-length update
-
-All three fill lengths are supported when the selected plan/product has matching price and payment records. Supply-specific prices and fees are used. A profile may mix fill lengths; claims are processed in chronological order against one shared deductible. Quantity is always supplied explicitly. Unmatched longer-fill combinations remain unavailable; no 30-day extrapolation is used. The example notebook demonstrates all three lengths.
-
-
-## November 15: expanded development checks
-
-The batch entry point `compare_profiles` accepts a dictionary of named intake
-profiles and preserves both successful and rejected profiles. The reproducible
-scenario builder is `scripts/development_profiles.py`. Its eight cases cover
-30-, 60-, and 90-day fills; mixed 30/90-day fills; one medication; no medications;
-incorrect strength needing clarification; and an Extra Help response outside scope.
-These are engineering variations of the connected example, not new clinically
-representative personas or held-out evaluation cases.
-
-Each comparison now includes `coverage_summary`: plans considered, estimated,
-unavailable, and whether the comparison is complete. Each unavailable plan has
-`issue_codes` plus the full reason. Available plans include `fill_count`,
-`average_monthly_total`, and `peak_monthly_total`. The average is annual total
-divided by 12, rounded to cents; the peak comes from the actual modeled monthly
-ledger. Neither is a user budget check. Missing totals remain null.
-
-Malformed top-level profiles and invalid medication identifier types return
-input errors. Internal checks now include batch isolation, mixed schedules,
-completeness reporting and monthly summaries. The notebook writes the current
-test count to `evidence/cost_engine_checks.json`.
-
-Still unresolved: additional medication and dispensing-fee classification review,
-higher-spending annual coverage rules, independent validation of price assumptions,
-and unavailable supply-specific payment rules. This expansion does not remove
-those limits or establish agreement with Medicare Plan Finder.
-
-## Selected-profile connection — November 28, 2026
-
-Medication eligibility now uses structured drug-reference checks rather than a two-product list. Conventional oral tablets require a verified medication identifier/product pair, cached RxTerms description, complete pricing and payment rules, and an unambiguous dispensing fee. A brand name alone does not establish the CMS dispensing-fee category. If brand and generic fees differ and no reviewed classification exists, the estimate is unavailable. Special negotiated-drug rules, insulin, vaccines, mail order, subsidies and higher-spending cases remain outside the implemented calculation scope. This is broader prototype support, not independent validation.
-
-The original profiles are preserved in `evidence/selected_profiles/`. Both contained pharmacy identifiers inconsistent with their written addresses. Working copies preserve the intended street locations and use identifiers verified against the official National Plan and Provider Enumeration System and the loaded CMS pharmacy network:
-
-- Profile 008: 555 Michigan St NE Ste 100, Grand Rapids; pharmacy number `101649723263` (National Provider Identifier `1649723263`). The original identifier pointed to a different Walgreens location. The current registry name is Walgreens Specialty Pharmacy #16475.
-- Profile 026: Auburn Hills Pharmacy, 3089 E Walton Blvd; pharmacy number `101639576135` (National Provider Identifier `1639576135`). The original identifier pointed to Costco.
-
-Registry labels reflect the retrieval date; network participation is checked against the frozen CMS snapshot. The engine rejects conflicting pharmacy details instead of silently correcting them. The verified directory can extend beyond the original 20 locations. These corrected profiles are development examples, not untouched evaluation cases.
-
-**Results:** Profile 008 produces estimates for 8 of 12 plans. Two lack a unique matching product price and two have unresolved dispensing-fee classification. Profile 026 produces no complete estimates: six plans lack a unique Farxiga price match and six require unimplemented selected-drug pricing rules. Missing estimates remain null with reasons; they are never zero-dollar estimates. No medication was substituted or dropped to obtain a result.
-
-Saved originals, connected inputs, complete responses, correction audit and summary are in `evidence/selected_profiles/`. Official lookup responses and retrieval URLs are in `data/reference/weekend/`; verified locations are in `data/reference/pharmacy_verified.json`. Run `python scripts/connect_selected_profiles.py` from this folder to reproduce the connection and results using cached references.
-
-**Next work:** independently check price construction and deductible-crossing calculations; resolve dispensing-fee classifications and selected-drug rules; validate higher-spending calculations before enabling them. New medication references can be prepared with `medication_details(rxcui, allow_network=True)` from `intake_data`; calculations use cached references and still apply all eligibility checks. More cached references alone do not prove calculation accuracy.

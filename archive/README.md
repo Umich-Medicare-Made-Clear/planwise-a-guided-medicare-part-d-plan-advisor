@@ -1,5 +1,11 @@
 # Planwise
 
+## December 6 backend validation
+
+[Executed review](PlanWise_Dec05_Backend_Validation.ipynb) · [Final technical handoff](DEC06_BACKEND_HANDOFF.md)
+
+All 30 pharmacies are connected; 69 internal tests pass. Six real NDC variants verified with NLM also pass complete engine comparisons. Prices remain CMS-based estimates. The scope review classifies 25 profiles as expected exclusions, two as source catalog gaps and three as completed comparisons. Eight estimates are available; all 28 unavailable plan results were traced to source records or explicit rule exclusions. Download the [prepared runtime](PlanWise_Dec05_Runtime.zip?raw=true) for the full backend source, tests, documentation, database and saved references. Extract it and follow `planwise_data/README.md`. External benchmarking and live application validation are not claimed.
+
 ## CMS data review and connected intake
 
 - [CMS Data Integration Review](CMS_Data_Integration_Review.ipynb): source documentation, schemas, quality checks, Michigan plan coverage, and example joins.
