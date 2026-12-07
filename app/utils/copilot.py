@@ -4,8 +4,7 @@ Same idea as the report: our code gives the model the facts (which page they're 
 told us, their results, any drug they mention), and the model only explains them in plain words.
 It doesn't pick plans or work out costs. Dollar amounts in its answers are checked against the facts.
 
-No LangChain. It's one chat with the context built in code, nothing to chain, and the 9b model
-isn't reliable at calling tools. llm_api already switches between Ollama and Gemini.
+llm_api switches between Ollama and Gemini.
 """
 import re
 
