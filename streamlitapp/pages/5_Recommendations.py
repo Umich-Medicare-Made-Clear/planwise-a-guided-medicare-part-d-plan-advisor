@@ -1,23 +1,11 @@
 
 import streamlit as st
+
 from utils.intake_data import collect_intake_data
-from utils.cost_engine_adapter import build_backend_profile
-
-# Backend scripts directory must be added to sys.path
-# before importing medication_mapping.
-import sys
-from pathlib import Path
-
-BACKEND_SCRIPTS = (
-    Path(__file__).resolve().parents[1]
-    / "planwise_data"
-    / "scripts"
+from utils.cost_engine_adapter import (
+    build_backend_profile,
+    compare_mapped_profile,
 )
-
-if str(BACKEND_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(BACKEND_SCRIPTS))
-
-from medication_mapping import compare_mapped_profile
 
 
 st.title("Your PlanWise recommendations")
