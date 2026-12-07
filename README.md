@@ -49,7 +49,7 @@ Other settings: `OLLAMA_MODEL` or `GEMINI_MODEL` to change the model, `PLANWISE_
 | `app/` | The Streamlit app. See its [README](app/README.md). |
 | `planwise_data/` | CMS data pipeline, cost engine, tests and docs. See its [README](planwise_data/README.md). |
 | `planwise_data/data/` | The database. Not in git, `run.py` downloads it. |
-| `notebooks/` | `data_overview.ipynb` shows every table in the database |
+| `notebooks/` | `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `data_overview.ipynb` shows every table in the database |
 | `test_data/` | 30 synthetic intake profiles |
 | `archive/` | The repo before we reorganized it. [REORGANIZATION_MAP.md](REORGANIZATION_MAP.md) shows where everything moved. |
 
