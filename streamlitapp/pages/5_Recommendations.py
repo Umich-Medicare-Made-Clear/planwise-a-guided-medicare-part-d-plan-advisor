@@ -1,7 +1,14 @@
-
-import streamlit as st
-
 from utils.intake_data import collect_intake_data
+from utils.backend_setup import ensure_backend_data
+
+# Make sure runtime files exist before calling the backend.
+try:
+    ensure_backend_data()
+except Exception as exc:
+    st.error("PlanWise backend data could not be loaded.")
+    st.exception(exc)
+    st.stop()
+
 from utils.cost_engine_adapter import (
     build_backend_profile,
     compare_mapped_profile,
