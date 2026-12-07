@@ -33,18 +33,38 @@ def friendly_name(med):
     name = re.sub(r"\s*\(.*\)$", "", med["name"])
     if name.isupper():
         name = name.title()
-    return f"{name} {med['dosage']}"
+    return f"{name} {med.get('dosage', '')}".strip()
+
+
+def listed(state):
+    """The drugs they picked from our list. Drugs they typed in because they weren't in the list
+    (unlisted) aren't on any of the 12 plans, so the engine can't price them."""
+    return [m for m in state.get("medications", []) if not m.get("unlisted")]
+
+
+def unlisted_drugs(state):
+    """Names of the drugs they typed in that aren't on any of the 12 plans' drug lists."""
+    if state.get("no_medications"):
+        return []
+    return [friendly_name(m) for m in state.get("medications", []) if m.get("unlisted")]
+
+
+def med_summary(m):
+    """One line for a drug, for the results page, the pdf and the helper."""
+    if m.get("unlisted"):
+        return f"{friendly_name(m)} (not on any of the 12 plans' drug lists)"
+    return f"{friendly_name(m)}, {m['quantity']} {m.get('quantity_unit', '')} every {m['days_supply']}"
 
 
 def drug_names(state):
     """The engine's drug names -> the names the person picked."""
-    return {m["full_name"]: friendly_name(m) for m in state.get("medications", [])}
+    return {m["full_name"]: friendly_name(m) for m in listed(state)}
 
 
 def build_profile(state):
     meds = []
     if not state.get("no_medications"):
-        for m in state.get("medications", []):
+        for m in listed(state):
             meds.append({
                 "medication_name": m["full_name"],
                 "rxcui": m["rxcui"],

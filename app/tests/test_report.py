@@ -37,6 +37,15 @@ class Draft(unittest.TestCase):
         self.assertIn("Plan 1", filled)
         self.assertIn("don't cover drug y", filled.replace("doesn't", "don't"))
 
+    def test_drug_not_in_our_list(self):
+        # a drug they typed in: the best match says it's not covered by any plan, and there's a question about it
+        draft, values = report.build(ranking(), {}, (), ["Mystery 5 mg"])
+        self.assertEqual(report.check(draft, draft, values), [])
+        parts = report.sections(report.fill(draft, values))
+        self.assertIn("covers all your drugs except Mystery 5 mg", parts["Your best match"])
+        self.assertIn("None of the 12 plans have Mystery 5 mg", parts["Your best match"])
+        self.assertIn("drug like Mystery 5 mg", parts["Questions to ask before you enroll"])
+
 
 class Checks(unittest.TestCase):
     def setUp(self):

@@ -39,16 +39,36 @@ else:
     with entry_col:
         st.subheader("Add a medication")
 
-        # searchable dropdown like the pharmacy one. typing filters the list, brand names included
-        picked = st.selectbox(
-            "Search for a medication",
-            all_drugs(),
-            index=None,
-            format_func=drug_label,
-            placeholder="Type a drug name, like Lisinopril or Lipitor",
-            help="Only drugs covered by at least one of the 12 plans are listed.",
-            key="drug_selectbox",
-        )
+        st.caption("This list only has drugs that at least one of the 12 plans covers. If you can't find yours, "
+                   "the plans probably don't cover it. You can still add it: check \"My drug isn't in the list\".")
+
+        # drugs not on any plan's drug list. we can't price them, but they show up in the results
+        not_listed = st.checkbox("My drug isn't in the list", key="drug_not_listed")
+        if not_listed:
+            picked = None
+            unlisted_name = st.text_input("Drug name", placeholder="As it's written on your pill bottle", key="unlisted_name")
+            unlisted_strength = st.text_input("Strength (optional)", placeholder="For example, 10 mg", key="unlisted_strength")
+            st.caption("None of the 12 plans have this drug on their drug list, so we can't estimate what it would cost. "
+                       "We'll list it in your results so you can ask about it.")
+            if st.button("Add this drug", type="primary", use_container_width=True):
+                if not unlisted_name.strip():
+                    st.error("Please type the drug's name.")
+                else:
+                    st.session_state.medications.append(
+                        {"name": unlisted_name.strip(), "dosage": unlisted_strength.strip(), "unlisted": True})
+                    for key in ("drug_not_listed", "unlisted_name", "unlisted_strength"):
+                        st.session_state.pop(key, None)
+                    st.rerun()
+        else:
+            # searchable dropdown like the pharmacy one. typing filters the list, brand names included
+            picked = st.selectbox(
+                "Search for a medication",
+                all_drugs(),
+                index=None,
+                format_func=drug_label,
+                placeholder="Type a drug name, like Lisinopril or Lipitor",
+                key="drug_selectbox",
+            )
         selected_drug = picked["display_name"] if picked else None
         selected_strength_obj = None
 
@@ -166,6 +186,12 @@ else:
                         if st.button("Remove", key=f"remove_{i}"):
                             st.session_state.medications.pop(i)
                             st.rerun()
+
+                    if med.get("unlisted"):
+                        if med.get("dosage"):
+                            st.caption(med["dosage"])
+                        st.caption("⚠️ Not on any of the 12 plans' drug lists. It'll be in your results, but we can't estimate its cost.")
+                        continue
 
                     quantity_display = (
                         f"{med['quantity']} {med['quantity_unit']}"

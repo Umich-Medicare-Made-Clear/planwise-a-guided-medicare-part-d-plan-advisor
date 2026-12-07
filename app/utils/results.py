@@ -213,14 +213,23 @@ def month_note(plan):
     return "Why some months cost more: " + "; ".join(notes) + "."
 
 
-def notes(ranking, names, not_included):
+def notes(ranking, names, not_included, unlisted=()):
     """Notes for under the best match card. Extra Help and no drugs are already in the card's text,
-    so only the drugs we couldn't include."""
+    so only the drugs we couldn't include: ones that aren't pills, and ones they typed in because
+    they weren't in our list (unlisted), which none of the 12 plans cover."""
+    out = []
+    if unlisted:
+        one = len(unlisted) == 1
+        out.append(f"{', '.join(unlisted)} {'isn' if one else 'aren'}'t on any of the 12 plans' drug lists, so none of them cover "
+                   f"{'it' if one else 'them'} and {'it isn' if one else 'they aren'}'t in these estimates. You'd likely pay full price "
+                   f"for {'it' if one else 'them'} on any of these plans. "
+                   + ("When we say a plan covers all your drugs, we mean the other drugs you added. " if ranking["has_drugs"] else "")
+                   + "Ask your doctor if a drug that's covered would work for you.")
     left_out = [names.get(n, n) for n in not_included]
     if left_out:
-        return [f"We couldn't include {', '.join(left_out)} in the estimates (we can only price pills for now). "
-                "Ask each plan what it would cost."]
-    return []
+        out.append(f"We couldn't include {', '.join(left_out)} in the estimates (we can only price pills for now). "
+                   "Ask each plan what it would cost.")
+    return out
 
 
 # the data is 2026. anyone enrolling during open enrollment is picking next year's plans

@@ -5,7 +5,7 @@ import altair as alt
 import streamlit as st
 
 from utils import llm_api, report, results
-from utils.estimate import EXTRA_HELP, drug_names, estimate, friendly_name, pharmacy_savings
+from utils.estimate import EXTRA_HELP, drug_names, estimate, med_summary, pharmacy_savings, unlisted_drugs
 from utils.intake_data import collect_intake_data
 from utils.pdf_report import make_pdf
 from utils.ranking import add_savings, rank_plans
@@ -116,21 +116,23 @@ if result.get("errors"):
 extra_help = EXTRA_HELP.get(st.session_state.get("assistance")) == "Yes"
 names = drug_names(st.session_state)
 not_included = result.get("not_included", [])
+unlisted = unlisted_drugs(st.session_state)  # typed in, not on any plan's drug list
 ranking = rank_plans(result, priority=st.session_state.get("plan_priority", "cost"), extra_help=extra_help, names=names)
 with st.spinner("Checking pharmacies near you..."):
     add_savings(ranking, pharmacy_savings(st.session_state))
 st.session_state.ranking = ranking
+st.session_state.not_included = not_included  # for the helper
 
 # plain-language report. code writes it (utils/report.py) and the llm rewrites it to read easier.
 # it's made once per set of answers and kept in the session
-key = (report.build(ranking, names, not_included)[0], llm_api.provider(), llm_api.model())
+key = (report.build(ranking, names, not_included, unlisted)[0], llm_api.provider(), llm_api.model())
 saved = st.session_state.get("report")
 if not saved or saved["key"] != key:
     try:
         with st.spinner("Writing your summary. This can take up to a minute..."):
-            saved = report.write(ranking, names, not_included)
+            saved = report.write(ranking, names, not_included, unlisted=unlisted)
     except llm_api.LLMUnavailable as error:
-        draft, values = report.build(ranking, names, not_included)
+        draft, values = report.build(ranking, names, not_included, unlisted)
         saved = {"text": report.fill(draft, values), "source": "draft", "problems": [], "draft": draft, "error": str(error)}
     saved["key"] = key
     st.session_state.report = saved
@@ -146,7 +148,7 @@ meds = st.session_state.get("medications", [])
 answers = [
     ("ZIP code", st.session_state.get("zip_code", ""), "pages/1_About_You.py"),
     ("Help with costs", st.session_state.get("assistance", "") + (" (Extra Help)" if extra_help else ""), "pages/1_About_You.py"),
-    ("Medications", "; ".join(f"{friendly_name(m)}, {m['quantity']} {m['quantity_unit']} every {m['days_supply']}" for m in meds)
+    ("Medications", "; ".join(med_summary(m) for m in meds)
      or "None", "pages/2_Medications.py"),
     ("Pharmacy", st.session_state.get("pharmacy", ""), "pages/3_Pharmacy.py"),
     ("What matters most", st.session_state.get("plan_priority", "Lowest cost for the year"), "pages/4_Plan_Preferences.py"),
@@ -165,7 +167,7 @@ with st.expander("What you told us (check or change your answers)"):
 top = results.top_plans(ranking)
 best = top[0]
 best_card(best, ranking, sections.get("Your best match"), reworded, current)
-for note in results.notes(ranking, names, not_included):
+for note in results.notes(ranking, names, not_included, unlisted):
     st.info(md(note), icon="ℹ️")
 
 # 2. how it compares
@@ -207,7 +209,7 @@ st.markdown("\n".join(f"- {line}" for line in results.ENROLL))
 st.warning(results.DATA_YEAR_NOTE, icon="📅")
 st.caption("PlanWise is an educational comparison tool and does not enroll you in a plan.")
 
-pdf = make_pdf(ranking, sections, [(label, value) for label, value, _ in answers], names, not_included, reworded, current)
+pdf = make_pdf(ranking, sections, [(label, value) for label, value, _ in answers], names, not_included, reworded, current, unlisted)
 st.download_button("Download this report (PDF)", data=pdf,
                    file_name="planwise_report.pdf", mime="application/pdf", type="primary", icon=":material/download:")
 

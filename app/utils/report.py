@@ -110,13 +110,19 @@ def step_flags(p, names):
     return seen
 
 
-def best_match(d, ranking, best, names):
+def best_match(d, ranking, best, names, unlisted=()):
     f = best["facts"]
     codes = {r["code"]: r for r in best["reasons"]}
     extra_help, has_drugs = ranking["extra_help"], ranking["has_drugs"]
     out = []
+    # drugs they typed in that aren't on any plan's drug list. no plan covers them, so they're not in the estimates
+    off_list = (f"None of the 12 plans have {d.drug_list(unlisted)} on their drug list, so "
+                f"{plural(len(unlisted), 'it isn', 'they aren')}'t in these estimates.") if unlisted else ""
     if not has_drugs:
-        out.append("You didn't add any medications, so we compared plans by their monthly premium only.")
+        if unlisted:
+            out.append(off_list + " We compared plans by their monthly premium only.")
+        else:
+            out.append("You didn't add any medications, so we compared plans by their monthly premium only.")
         if extra_help:
             out.append(f"{d.name(best)} has the lowest premium with Extra Help, {d.plan(best, 'eh_premium', monthly(f['extra_help_monthly_premium']))} a month.")
         else:
@@ -125,7 +131,9 @@ def best_match(d, ranking, best, names):
         out.append("We couldn't estimate your costs on any of the plans. The table below has their premiums.")
         return out
     else:
-        if best["group"] == 1:
+        if best["group"] == 1 and unlisted:
+            out.append(f"{d.name(best)} covers all your drugs except {d.drug_list(unlisted)}. " + off_list)
+        elif best["group"] == 1:
             out.append(f"{d.name(best)} covers all your drugs.")
         elif f["pharmacy_status"] == "out_of_network":
             out.append(f"None of the plans cover all your drugs at your pharmacy. {d.name(best)} comes closest, but it doesn't take your pharmacy, "
@@ -134,6 +142,8 @@ def best_match(d, ranking, best, names):
             out.append(f"None of the plans cover all your drugs. {d.name(best)} comes closest. It doesn't cover {d.drug_list(f['drugs_not_covered'])}, "
                        f"so you'd pay full price for {plural(len(f['drugs_not_covered']), 'it', 'them')}, about "
                        f"{d.plan(best, 'uncovered', yearly(f['not_covered_cost']))} a year. That doesn't count toward the {d.code('rule.cap', '$2,100')} yearly limit.")
+        if unlisted and best["group"] != 1:
+            out.append(off_list)
 
         if extra_help:
             out.append(f"You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be "
@@ -244,10 +254,12 @@ def other_plans(d, ranking, best, shown):
     return out
 
 
-def questions(d, ranking, best, names, not_included):
+def questions(d, ranking, best, names, not_included, unlisted=()):
     asks = []
     for code, drug in step_flags(best, names):
         asks.append(STEP_QUESTION[code].format(drug=d.drug(drug)))
+    for name in unlisted:
+        asks.append(f"Is there a drug like {d.drug(name)} on this plan's drug list that I could ask my doctor about?")
     for name in not_included:
         asks.append(f"What would {d.drug(names.get(name, name))} cost on this plan?")
     if ranking["extra_help"] and ranking["has_drugs"]:
@@ -262,16 +274,16 @@ def questions(d, ranking, best, names, not_included):
     return asks[:4]
 
 
-def build(ranking, names=None, not_included=()):
+def build(ranking, names=None, not_included=(), unlisted=()):
     """The report written by code, with codes in place of the numbers. Returns (draft, values)."""
     names = names or {}
     best, *shown = top_plans(ranking)
     d = Draft()
     d.code("rule.cap", "$2,100")  # used in the definitions, so it's always allowed
     parts = [
-        "### " + HEADINGS[0], " ".join(best_match(d, ranking, best, names)),
+        "### " + HEADINGS[0], " ".join(best_match(d, ranking, best, names, unlisted)),
         "### " + HEADINGS[1], " ".join(other_plans(d, ranking, best, shown)),
-        "### " + HEADINGS[2], "\n".join("- " + q for q in questions(d, ranking, best, names, not_included)),
+        "### " + HEADINGS[2], "\n".join("- " + q for q in questions(d, ranking, best, names, not_included, unlisted)),
     ]
     return "\n\n".join(parts), d.values
 
@@ -388,13 +400,13 @@ def check(text, draft, values):
     return problems
 
 
-def write(ranking, names=None, not_included=(), complete=None):
+def write(ranking, names=None, not_included=(), complete=None, unlisted=()):
     """Returns {"text", "source", "problems", "draft"}. source is "llm", "llm_retry" or "draft".
 
     complete(system, user) -> str, defaults to the provider in llm_api. Raises llm_api.LLMUnavailable
     if there isn't one, the page then shows the draft."""
     complete = complete or llm_api.complete
-    draft, values = build(ranking, names, not_included)
+    draft, values = build(ranking, names, not_included, unlisted)
     ask = f"Draft:\n\n{draft}"
     history = []
     for source in ("llm", "llm_retry"):

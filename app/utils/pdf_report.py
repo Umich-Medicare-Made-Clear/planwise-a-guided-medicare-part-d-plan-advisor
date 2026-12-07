@@ -138,7 +138,7 @@ class Report(FPDF):
         self.ln(3)
 
 
-def make_pdf(ranking, sections, answers, names, not_included, reworded, current=None):
+def make_pdf(ranking, sections, answers, names, not_included, reworded, current=None, unlisted=()):
     """sections is report.sections() of the plain-language report. answers is [(label, value)] of what
     the person told us. Returns the pdf as bytes."""
     pdf = Report(format="letter")
@@ -164,7 +164,7 @@ def make_pdf(ranking, sections, answers, names, not_included, reworded, current=
     if results.versus_current(ranking, current):
         pdf.text(results.versus_current(ranking, current))
     pdf.text(sections.get("Your best match", ""))
-    for note in results.notes(ranking, names, not_included):
+    for note in results.notes(ranking, names, not_included, unlisted):
         pdf.text("Note: " + note, SMALL)
 
     rows, title = results.compare_rows(ranking, current)

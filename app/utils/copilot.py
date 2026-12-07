@@ -12,7 +12,8 @@ import streamlit as st
 
 from utils import llm_api, report, results
 from utils.drug_search import all_drugs
-from utils.estimate import EXTRA_HELP, friendly_name
+from utils.estimate import EXTRA_HELP, friendly_name, listed, med_summary, unlisted_drugs
+from utils.ranking import BAND, PRIORITIES, TIE
 
 # what each page is for and questions people might have there. keys are the page titles in app.py
 PAGES = {
@@ -30,6 +31,42 @@ PAGES = {
                              ["Why is this plan my best match?", "What is a deductible?", "What should I do next?"]),
 }
 
+# what's on each page and how it works, so the helper can answer about what they're looking at
+PAGE_INFO = {
+    "A little about you": [
+        "The ZIP code has to be in Michigan. It's used to sort pharmacies closest first.",
+        "Help with costs: Medicaid, SSI, the Medicare Savings Program and Extra Help all count as Extra Help, since people with "
+        "the first three get Extra Help automatically. \"I don't receive any of these\" means no Extra Help.",
+        "Have you had a Medicare drug plan before: if not, we don't ask for their current plan later.",
+    ],
+    "Your medications": [
+        "The search list only has drugs that at least one of the 12 plans covers, about 2,000 names. Typing a brand name, "
+        "like Lipitor, finds the generic.",
+        "If their drug isn't in the list, none of the 12 plans cover it. They can check \"My drug isn't in the list\", type the "
+        "name (and strength if they want) and press \"Add this drug\". It shows in their results, but we can't estimate its cost.",
+        "After picking a drug they pick the strength (on the pill bottle label, like 10 mg), how often they take it, and how many "
+        "days each refill lasts (30, 60 or 90). The number of pills per refill is filled in from those, and they can change it. "
+        "It's on the label as QTY.",
+        "Inhalers, injections, liquids, eye drops and creams can be added but aren't in the cost estimates.",
+        "If they don't take any prescriptions, they check \"I don't currently take any prescription medications\".",
+    ],
+    "Pharmacy preferences": [
+        "The pharmacy list has Michigan pharmacies in at least one of the 12 plans' networks, closest to their ZIP first.",
+        "If their pharmacy isn't listed, it isn't in any of these plans' networks. Checking \"My pharmacy isn't listed\" shows "
+        "the closest pharmacies that work with all 12 plans, and we estimate costs there.",
+        "With \"I don't have a preferred pharmacy\" they pick one of the closest pharmacies that work with all 12 plans.",
+        "\"Would you consider a different pharmacy?\" If yes, the results say when a plan would cost at least $60 a year less "
+        "at one of the 5 closest pharmacies. It doesn't change the ranking.",
+    ],
+    "Plan preferences": [
+        f"What matters most: {', '.join(PRIORITIES)}. Lowest cost is the default. Another choice only reorders plans that "
+        f"cover all their drugs and cost within ${BAND} a year of the cheapest one, so nobody gets a plan that costs a lot more.",
+        f"Plans within ${TIE} a year of each other count as the same cost. Then fewer approval steps, then higher stars, come first.",
+        "Their current plan is optional, and only asked if they've had a drug plan before. It's on their plan member card. "
+        "The results then say how much more or less the other plans cost than theirs.",
+    ],
+}
+
 INSTRUCTIONS = """You are the PlanWise helper, a friendly guide next to a website that helps older adults in Michigan compare Medicare drug plans (Part D). Many users are new to insurance.
 
 How to answer:
@@ -44,6 +81,7 @@ How to answer:
 What PlanWise can and can't do:
 - It compares the 12 stand-alone Medicare drug plans in Michigan with 2026 data. Medicare Advantage plans aren't included.
 - It estimates costs for pills (tablets and capsules). Inhalers, injections, liquids and creams are listed but not priced.
+- The drug search only lists drugs that at least one of the 12 plans covers. A drug that isn't in the list isn't covered by any of them. It can still be added with "My drug isn't in the list", but it can't be priced.
 - With Extra Help it compares plans by premium. It can't estimate drug costs with Extra Help yet.
 - It doesn't enroll anyone. To enroll, use medicare.gov/plan-compare or call 1-800-MEDICARE.
 - {data_year}
@@ -92,14 +130,15 @@ def drug_lookup(question):
 
 def facts(state, page):
     out = [f"They're on the page: {page}. {PAGES.get(page, ('', []))[0]}"]
+    if page in PAGE_INFO:
+        out.append("What's on this page:\n" + "\n".join("- " + line for line in PAGE_INFO[page]))
     if state.get("zip_code"):
         out.append(f"ZIP code: {state['zip_code']}")
     if state.get("assistance"):
         out.append(f"Help with costs: {state['assistance']} (counts as Extra Help: {EXTRA_HELP.get(state['assistance'], 'No')})")
     meds = state.get("medications") or []
     if meds:
-        out.append("Medications they added: " + "; ".join(
-            f"{friendly_name(m)}, {m['quantity']} {m.get('quantity_unit', '')} every {m['days_supply']}" for m in meds))
+        out.append("Medications they added: " + "; ".join(med_summary(m) for m in meds))
     elif state.get("no_medications"):
         out.append("They said they don't take any prescriptions.")
     if state.get("pharmacy"):
@@ -111,14 +150,22 @@ def facts(state, page):
 
     ranking = state.get("ranking")
     if ranking and page == "Your recommendations":
-        names = {m["full_name"]: friendly_name(m) for m in meds}
-        draft, values = report.build(ranking, names)
+        names = {m["full_name"]: friendly_name(m) for m in listed(state)}
+        not_included, unlisted = state.get("not_included", []), unlisted_drugs(state)
+        draft, values = report.build(ranking, names, not_included, unlisted)
         out.append("Their results (from PlanWise's estimates):\n" + report.fill(draft, values).replace("### ", ""))
         rows, title = results.compare_rows(ranking)
         out.append(f"All plans in rank order ({title}):\n" + "\n".join(
             f"{r['rank']}. {r['plan']}: {r['label']}, {r['group']}, {r['stars']} stars" for r in rows))
         table = results.side_by_side(results.top_plans(ranking), ranking, names)
         out.append("Top plans side by side:\n" + "\n".join(f"{label}: {' | '.join(values)}" for label, values in table))
+        out.append("Why each top plan is where it is:\n" + "\n".join(
+            f"{p['rank']}. {p['plan_name']}: " + " ".join(r["text"] for r in p["reasons"]) for p in results.top_plans(ranking)))
+        notes = results.notes(ranking, names, not_included, unlisted)
+        if results.tie_note(ranking):
+            notes.append(results.tie_note(ranking))
+        if notes:
+            out.append("Notes on the page:\n" + "\n".join("- " + n for n in notes))
         out.append("How PlanWise ranked them:\n" + "\n".join("- " + m for m in ranking["method"]))
         versus = results.versus_current(ranking, state.get("current_plan"))
         if versus:
@@ -129,6 +176,11 @@ def facts(state, page):
 def system_prompt(state, page, question):
     text = facts(state, page)
     lookup = drug_lookup(question)
+    for m in state.get("medications") or []:
+        word = m["name"].split()[0].lower()
+        if m.get("unlisted") and len(word) >= 4 and word in question.lower():
+            lookup.append(f"{friendly_name(m)} is a drug they typed in because it wasn't in our list. It isn't on any of "
+                          "the 12 plans' drug lists, so none of them cover it and PlanWise can't estimate its cost.")
     if lookup:
         text += "\n\nDrugs mentioned in their question:\n" + "\n".join(lookup)
     glossary = "\n".join(f"- {term}: {meaning}" for term, meaning in results.GLOSSARY.items())

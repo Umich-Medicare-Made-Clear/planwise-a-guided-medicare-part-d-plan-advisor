@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils import report, results  # noqa: E402
+from utils.estimate import build_profile, drug_names, med_summary, unlisted_drugs  # noqa: E402
 from utils.pdf_report import make_pdf  # noqa: E402
 from utils.ranking import rank_plans  # noqa: E402
 from test_ranking import info, plan  # noqa: E402
@@ -68,6 +69,24 @@ class Results(unittest.TestCase):
             pdf = make_pdf(r, report.sections(report.fill(draft, values)), [("ZIP code", "48104"), ("Medications", "Drug X — 10 mg ★")],
                            {}, [], reworded=False)
             self.assertTrue(pdf.startswith(b"%PDF"))
+        r = ranking()
+        pdf = make_pdf(r, {}, [("Medications", "Mystery 5 mg (not on any of the 12 plans' drug lists)")], {}, [],
+                       reworded=False, unlisted=["Mystery 5 mg"])
+        self.assertTrue(pdf.startswith(b"%PDF"))
+
+    def test_drug_not_in_our_list(self):
+        # typed in because it wasn't in the search list. it's in the notes, not in the cost engine's profile
+        state = {"medications": [
+            {"name": "LISINOPRIL (Oral Pill)", "dosage": "10 mg", "quantity": 30, "quantity_unit": "pills", "days_supply": "30 days",
+             "rxcui": "314076", "ndc": "00000000000", "full_name": "lisinopril 10 MG Oral Tablet", "form": "Oral Tablet"},
+            {"name": "Mystery", "dosage": "5 mg", "unlisted": True}]}
+        self.assertEqual(unlisted_drugs(state), ["Mystery 5 mg"])
+        self.assertEqual([m["rxcui"] for m in build_profile(state)["tier1"]["medications"]], ["314076"])
+        self.assertEqual(list(drug_names(state)), ["lisinopril 10 MG Oral Tablet"])
+        self.assertIn("not on any of the 12 plans", med_summary(state["medications"][1]))
+        notes = results.notes(ranking(), {}, [], ["Mystery 5 mg"])
+        self.assertIn("Mystery 5 mg isn't on any of the 12 plans' drug lists", notes[0])
+        self.assertEqual(results.notes(ranking(), {}, []), [])
 
 
 if __name__ == "__main__":
