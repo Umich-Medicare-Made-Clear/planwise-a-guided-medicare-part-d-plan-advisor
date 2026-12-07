@@ -76,28 +76,25 @@ def _build_backend_medication(medication, year_round_confirmed):
     # Retrieve authoritative structured medication metadata.
     #info = medication_details(rxcui)
     # Diagnostic: inspect the backend's escitalopram catalog records #############################
-    catalog_matches = records(
+    diagnostic = records(
         """
-        SELECT rxcui, name, tty
-        FROM clean.drug_catalog
-        WHERE LOWER(name) LIKE '%escitalopram%'
-        ORDER BY name
+        SELECT
+            f.rxcui,
+            f.ndc,
+            d.name,
+            d.tty
+        FROM clean.formulary f
+        LEFT JOIN clean.drug_catalog d
+            ON f.rxcui = d.rxcui
+        WHERE f.rxcui IN ('351250', '352273')
+           OR f.ndc = '00456202001'
+        ORDER BY f.rxcui, f.ndc
         """
     )
     
-    selected_exists = any(
-        str(row["rxcui"]) == rxcui
-        for row in catalog_matches
+    raise ValueError(
+        f"Medication mapping diagnostic: {diagnostic[:50]}"
     )
-    
-    if not selected_exists:
-        raise ValueError(
-            f"Selected RxCUI: {rxcui}. "
-            f"Available escitalopram records in backend: "
-            f"{catalog_matches[:30]}"
-        )
-    
-    info = medication_details(rxcui)
 ##########  end diagnostic  ###########################
 
     # Your current medications page stores the selected strength
