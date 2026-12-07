@@ -9,7 +9,6 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 ├── app/                         Streamlit UI (the "Plan Finder" replica + future LLM report)
 ├── planwise_data/               CMS data pipeline + cost engine (unpacked latest handoff ZIP)
 ├── notebooks/                   data_overview.ipynb, every table in the database
-├── docs/handoffs/               Teammate handoff notes, renamed by date
 ├── test_data/                   Synthetic intake profiles
 ├── archive/                     Exact snapshot of the repo before reorganizing (untouched)
 ├── requirements.txt             App dependencies (stays at root: the devcontainer installs from here)
@@ -66,3 +65,5 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 - scripts nothing ran anymore: `build_cost_notebook.py`, `build_review_notebook.py`, `integrate_taylor_notebook.py`, `prepare_cost_handoff.py`, `pharmacy_directory.py`
 - old outputs in `planwise_data/evidence/` that nothing reads (old engine results and examples, the 20-pharmacy directory sample)
 - `app/utils/schemas.py` and `app/.streamlit/secrets.toml` (unused)
+
+**12/6:** removed `docs/handoffs/`. The four notes were renamed copies of `COST_ENGINE_HANDOFF.md`, `COST_ENGINE_INTEGRATION_GUIDE.md`, `NOV28_COST_ENGINE_HANDOFF.md` and the old root `README.md`, which are all in `archive/` under their original names.

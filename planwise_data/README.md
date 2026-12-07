@@ -1,6 +1,6 @@
 # planwise_data
 
-The CMS data pipeline, the cost engine and their tests. Rechelle built most of it (Nov 7 to Dec 6). Her handoff notes are in `docs/handoffs/` at the repo root, and her original files, notebooks and handoff zips are in `archive/`. What we changed since is in the root `CHANGES.md`.
+The CMS data pipeline, the cost engine and their tests. Rechelle built most of it (Nov 7 to Dec 6). Her handoff notes, original files, notebooks and handoff zips are in `archive/` at the repo root. What we changed since is in the root `CHANGES.md`.
 
 ## Getting the data
 
