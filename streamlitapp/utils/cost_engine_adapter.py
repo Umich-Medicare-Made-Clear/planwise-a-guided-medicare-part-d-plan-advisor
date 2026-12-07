@@ -31,7 +31,7 @@ if str(BACKEND_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(BACKEND_SCRIPTS))
 
 # These are backend modules, not Streamlit utility modules.
-from intake_data import medication_details, normalize_pharmacy
+from intake_data import medication_details, normalize_pharmacy, records
 from medication_mapping import compare_mapped_profile
 
 
@@ -75,15 +75,30 @@ def _build_backend_medication(medication, year_round_confirmed):
 
     # Retrieve authoritative structured medication metadata.
     #info = medication_details(rxcui)
-    try:
-        info = medication_details(rxcui)
-    except ValueError as exc:
-        medication_name = medication.get("name", "Unknown medication")
+    # Diagnostic: inspect the backend's escitalopram catalog records #############################
+    catalog_matches = records(
+        """
+        SELECT rxcui, name, tty
+        FROM clean.drug_catalog
+        WHERE LOWER(name) LIKE '%escitalopram%'
+        ORDER BY name
+        """
+    )
+    
+    selected_exists = any(
+        str(row["rxcui"]) == rxcui
+        for row in catalog_matches
+    )
+    
+    if not selected_exists:
         raise ValueError(
-            f"Medication: {medication_name} | "
-            f"Selected RxCUI: {rxcui} | "
-            f"Backend validation: {exc}"
-        ) from exc
+            f"Selected RxCUI: {rxcui}. "
+            f"Available escitalopram records in backend: "
+            f"{catalog_matches[:30]}"
+        )
+    
+    info = medication_details(rxcui)
+##########  end diagnostic  ###########################
 
     # Your current medications page stores the selected strength
     # in the 'dosage' field (for example, '20 MG').
