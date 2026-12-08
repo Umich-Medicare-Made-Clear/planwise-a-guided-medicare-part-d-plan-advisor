@@ -34,9 +34,22 @@ class Copilot(unittest.TestCase):
         self.assertIn("Mystery 5 mg (not on any of the 12 plans' drug lists)", copilot.facts(state, "Your medications"))
         results_facts = copilot.facts(state, "Your recommendations")
         self.assertIn("Mystery 5 mg isn't on any of the 12 plans' drug lists", results_facts)  # the note on the page
-        self.assertIn("Why each top plan is where it is", results_facts)
+        self.assertIn("Why we ranked each top plan where it is", results_facts)
         self.assertIn("none of them cover it", copilot.system_prompt(state, "Your recommendations", "why isn't mystery covered?"))
         self.assertNotIn("typed in", copilot.system_prompt(state, "Your recommendations", "what is a deductible?"))
+
+    def test_estimate_facts(self):
+        # says plainly which drugs are priced and whether other pharmacies were checked, so the helper doesn't guess
+        pill = {"name": "Pill", "dosage": "5 mg", "full_name": "pill 5 MG Oral Tablet", "quantity": 30, "days_supply": "30 days"}
+        puffer = {"name": "Puffer", "dosage": "100 mcg", "full_name": "puffer 100 MCG Inhaler", "quantity": 1, "days_supply": "30 days"}
+        state = {"ranking": ranking(), "medications": [pill, puffer], "not_included": ["puffer 100 MCG Inhaler"]}
+        text = copilot.facts(state, "Your recommendations")
+        self.assertIn("Drugs we priced: Pill 5 mg.", text)
+        self.assertIn("Drugs we couldn't price, so they aren't in the totals: Puffer 100 mcg (we can only price pills).", text)
+        self.assertIn("only estimated costs at their pharmacy", text)
+        self.assertIn("checked the 5 closest", copilot.facts({**state, "switch_pharmacy": "Yes"}, "Your recommendations"))
+        self.assertIn("doesn't check other pharmacies", copilot.facts({**state, "ranking": ranking(extra_help=True)}, "Your recommendations"))
+        self.assertIn("Download this report (PDF)", text)  # what's on the results page
 
     def test_unmatched_amounts(self):
         system = copilot.system_prompt({"ranking": ranking(), "medications": []}, "Your recommendations", "why?")

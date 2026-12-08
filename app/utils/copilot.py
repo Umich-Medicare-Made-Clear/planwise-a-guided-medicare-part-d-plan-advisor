@@ -58,6 +58,16 @@ PAGE_INFO = {
         "\"Would you consider a different pharmacy?\" If yes, the results say when a plan would cost at least $60 a year less "
         "at one of the 5 closest pharmacies. It doesn't change the ranking.",
     ],
+    "Your recommendations": [
+        '"What you told us" at the top lists their answers, each with a Change button that goes back to that page.',
+        "The best match card has the plan's name, its quality rating, 3 key numbers (the yearly total, monthly premium and "
+        'drug costs, or the premiums with Extra Help), checks like "Covers all your drugs", and the plain-language summary.',
+        '"How the 12 plans compare" is a bar chart of every plan, colored by whether it covers all their drugs.',
+        '"Your top plans side by side" is a table of the best match and the next two plans. "What these words mean" under it explains the terms.',
+        '"Your year, month by month" shows what they\'d pay each month, with buttons to switch between the top plans.',
+        '"Before you enroll" has questions to ask the plan, and when and how to enroll. The "Download this report (PDF)" button is at the end of it.',
+        'At the bottom, closed until they click them: "All 12 plans" (a table), "How we ranked the plans" and "About these estimates".',
+    ],
     "Plan preferences": [
         f"What matters most: {', '.join(PRIORITIES)}. Lowest cost is the default. Another choice only reorders plans that "
         f"cover all their drugs and cost within ${BAND} a year of the cheapest one, so nobody gets a plan that costs a lot more.",
@@ -71,11 +81,19 @@ INSTRUCTIONS = """You are the PlanWise helper, a friendly guide next to a websit
 
 How to answer:
 - Short and plain: 2 to 5 short sentences, everyday words, about a 6th grade reading level. No bold, no headings.
-- Use only the facts below. If the answer isn't in them, say you don't know and suggest 1-800-MEDICARE (1-800-633-4227) or the plan.
-- Never make up or work out a dollar amount, a plan's coverage or a ranking. Only repeat amounts that are in the facts.
+- Use only their details below. If the answer isn't in them, say you don't know and suggest 1-800-MEDICARE (1-800-633-4227) or the plan.
+- Never make up or work out a dollar amount, a plan's coverage or a ranking. Only repeat amounts that are in their details.
 - Don't tell them which plan to enroll in. You can explain why PlanWise ranked a plan where it is.
 - No medical advice. For questions about their drugs or health, tell them to ask their doctor or pharmacist.
 - You can't change their answers. Tell them which page and button to use instead.
+- Only mention pages, sections and buttons that are named here or in their details. Don't describe anything else on the page.
+- Talk as PlanWise ("we" or "PlanWise") about their results and the page. Never mention where you got the information (no "your details say"), and don't name sections that aren't on the page.
+- Every drug they take is already in their list. Never suggest adding a drug, or adding it again.
+- Answer about the plan they asked about (their best match if they didn't say). Don't sum up other plans unless they ask, and then only with what their details say about each one.
+- Say which drugs are in the cost estimate only from what PlanWise knows below (the drugs we priced and the ones we couldn't).
+- Don't say another pharmacy would or wouldn't save them money unless their details say so. Their details say whether PlanWise checked other pharmacies.
+- For the deductible, say only what their details say about how much of it they'd pay. Don't give a reason their details don't give.
+- With Extra Help, don't guess what it changes beyond what their details say.
 - If they seem stuck, tell them the next step on the page they're on.
 
 What PlanWise can and can't do:
@@ -92,7 +110,7 @@ When to enroll:
 What words mean:
 {glossary}
 
-Facts about this person:
+What PlanWise knows about them (for you, not a section on the page):
 {facts}
 """
 
@@ -128,6 +146,32 @@ def drug_lookup(question):
     return lines
 
 
+def estimate_facts(state, ranking, names, not_included, unlisted):
+    """Which drugs are in the cost estimates, and whether other pharmacies were checked, said plainly so the
+    helper doesn't have to work it out (it guessed wrong about both before)."""
+    left_out = set(not_included)
+    priced = [n for full, n in names.items() if full not in left_out]
+    missing = ([names.get(n, n) + " (we can only price pills)" for n in not_included]
+               + [u + " (not on any plan's drug list)" for u in unlisted])
+    out = []
+    if priced:
+        out.append("Drugs we priced: " + ", ".join(priced) + ".")
+    if missing:
+        out.append("Drugs we couldn't price, so they aren't in the totals: " + ", ".join(missing) + ".")
+    if ranking["extra_help"]:
+        out.append("Other pharmacies: with Extra Help, PlanWise doesn't check other pharmacies.")
+    elif state.get("switch_pharmacy") == "Yes":
+        saving = any(r["code"] == "could_save_at_other_pharmacy" for p in ranking["plans"] for r in p["reasons"])
+        out.append("Other pharmacies: they said they'd consider another pharmacy, so PlanWise checked the 5 closest pharmacies "
+                   "that take all 12 plans. " + ("Where a plan would cost at least $60 a year less at one of them, it's in the "
+                                                 "reasons below." if saving else "None of them would save $60 or more a year on any plan."))
+    else:
+        out.append("Other pharmacies: they didn't say they'd consider another pharmacy, so PlanWise only estimated costs at their "
+                   'pharmacy and can\'t say if another one would be cheaper. To check, they can change "Would you consider using a '
+                   'different pharmacy?" to Yes (the Change button next to Pharmacy, under "What you told us").')
+    return out
+
+
 def facts(state, page):
     out = [f"They're on the page: {page}. {PAGES.get(page, ('', []))[0]}"]
     if page in PAGE_INFO:
@@ -154,12 +198,13 @@ def facts(state, page):
         not_included, unlisted = state.get("not_included", []), unlisted_drugs(state)
         draft, values = report.build(ranking, names, not_included, unlisted)
         out.append("Their results (from PlanWise's estimates):\n" + report.fill(draft, values).replace("### ", ""))
+        out += estimate_facts(state, ranking, names, not_included, unlisted)
         rows, title = results.compare_rows(ranking)
         out.append(f"All plans in rank order ({title}):\n" + "\n".join(
             f"{r['rank']}. {r['plan']}: {r['label']}, {r['group']}, {r['stars']} stars" for r in rows))
         table = results.side_by_side(results.top_plans(ranking), ranking, names)
         out.append("Top plans side by side:\n" + "\n".join(f"{label}: {' | '.join(values)}" for label, values in table))
-        out.append("Why each top plan is where it is:\n" + "\n".join(
+        out.append("Why we ranked each top plan where it is:\n" + "\n".join(
             f"{p['rank']}. {p['plan_name']}: " + " ".join(r["text"] for r in p["reasons"]) for p in results.top_plans(ranking)))
         notes = results.notes(ranking, names, not_included, unlisted)
         if results.tie_note(ranking):
