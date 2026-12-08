@@ -68,25 +68,14 @@ def month_chart(rows):
 
 def best_card(best, ranking, text, reworded, current):
     f = best["facts"]
-    extra_help, has_drugs = ranking["extra_help"], ranking["has_drugs"]
+    has_drugs = ranking["has_drugs"]
     with st.container(border=True):
         st.caption("YOUR BEST MATCH" if best["group"] == 1 or not has_drugs else "CLOSEST MATCH, NO PLAN COVERS ALL YOUR DRUGS")
         st.subheader(best["plan_name"])
         st.markdown(f"Quality rating {results.stars(f['star_rating'])}", help=G["Stars"])
 
-        c1, c2, c3 = st.columns(3)
-        if extra_help:
-            c1.metric("Premium with Extra Help", results.monthly(f["extra_help_monthly_premium"]), help=G["Extra Help"])
-            c2.metric("Copay per refill", "$5.10 to $12.65", help="With Extra Help in 2026: at most $5.10 for generic drugs and $12.65 for brand drugs.")
-            c3.metric("Premium without Extra Help", results.monthly(f["monthly_premium"]), help=G["Premium"])
-        elif not has_drugs:
-            c1.metric("Monthly premium", results.monthly(f["monthly_premium"]), help=G["Premium"])
-            c2.metric("Premiums for the year", results.yearly(f["annual_premium"]))
-            c3.metric("Quality rating", "—" if f["star_rating"] is None else f"{f['star_rating']} of 5", help=G["Stars"])
-        else:
-            c1.metric("Estimated total for the year", results.yearly(f["annual_total"]), help=G["Yearly total"])
-            c2.metric("Monthly premium", results.monthly(f["monthly_premium"]), help=G["Premium"])
-            c3.metric("Your drug costs for the year", results.yearly(f["annual_drug_cost"]), help=G["Drug costs"])
+        for column, (label, value, about) in zip(st.columns(3), results.key_numbers(best, ranking)):
+            column.metric(label, value, help=about)
 
         lines = [("✅ " if ok else "⚠️ ") + t for ok, t in results.checks(best, ranking, names)]
         versus = results.versus_current(ranking, current)
@@ -147,7 +136,7 @@ current = st.session_state.get("current_plan")
 meds = st.session_state.get("medications", [])
 answers = [
     ("ZIP code", st.session_state.get("zip_code", ""), "pages/1_About_You.py"),
-    ("Help with costs", st.session_state.get("assistance", "") + (" (Extra Help)" if extra_help else ""), "pages/1_About_You.py"),
+    ("Help with costs", results.help_with_costs(st.session_state.get("assistance", ""), extra_help), "pages/1_About_You.py"),
     ("Medications", "; ".join(med_summary(m) for m in meds)
      or "None", "pages/2_Medications.py"),
     ("Pharmacy", st.session_state.get("pharmacy", ""), "pages/3_Pharmacy.py"),
@@ -196,8 +185,12 @@ if ranking["has_drugs"] and not extra_help and results.month_rows(best):
     choices = {p["plan_name"]: p for p in top}
     picked = st.segmented_control("Plan", list(choices), default=best["plan_name"], label_visibility="collapsed")
     plan = choices.get(picked, best)
-    month_chart(results.month_rows(plan))
-    st.caption(md(results.month_note(plan)))
+    rows_for_plan = results.month_rows(plan)
+    if results.same_every_month(rows_for_plan):
+        st.markdown(md(results.same_every_month(rows_for_plan)))
+    else:
+        month_chart(rows_for_plan)
+        st.caption(md(results.month_note(plan)))
 
 # 5. what to do next
 st.header("Before you enroll")
@@ -209,7 +202,9 @@ st.markdown("\n".join(f"- {line}" for line in results.ENROLL))
 st.warning(results.DATA_YEAR_NOTE, icon="📅")
 st.caption("PlanWise is an educational comparison tool and does not enroll you in a plan.")
 
-pdf = make_pdf(ranking, sections, [(label, value) for label, value, _ in answers], names, not_included, reworded, current, unlisted)
+# the pdf leaves out "Your plan now" when they didn't give one. on the page it stays, so they can add it
+pdf_answers = [(label, value) for label, value, _ in answers if not (label == "Your plan now" and not current)]
+pdf = make_pdf(ranking, sections, pdf_answers, names, not_included, reworded, current, unlisted)
 st.download_button("Download this report (PDF)", data=pdf,
                    file_name="planwise_report.pdf", mime="application/pdf", type="primary", icon=":material/download:")
 

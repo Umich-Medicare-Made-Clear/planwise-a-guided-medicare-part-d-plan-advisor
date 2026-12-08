@@ -194,6 +194,37 @@ def month_rows(plan):
     return rows
 
 
+def key_numbers(best, ranking):
+    """The 3 big numbers at the top of the best match card, on the page and in the pdf.
+    [(label, value, help text)]. With Extra Help it's premiums, with no drugs it's premiums and stars."""
+    f, G = best["facts"], GLOSSARY
+    if ranking["extra_help"]:
+        return [("Premium with Extra Help", monthly(f["extra_help_monthly_premium"]), G["Extra Help"]),
+                ("Copay per refill", "$5.10 to $12.65", "With Extra Help in 2026: at most $5.10 for generic drugs and $12.65 for brand drugs."),
+                ("Premium without Extra Help", monthly(f["monthly_premium"]), G["Premium"])]
+    if not ranking["has_drugs"]:
+        return [("Monthly premium", monthly(f["monthly_premium"]), G["Premium"]),
+                ("Premiums for the year", yearly(f["annual_premium"]), None),
+                ("Quality rating", "—" if f["star_rating"] is None else f"{f['star_rating']} of 5", G["Stars"])]
+    return [("Estimated total for the year", yearly(f["annual_total"]), G["Yearly total"]),
+            ("Monthly premium", monthly(f["monthly_premium"]), G["Premium"]),
+            ("Your drug costs for the year", yearly(f["annual_drug_cost"]), G["Drug costs"])]
+
+
+def same_every_month(rows):
+    """When every month costs the same (often $0), one line says it better than 12 equal bars."""
+    if rows and len({r["cost"] for r in rows}) == 1:
+        return f"You'd pay {rows[0]['label']} every month with this plan."
+    return None
+
+
+def help_with_costs(assistance, extra_help):
+    """The "Help with costs" answer for what you told us."""
+    if assistance == "I don't receive any of these":
+        return "None"
+    return assistance + (" (Extra Help)" if extra_help and "Extra Help" not in assistance else "")
+
+
 def tie_note(ranking):
     """When a plan was put ahead of a slightly cheaper one, so the chart doesn't look wrong."""
     if any(r["code"] == "near_tie" for p in ranking["plans"] for r in p["reasons"]):
@@ -246,7 +277,6 @@ ENROLL = [
 
 ABOUT = [
     "These are estimates from Medicare's 2026 plan data for Michigan (third quarter), not price quotes. Your real costs may be different.",
-    DATA_YEAR_NOTE,
     "We compare the 12 stand-alone drug plans (Part D) available in Michigan. Medicare Advantage plans with drug coverage aren't included.",
     "Costs assume you fill every prescription all year at the pharmacy you picked, with the quantity and days you told us.",
     "Prices can change during the year, and plans can change their drug lists.",

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils import report, results  # noqa: E402
-from utils.estimate import build_profile, drug_names, med_summary, unlisted_drugs  # noqa: E402
+from utils.estimate import build_profile, drug_names, med_summary, plain_case, unlisted_drugs  # noqa: E402
 from utils.pdf_report import make_pdf  # noqa: E402
 from utils.ranking import rank_plans  # noqa: E402
 from test_ranking import info, plan  # noqa: E402
@@ -41,6 +41,32 @@ class Results(unittest.TestCase):
         months = [(100, 100), (0, 0), (250, 200)] + [(50, 0)] * 9
         rows = results.month_rows(ranking(months=months)["plans"][0])
         self.assertEqual([r["phase"] for r in rows[:4]], ["Paying the deductible"] * 3 + ["Plan shares the cost"])
+
+    def test_key_numbers(self):
+        r = ranking()
+        self.assertEqual([label for label, _, _ in results.key_numbers(r["plans"][0], r)],
+                         ["Estimated total for the year", "Monthly premium", "Your drug costs for the year"])
+        r = ranking(extra_help=True)
+        self.assertEqual(results.key_numbers(r["plans"][0], r)[1][:2], ("Copay per refill", "$5.10 to $12.65"))
+
+    def test_same_every_month(self):
+        flat = results.month_rows(ranking(months=[(0, 0)] * 12)["plans"][0])
+        self.assertEqual(results.same_every_month(flat), "You'd pay $0.00 every month with this plan.")
+        changing = results.month_rows(ranking(months=[(100, 100)] + [(50, 0)] * 11)["plans"][0])
+        self.assertIsNone(results.same_every_month(changing))
+        self.assertIsNone(results.same_every_month([]))
+
+    def test_help_with_costs(self):
+        self.assertEqual(results.help_with_costs("I don't receive any of these", False), "None")
+        self.assertEqual(results.help_with_costs("Medicaid", True), "Medicaid (Extra Help)")
+        self.assertEqual(results.help_with_costs("Extra Help (Low-Income Subsidy)", True), "Extra Help (Low-Income Subsidy)")
+
+    def test_tall_man_names(self):
+        self.assertEqual(plain_case("amLODIPine/Atorvastatin"), "Amlodipine/Atorvastatin")
+        self.assertEqual(plain_case("hydroCHLOROthiazide"), "Hydrochlorothiazide")
+        self.assertEqual(plain_case("DULoxetine"), "Duloxetine")
+        self.assertEqual(plain_case("Metformin HCl"), "Metformin HCl")  # short all-caps parts stay
+        self.assertEqual(plain_case("escitalopram"), "escitalopram")
 
     def test_compare_rows_mark_best(self):
         rows, title = results.compare_rows(ranking())

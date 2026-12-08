@@ -28,11 +28,23 @@ def is_pill(form):
     return form in PILL_FORMS
 
 
+def plain_case(name):
+    """Drug lists write some names in "tall man" letters (amLODIPine, hydroCHLOROthiazide, DULoxetine) so
+    pharmacists don't mix them up. To most people that looks like a typo, so those words get normal case.
+    Short all-caps parts like HCl or XR stay as they are."""
+    def fix(word):
+        w = word.group()
+        mixed = w != w.lower() and w != w.upper()
+        if mixed and (re.search(r"[A-Z]{3,}", w) or re.match(r"[a-z]+[A-Z]{2,}", w)):
+            return w.capitalize()
+        return w
+    return re.sub(r"[A-Za-z]+", fix, name)
+
+
 def friendly_name(med):
-    """Turns "FARXIGA (Oral Pill)" and "10 mg" into "Farxiga 10 mg"."""
+    """Turns "FARXIGA (Oral Pill)" and "10 mg" into "Farxiga 10 mg", and "amLODIPine" into "Amlodipine"."""
     name = re.sub(r"\s*\(.*\)$", "", med["name"])
-    if name.isupper():
-        name = name.title()
+    name = name.title() if name.isupper() else plain_case(name)
     return f"{name} {med.get('dosage', '')}".strip()
 
 
