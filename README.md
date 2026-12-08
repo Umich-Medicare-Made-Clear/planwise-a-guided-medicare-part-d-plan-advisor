@@ -36,7 +36,7 @@ By default there's no LLM. The app still works, it shows the summary our code wr
 GEMINI_API_KEY=your key
 ```
 
-That's all it needs. To use [Ollama](https://ollama.com) on your computer instead, run `ollama pull qwen3.5:9b` and add `PLANWISE_LLM=ollama` to `.env`.
+That's all it needs. To use [Ollama](https://ollama.com) on your computer instead, pull any chat model (`ollama pull <model>`), then add `PLANWISE_LLM=ollama` and `OLLAMA_MODEL=<model>` to `.env`. We tested with `qwen3.5:9b`, which is the default if `OLLAMA_MODEL` isn't set. Smaller models fail our checks on the report more often, and then the app shows the summary our code wrote.
 
 ### Settings
 
