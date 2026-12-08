@@ -99,7 +99,7 @@ The CMS files cover every Part D plan in the country, and we keep only the rows 
 
 ## About the code
 
-Our team wrote the code, with help from Claude Sonnet and Claude Opus (Anthropic). Code copied or adapted from somewhere else has a link to the source in a comment next to it. The prompts for the data and cost engine work are in [planwise_data/PROMPT_LOG.md](planwise_data/PROMPT_LOG.md).
+Our team wrote the code, with help from Claude Sonnet and Claude Opus (Anthropic). The prompts for the data and cost engine work are in [planwise_data/PROMPT_LOG.md](planwise_data/PROMPT_LOG.md).
 
 ## Publishing a new data release
 
