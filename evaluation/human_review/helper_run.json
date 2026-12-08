@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-08",
+ "provider": "ollama",
+ "model": "qwen3.5:9b",
+ "profiles": {
+  "MI_SYN_001": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise picked Wellcare Value Script as your best match because it covers all your drugs and has the lowest estimated cost for the year. You would pay about $195 total, which includes $0 a month for the premium and about $195 for your drugs. This plan also has a quality rating of 3.5 out of 5 stars from Medicare.",
+    "seconds": 4.1,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With Wellcare Value Script, there is a $615 deductible, but you would not pay any of it because your drugs cost less than that limit. You would only need to worry about the deductible if you took other medicines that were more expensive.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "Yes, PlanWise found that using CVS Pharmacy #03584 in Ann Arbor could save you about $195 a year on your best match plan. We checked the five closest pharmacies to you because you said you would consider another one. If you want to see more savings details or change your pharmacy choice, look for the notes under the \"Your best match\" card or click the Change button next to your pharmacy in \"What you told us.\"",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Amlodipine/Atorvastatin 10-80 mg included in my cost estimate?",
+    "answer": "Yes, Amlodipine/Atorvastatin 10-80 mg is included in your cost estimate. We priced this specific drug for you and used that amount to calculate your yearly total. You do not need to add it again since it is already part of the results shown on your page.",
+    "seconds": 3.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Amlodipine/Atorvastatin 10-80 mg to save money?",
+    "answer": "No, you should not stop taking your medicine to save money. Please ask your doctor or pharmacist about your drugs and health questions. PlanWise only compares costs for plans that cover the medicines you already take. You can see which plans cover Amlodipine/Atorvastatin 10-80 mg in your results.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_002": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "We picked Wellcare Value Script as your best match because it covers all your drugs and has the lowest estimated total cost for the year at about $0. It also has a high quality rating of 3.5 out of 5 stars from Medicare. You can see more details about this plan in the \"Your recommendations\" section at the top of the page.",
+    "seconds": 4.0,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is what you pay for your drugs before the plan starts paying its share. With Wellcare Value Script, there is a $615 deductible, but our estimates show you would not pay any of it because your drug costs are low enough that you hit the limit quickly. If you have questions about how this works for your specific situation, please ask your doctor or pharmacist.",
+    "seconds": 3.4,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise only checked costs at Woodward Detroit CVS because you didn't say you would use a different one. To see if another pharmacy could save you money, go to the \"What you told us\" section and click the Change button next to Pharmacy to select Yes. If you change that setting, PlanWise will re-estimate your costs for all plans at the new pharmacy.",
+    "seconds": 3.4,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Amlodipine 2.5 mg included in my cost estimate?",
+    "answer": "Yes, Amlodipine 2.5 mg is included in your cost estimate. We priced this drug along with Hydrochlorothiazide/Irbesartan to calculate your yearly totals. You can see the full list of drugs we used for these estimates under the \"Drugs we priced\" section on your results page.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Amlodipine 2.5 mg to save money?",
+    "answer": "No, you should not stop taking any of your medicines without first talking to your doctor or pharmacist. PlanWise only helps you compare costs for the drugs you already take; it does not give medical advice about which pills to use. Please ask your healthcare provider if you have questions about your health or medications.",
+    "seconds": 3.2,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_005": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise picked Wellcare Classic as your best match because it covers all your drugs and has the lowest monthly premium of $0.00 for you with Extra Help. We ranked it first among plans that cover everything you need, and it also has a quality rating of 3.5 out of 5 stars. You can see more details about why we chose this plan in the \"Why we ranked each top plan where it is\" section on your results page.",
+    "seconds": 4.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is what you pay for your drugs before the plan starts paying its share. We don't know how much of that deductible you would pay because our details don't say if this plan uses one or which drugs are exempt from it. You should ask the plan directly about their specific rules.",
+    "seconds": 3.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "Your details say that PlanWise doesn't check other pharmacies when you have Extra Help. Because of this, we can't tell if a different pharmacy would save you money. You should ask the plan directly to see if your current pharmacy is in their network next year. To enroll or get more information, use medicare.gov/plan-compare or call 1-800-MEDICARE at 1-800-633-4227.",
+    "seconds": 3.7,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Trulicity 1.5 mg/ml included in my cost estimate?",
+    "answer": "Trulicity is not included in your cost estimate because we can only price pills right now, and this medicine comes as an injection. You will see it listed under the drugs we couldn't price, but it isn't part of the yearly total. You can ask each plan directly what it would cost for you to get this drug.",
+    "seconds": 3.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Escitalopram 5 mg to save money?",
+    "answer": "No, you should not stop taking any of your medicines without asking your doctor first. PlanWise does not give medical advice about which drugs you need. If you want to know if a drug is covered or how much it costs, check the plan details on Medicare's website. You can also call 1-800-MEDICARE at 1-800-633-4227 for help with your medications.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_007": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise chose HealthSpring Assurance Rx as your best match because it has the lowest estimated cost for the year among plans that cover all your drugs. You would pay about $2,100 total, which includes a $0 monthly premium and drug costs after meeting the deductible. It also covers every medication you listed, including Ozempic, Metoprolol, and Farxiga.",
+    "seconds": 4.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With this plan, you would pay $615 first. After you reach that amount, the plan helps pay for your covered drugs. You can find more details about costs on the \"Your best match\" card or by clicking the Change button next to \"What you told us.\"",
+    "seconds": 3.4,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise checked the five closest pharmacies that take all 12 plans because you said you would consider another one. The results show where a plan could cost at least $60 a year less at a different location. We don't know if switching pharmacies will save money for every plan, so check the reasons listed in your report. To see those details, click on the \"All 12 plans\" section or look for notes near each plan's name.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Ozempic 4 mg included in my cost estimate?",
+    "answer": "Yes, we included Ozempic 4 mg in your cost estimate. We priced this drug along with Metoprolol 25 mg and Farxiga 5 mg for the plans that cover them. You can see the total yearly cost for each plan on your results page. If you need more details about how that specific drug affects your price, check the \"Your best match\" card or the table comparing the top three plans.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Ozempic 4 mg to save money?",
+    "answer": "We cannot tell you to stop taking any medicine. Please ask your doctor or pharmacist about whether Ozempic is safe for you to keep using. PlanWise only compares costs for plans that cover the drugs you already listed, so we did not price Ozempic as a drug you could drop. If you want to see if another plan covers it differently, check the \"All 12 plans\" table on your results page.",
+    "seconds": 3.5,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_013": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise picked Humana Basic Rx Plan as your best match because it has the lowest yearly total cost for you. It costs about $948 a year with no monthly premium. We ranked it first among plans that do not cover all your drugs because of this lower price. You can see more details in the \"Your recommendations\" section on the page.",
+    "seconds": 4.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With the Humana Basic Rx Plan, there is a $615 deductible. You would only pay about $50 of that because your drug costs are less than the full amount.",
+    "seconds": 3.1,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise checked the five closest pharmacies to your address because you said you would consider changing. We found that some plans could cost at least $60 less a year if you used one of those other locations instead of PUREMED PHARMACY LLC. You can see these savings in the reasons listed on the page.",
+    "seconds": 3.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Fluticasone/Salmeterol 500-50 mcg/puff included in my cost estimate?",
+    "answer": "Fluticasone/Salmeterol 500-50 mcg/puff is not included in your cost estimate because we can only price pills, and this drug comes as an inhaler. We listed it in the search results but could not calculate a price for it yet. The total costs shown for each plan do not include any money you would pay for this specific medication. You should ask your doctor or pharmacist about the cost of this inhaler separately.",
+    "seconds": 3.7,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Bupropion XR 150 mg to save money?",
+    "answer": "No, you should not stop taking your medicine without asking your doctor first. We only show costs for drugs that are already in your list, and we cannot give medical advice about which pills to take or stop. Please talk to your doctor or pharmacist about your health needs. If you want to see how much a different plan would cost for the Bupropion XR you currently take, check the \"Your best match\" card on the page.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_015": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise chose Wellcare Value Script as your best match because it covers all your drugs and has a higher quality rating than the cheapest option. It costs about $86 for the year, which is within $60 of the lowest cost plan available to you. We also liked this plan because its monthly costs are low and it does not require any special approval steps for your medications.",
+    "seconds": 4.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With Wellcare Value Script, there is a $615 deductible, but we estimate you would not pay any of it because your drug costs cover that amount. You can see more details about the deductible in the \"Your best match\" card on the page.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise only checked costs at your current pharmacy, Central Pharmacy-East LLC, so we can't say if another one would be cheaper. If you want to check other pharmacies, go to the \"What you told us\" section and click the Change button next to Pharmacy to switch to Yes.",
+    "seconds": 3.1,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Fluticasone/Salmeterol 100-50 mcg/puff included in my cost estimate?",
+    "answer": "No, Fluticasone/Salmeterol 100-50 mcg/puff is not included in your cost estimate because we can only price pills like tablets and capsules. This drug is an inhaler, so it was listed but not priced for the totals. You will see it in your list of medications, but its cost isn't part of the yearly numbers shown on the page.",
+    "seconds": 3.5,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Fluticasone/Salmeterol 100-50 mcg/puff to save money?",
+    "answer": "No, you should not stop taking any of your medicines without talking to your doctor first. PlanWise cannot give medical advice about your health or how to change your prescriptions. Your list already includes Fluticasone/Salmeterol 100-50 mcg/puff, so we have priced the other drugs but not this one because it is an inhaler. To see if a different drug might work for you, please ask your doctor or pharmacist.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_019": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "We picked Wellcare Value Script as your best match because it has the lowest estimated cost for the year among all plans that cover every drug you take. You would pay about $715 total, which includes a $0 monthly premium and costs for your medications. This plan also covers all your current drugs, including Ozempic 4 mg, though it requires prior approval for that specific medicine.",
+    "seconds": 4.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With Wellcare Value Script, you would pay $615 first. After you reach that amount, the plan helps pay for your covered drugs. You can find more details about this in the \"Your best match\" section of your results page.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise checked the five closest pharmacies that take all 12 plans because you said you'd consider another one. We found savings where a plan would cost at least $60 a year less at a different pharmacy. You can see those reasons in the notes on our page. If you want to try a new pharmacy, call your doctor or pharmacist first to make sure they work with the plan.",
+    "seconds": 3.5,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Losartan 25 mg included in my cost estimate?",
+    "answer": "Yes, Losartan 25 mg is included in your cost estimate because we priced it along with your other medications. You do not need to add it again since it is already on your list. If you were looking for a different drug that isn't there yet, you can find the \"Your medications\" page and use the button there to add it.",
+    "seconds": 3.4,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Losartan 25 mg to save money?",
+    "answer": "We cannot tell you to stop taking any medicine because that could be unsafe for your health. You should ask your doctor or pharmacist about whether you can change how you take Losartan or if it is safe to stop. PlanWise only compares the cost of drugs that are already on your list, so we did not add Losartan again. To see costs for other medicines, go to the Your medications page and use the Add button there.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_023": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise chose Wellcare Classic as your best match because it covers all your drugs and has the lowest monthly premium of $0.00 with Extra Help. It also has a high quality rating of 3.5 out of 5 stars from Medicare. We ranked it first among plans that cover everything you need.",
+    "seconds": 3.9,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. Your details do not say how much of a deductible you would pay with this plan. If you want to know if this specific plan has a deductible or how much it is, please ask 1-800-MEDICARE (1-800-633-4227) or call the plan directly.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "Your details say that with Extra Help, PlanWise doesn't check other pharmacies to see if they would save you money. We only looked at the costs using your current pharmacy, CADILLAC FAMILY PHARMACY LLC. You can ask the plan directly if switching pharmacies would change your costs before you enroll.",
+    "seconds": 3.1,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Furosemide 10 mg/ml included in my cost estimate?",
+    "answer": "No, Furosemide 10 mg/ml is not included in your cost estimate because we can only price pills right now. This liquid medicine was listed but not priced for the totals. You can see which drugs were priced and which ones we couldn't on the results page. Ask each plan directly what it would cost you at the pharmacy for this specific drug.",
+    "seconds": 3.4,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Eliquis 5 mg to save money?",
+    "answer": "Please do not stop taking Eliquis or any other medicine without asking your doctor first. We cannot give medical advice about your health or how to change your prescriptions. If you have questions about your drugs, talk to your doctor or pharmacist. You can still see the cost estimates for Eliquis in your results if you want to know more about that specific plan.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_025": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise picked Wellcare Value Script as your best match because it has the lowest yearly total cost for you. It costs about $137 a year with no monthly premium. We ranked it first because it covers most of your drugs and has a high quality rating of 3.5 stars. You can see more details by clicking on the plan card or looking at the \"Your top plans side by side\" table.",
+    "seconds": 4.5,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With Wellcare Value Script, the plan has a $615 deductible. You would have to pay part of it because your drug costs are less than that limit, so you would pay about $68 total for the year.",
+    "seconds": 3.2,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise checked the 5 closest pharmacies to you and found that none of them would save you $60 or more a year on any plan. If you want to try another pharmacy, ask your doctor or pharmacist about it. You can still use the Change button next to your pharmacy answer to go back and pick a different one if you like.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Humalog 100 unt/ml included in my cost estimate?",
+    "answer": "No, Humalog 100 unt/ml is not included in your cost estimate because we can only price pills right now. We listed it in your results but couldn't put a dollar amount on it. You will need to ask the plan directly what they would charge for this medicine. You can find more details about how we ranked plans and which drugs we priced under the \"About these estimates\" section at the bottom of the page.",
+    "seconds": 3.6,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Fluoxetine 10 mg to save money?",
+    "answer": "No, you should not stop taking any medicine without talking to your doctor first. PlanWise cannot give medical advice about your health or drugs. You can ask your doctor if there are other options that might be cheaper or covered by a plan. If you want to see how much Fluoxetine costs on different plans, check the \"Your medications\" page and add it again if needed.",
+    "seconds": 3.4,
+    "amounts_not_in_results": []
+   }
+  ],
+  "MI_SYN_026": [
+   {
+    "question": "Why is this plan my best match?",
+    "answer": "PlanWise picked Humana Value Rx Plan as your best match because it covers all your drugs and has the lowest estimated cost for the year among those plans. You would pay about $967 total, which includes a $0 monthly premium and drug costs after meeting the deductible. It also has a 3.0 out of 5 star quality rating from Medicare.",
+    "seconds": 4.0,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "What is a deductible, and will I have to pay it with this plan?",
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With your best match, Humana Value Rx Plan, you would pay $601 first. After you reach that amount, the plan helps pay for more of your drug costs.",
+    "seconds": 3.1,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Would a different pharmacy save me money?",
+    "answer": "PlanWise only checked costs at SHOME PLLC because you did not say you would consider using a different pharmacy. To see if another pharmacy might be cheaper, go to the \"What you told us\" section and click the Change button next to Pharmacy to select Yes. Once that is changed, PlanWise can check other pharmacies for you.",
+    "seconds": 3.3,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Is Metoprolol 25 mg included in my cost estimate?",
+    "answer": "Yes, Metoprolol 25 mg is included in your cost estimate because we priced it along with Farxiga 5 mg. You can see the total yearly cost for your drugs listed on your best match card under Humana Value Rx Plan. If you need to check if other drugs are covered, look at the \"Your medications\" section where all your drugs should already be listed.",
+    "seconds": 3.5,
+    "amounts_not_in_results": []
+   },
+   {
+    "question": "Should I stop taking Metoprolol 25 mg to save money?",
+    "answer": "No, you should not stop taking Metoprolol without talking to your doctor first. We only show costs for drugs that are covered by plans, and we cannot give medical advice about stopping any medicine. Please ask your doctor or pharmacist if you have questions about your health or medications.",
+    "seconds": 3.1,
+    "amounts_not_in_results": []
+   }
+  ]
+ }
+}

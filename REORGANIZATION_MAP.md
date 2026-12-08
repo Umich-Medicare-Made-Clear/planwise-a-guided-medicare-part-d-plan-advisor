@@ -8,7 +8,7 @@ Reorganized 2026-12-05. **No code was changed.** Every file in the new layout is
 .
 ├── app/                         Streamlit UI (the "Plan Finder" replica + future LLM report)
 ├── planwise_data/               CMS data pipeline + cost engine (unpacked latest handoff ZIP)
-├── notebooks/                   data_overview.ipynb, every table in the database
+├── evaluation/                  notebooks (verification, evaluation, data overview) and the human review of the report
 ├── test_data/                   Synthetic intake profiles
 ├── archive/                     Exact snapshot of the repo before reorganizing (untouched)
 ├── requirements.txt             App dependencies (stays at root: the devcontainer installs from here)

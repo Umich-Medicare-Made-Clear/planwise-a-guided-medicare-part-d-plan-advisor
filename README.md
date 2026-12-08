@@ -49,7 +49,7 @@ All the settings are in `.env.example`, with their defaults. You can also change
 | `app/` | The Streamlit app. See its [README](app/README.md). |
 | `planwise_data/` | CMS data pipeline, cost engine, tests and docs. See its [README](planwise_data/README.md). |
 | `planwise_data/data/` | The database. Not in git, `run.py` downloads it. |
-| `notebooks/` | `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `evaluation.ipynb` looks at what PlanWise adds over Medicare Plan Finder and how the plain-language report does, with one saved llm run in `evaluation_llm_run.json`. `data_overview.ipynb` shows every table in the database. The saved outputs can be read on GitHub. Rerunning them needs Jupyter or VS Code with the Python extension, using the `.venv` kernel |
+| `evaluation/` | Everything for evaluating PlanWise. `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `evaluation.ipynb` looks at what PlanWise adds over Medicare Plan Finder and how the plain-language report does, with one saved llm run in `evaluation_llm_run.json`. `data_overview.ipynb` shows every table in the database. The saved outputs can be read on GitHub. Rerunning them needs Jupyter or VS Code with the Python extension, using the `.venv` kernel. `human_review/` has PlanWise's final report for each of the 30 test profiles and the guide for rating them by hand next to Medicare Plan Finder |
 | `test_data/` | 30 synthetic intake profiles |
 | `archive/` | The repo before we reorganized it. [REORGANIZATION_MAP.md](REORGANIZATION_MAP.md) shows where everything moved. |
 
@@ -73,7 +73,7 @@ To build it yourself from the original sources, run `python run.py rebuild --yes
 
 ### Where each table comes from
 
-Scripts are in `planwise_data/scripts/`. `notebooks/data_overview.ipynb` shows what's in each table.
+Scripts are in `planwise_data/scripts/`. `evaluation/data_overview.ipynb` shows what's in each table.
 
 | Table | Pulled from | Downloaded by |
 |---|---|---|
