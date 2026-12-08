@@ -1,29 +1,37 @@
 {
-  "name": "Python 3",
-  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  // GitHub Codespaces / VS Code dev container. Sets up the same way as the README: run.py installs the
+  // packages and downloads the data, then starts the app on port 8501. No LLM is set up, see .env.example.
+  "name": "PlanWise",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "customizations": {
     "codespaces": {
       "openFiles": [
         "README.md",
-        "streamlitapp/app.py"
+        "app/app.py"
       ]
     },
     "vscode": {
       "settings": {},
       "extensions": [
         "ms-python.python",
-        "ms-python.vscode-pylance"
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
       ]
     }
   },
-  "updateContentCommand": "[ -f packages.txt ] && sudo apt update && sudo apt upgrade -y && sudo xargs apt install -y <packages.txt; [ -f requirements.txt ] && pip3 install --user -r requirements.txt; pip3 install --user streamlit; echo '✅ Packages installed and Requirements met'",
+  // Streamlit settings for running behind the Codespaces port forward
+  "containerEnv": {
+    "STREAMLIT_SERVER_HEADLESS": "true",
+    "STREAMLIT_SERVER_ENABLE_CORS": "false",
+    "STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION": "false"
+  },
+  "updateContentCommand": "python run.py setup",
   "postAttachCommand": {
-    "server": "streamlit run app/app.py --server.enableCORS false --server.enableXsrfProtection false"
+    "server": "python run.py app"
   },
   "portsAttributes": {
     "8501": {
-      "label": "Application",
+      "label": "PlanWise",
       "onAutoForward": "openPreview"
     }
   },
