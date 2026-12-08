@@ -1,0 +1,343 @@
+{
+ "date": "2026-12-07",
+ "provider": "ollama",
+ "model": "qwen3.5:9b",
+ "profiles": {
+  "MI_SYN_001": {
+   "source": "llm_retry",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": [
+      "Keep every code from the draft. These are missing: {count.out}."
+     ]
+    },
+    {
+     "source": "llm_retry",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year of the plans that cover all your drugs. You'd pay about $195 for the year: $0.00 a month for the premium, plus about $195 for your drugs. It has a $615 deductible, but with your drugs you wouldn't pay any of it. Your most expensive month would be about $30.00. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nAARP Medicare Rx Preferred from UHC (PDP) also covers all your drugs and costs about $1,370 a year, $1,175 more than your best match. 9 plans don't cover amlodipine 10 MG / atorvastatin 80 MG Oral Tablet. They cost $894 to $2,181 a year, paying full price for that drug. 1 plan doesn't take your pharmacy. It costs about $1,833 a year. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 31.8
+  },
+  "MI_SYN_002": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $0 for the whole year: $0.00 a month for the premium, plus about $0 for your drugs. It has a $615 deductible, but because of your specific drugs, you would not have to pay any part of this amount. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) also covers all your drugs and costs about $65 a year. HealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $91 a year. 9 more plans cover all your drugs. They cost $167 to $1,377 a year. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 10.4
+  },
+  "MI_SYN_003": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among plans that cover everything you need. You would pay about $0 for the year: $0.00 a month for the premium, plus about $0 for your drugs. It has a $615 deductible, but with your specific drugs, you would not have to pay any part of it. Medicare gives this plan 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) also covers all your drugs and costs about $0 a year. Humana Basic Rx Plan (PDP) also covers all your drugs and costs about $136 a year. 9 more plans cover all your drugs. They cost between $80 and $1,410 for the year. All 12 plans are listed in the table below.\n\n### Questions to ask before you enroll\n\n- What would rivaroxaban 1 MG/ML Oral Suspension cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 10.8
+  },
+  "MI_SYN_004": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHumana Value Rx Plan (PDP) covers every one of your medicines. It has the lowest estimated cost for the year among plans that cover all your drugs. You would pay about $826 for the year: $0.00 a month for the premium, plus about $826 for your medicines. It has a $601 deductible. You pay that much for your medicines first, and then the plan starts paying its share. Your most expensive month would be about $259.80. Medicare gives it 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Basic Rx Plan (PDP) also covers all your medicines and costs about $889 a year, which is $63 more than your best match. HealthSpring Assurance Rx (PDP) also covers all your medicines and costs about $921 a year, which is $95 more than your best match. 5 more plans cover all your medicines. They cost $973 to $1,880 a year. 4 plans do not take your pharmacy. They cost $1,986 to $3,097 a year. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would furosemide 10 MG/ML Oral Solution cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my medicines still be on the plan's list next year?",
+   "seconds": 12.9
+  },
+  "MI_SYN_005": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't estimate your drug costs for the year with Extra Help yet. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nSilverScript Choice (PDP) has a premium of $69.50 a month with Extra Help. 10 plans don't cover 24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 14 MG Extended Release Oral Capsule. With Extra Help, their premiums are $0.00 to $97.90 a month. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would 0.5 ML dulaglutide 1.5 MG/ML Auto-Injector cost on this plan?\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 10.8
+  },
+  "MI_SYN_006": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHumana Value Rx Plan (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $805 for the year: $0.00 a month for the premium, plus about $805 for your drugs. It has a $601 deductible. You pay that much for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $249.30. Medicare gives it 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Basic Rx Plan (PDP) also covers all your drugs and costs about $881 a year, which is $76 more than your best match. Humana Premier Rx Plan (PDP) also covers all your drugs and costs about $1,814 a year, which is $1,009 more than your best match. 9 plans do not cover PMDD fluoxetine 10 MG Oral Tablet. They cost between $938 and $1,834 a year because you pay full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.1
+  },
+  "MI_SYN_007": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHealthSpring Assurance Rx (PDP) covers all your drugs. It has the lowest estimated cost for the year among plans that cover everything you need. You would pay about $2,100 for the year: $0.00 a month for the premium, plus about $2,100 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in May. After that you pay nothing more for covered drugs that year. Your most expensive month would be about $1,052.23. On this plan, semaglutide 4 MG Oral Tablet needs prior authorization, which means the plan has to approve it before it pays. Medicare gives it 2.5 out of 5 stars.\n\n### Other plans to consider\n\nHealthSpring Extra Rx (PDP) also covers all your drugs and costs about $2,409 a year, $309 more than your best match. SilverScript Choice (PDP) also covers all your drugs and costs about $3,040 a year, $940 more than your best match. 9 plans do not cover dapagliflozin 5 MG Oral Tablet and semaglutide 4 MG Oral Tablet. They cost $3,147 to $15,133 a year, paying full price for those drugs. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What does my doctor need to send so the plan approves semaglutide 4 MG Oral Tablet?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 14.2
+  },
+  "MI_SYN_008": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. It costs within $60 a year of the cheapest plan, so we count it as the same cost, and it has a higher quality rating. You'd pay about $622 for the year: $0.00 a month for the premium, plus about $622 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $98.32. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Value Script (PDP) also covers all your drugs and costs about $625 a year, $3 more than your best match. Humana Value Rx Plan (PDP) also covers all your drugs and costs about $613 a year. 7 more plans cover all your drugs. They cost $624 to $1,788 a year. 2 plans don't cover levothyroxine sodium 0.025 MG Oral Tablet. They cost $1,606 to $1,946 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.9
+  },
+  "MI_SYN_009": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $1,582 for the year: $0.00 a month for the premium, plus about $1,582 for your drugs. It has a $615 deductible. You pay that amount for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $508.40. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\n11 plans do not cover 24 HR carvedilol phosphate 10 MG Extended Release Oral Capsule. They cost $3,001 to $4,194 a year, and you pay the full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would brimonidine tartrate 2 MG/ML / timolol 5 MG/ML Ophthalmic Solution cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 10.4
+  },
+  "MI_SYN_010": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers every one of your medicines. This plan has the lowest total cost for the year among all plans that cover your full list of drugs. You would pay about $0 for the year: $0.00 each month for the premium, plus about $0 for your drugs. The deductible is $615, but you would not have to pay any part of it because your medicines are covered right away. Medicare gives this plan a rating of 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) also covers all your drugs and costs about $26 for the year. HealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $94 for the year. There are 9 more plans that cover all your drugs. These other plans cost between $164 and $1,448 for the year. All 12 plans are listed in the table below.\n\n### Questions to ask before you enroll\n\n- What would 120 ACTUAT budesonide 0.16 MG/ACTUAT / formoterol fumarate 0.0045 MG/ACTUAT Metered Dose Inhaler cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 11.4
+  },
+  "MI_SYN_011": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. You get Extra Help, so we looked at plans by their monthly cost after that help. This plan would cost you $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't guess your total drug costs for the year with Extra Help yet. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Value Script (PDP) has a premium of $0.00 a month with Extra Help. Humana Basic Rx Plan (PDP) has a premium of $0.00 a month with Extra Help. 9 more plans cover all your drugs. With Extra Help, their premiums are $0.00 to $97.90 a month. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 11.0
+  },
+  "MI_SYN_012": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers every one of your medicines. It has the lowest estimated cost for the year among plans that cover all your drugs. You would pay about $2,100 for the year: $0.00 a month for the premium, plus about $2,100 for your drugs. It has a $615 deductible. You pay that amount for your medicines first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in November. After that, you pay nothing more for covered medicines that year. Your most expensive month would be about $751.12. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nSilverScript Choice (PDP) also covers all your drugs and costs about $3,040 a year, which is $940 more than your best match. 10 plans do not cover 24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 14 MG Extended Release Oral Capsule. They cost $7,732 to $9,062 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 11.8
+  },
+  "MI_SYN_013": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nNone of the plans cover all your drugs. Humana Basic Rx Plan (PDP) comes closest. It doesn't cover amlodipine 10 MG / atorvastatin 80 MG Oral Tablet, so you'd pay full price for it, about $898 a year. That amount does not count toward the $2,100 yearly limit. You would pay about $948 for the year: $0.00 every month for the premium, plus about $948 for your drugs. The plan has a $615 deductible. Your drug costs are less than that amount, so you would only pay $50 of it. Your most expensive month would be about $145.86. Medicare gives this plan 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) does not cover amlodipine 10 MG / atorvastatin 80 MG Oral Tablet and costs about $949 a year. Humana Premier Rx Plan (PDP) does not cover amlodipine 10 MG / atorvastatin 80 MG Oral Tablet and costs about $2,125 a year. 9 plans do not take your pharmacy. They cost $963 to $2,244 a year. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would 60 ACTUAT fluticasone propionate 0.5 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler cost on this plan?\n- Does the plan cover a drug like amlodipine 10 MG / atorvastatin 80 MG Oral Tablet that I could ask my doctor about?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 13.1
+  },
+  "MI_SYN_014": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers every drug you need. It has the lowest estimated cost for the year among plans that cover all your drugs. You would pay about $2,100 for the year: $0.00 a month for the premium, plus about $2,100 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in September. After that you pay nothing more for covered drugs that year. Your most expensive month would be about $770.21. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nPrescription Blue Premium (PDP) also covers all your drugs and costs about $2,836 a year, $736 more than your best match. SilverScript Choice (PDP) also covers all your drugs and costs about $3,040 a year, $940 more than your best match. 1 more plan covers all your drugs. It costs about $3,041 a year. 8 plans don't cover 24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 7 MG Extended Release Oral Capsule. They cost $7,750 to $9,054 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 13.2
+  },
+  "MI_SYN_015": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It costs within $60 a year of the cheapest plan, so we count it as the same cost, and it has a higher quality rating. You'd pay about $86 for the year: $0.00 a month for the premium, plus about $86 for your drugs. It has a $615 deductible, but with your drugs you wouldn't pay any of it. Your most expensive month would be about $15.53. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) also covers all your drugs and costs about $28 a year. Humana Basic Rx Plan (PDP) also covers all your drugs and costs about $139 a year, $53 more than your best match. 9 more plans cover all your drugs. They cost $97 to $1,436 a year. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would 60 ACTUAT fluticasone propionate 0.1 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler cost on this plan?\n- What would potassium chloride 20 MEQ Powder for Oral Solution cost on this plan?\n- What would rivaroxaban 1 MG/ML Oral Suspension cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?",
+   "seconds": 12.0
+  },
+  "MI_SYN_016": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover all your drugs. You would pay about $960 for the year: $0.00 a month for the premium, plus about $960 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $307.16. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Value Script (PDP) also covers all your drugs and costs about $960 a year. HealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $964 a year, which is $4 more than your best match. 5 more plans cover all your drugs. They cost $1,442 to $1,838 a year. 4 plans don't cover 24 HR metformin hydrochloride 500 MG / sitagliptin phosphate 50 MG Extended Release Oral Tablet. They cost $2,043 to $3,221 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would brimonidine tartrate 2 MG/ML / timolol 5 MG/ML Ophthalmic Solution cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.7
+  },
+  "MI_SYN_017": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHumana Basic Rx Plan (PDP) covers all your drugs. You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't estimate your drug costs for the year with Extra Help yet. Medicare gives it 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) has a premium of $0.00 a month with Extra Help. HealthSpring Assurance Rx (PDP) has a premium of $0.00 a month with Extra Help. 3 more plans cover all your drugs. With Extra Help, their premiums are $41.60 to $89.30 a month. 6 plans don't cover hydralazine hydrochloride 37.5 MG / isosorbide dinitrate 20 MG Oral Tablet and levothyroxine sodium 0.137 MG Oral Tablet. With Extra Help, their premiums are $0.00 to $97.90 a month. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.1
+  },
+  "MI_SYN_018": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers every one of your medicines. It costs about $60 in a year, which is the same as the cheapest option. This plan also has a better quality score. You would pay about $14 for the whole year: $0.00 each month for the premium, plus about $14 for your medicines. It has a $615 deductible, but you would not have to pay any of it because your medicines are covered right away. Your most expensive month would cost about $2.14. Medicare gives this plan a rating of 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Classic (PDP) also covers all your medicines and costs about $28 in a year, which is $14 more than the best match. Humana Value Rx Plan (PDP) also covers all your medicines and costs about $13 in a year. There are 9 other plans that cover all your medicines too. They cost between $11 and $1,297 for the year. All 12 plans are listed in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy part of the plan's list of approved pharmacies next year, and is it a preferred one?\n- Will all my medicines still be on the plan's list of covered drugs next year?",
+   "seconds": 12.1
+  },
+  "MI_SYN_019": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $715 for the whole year: $0.00 a month for the premium, plus about $715 for your drugs. The plan also has a $615 deductible. This is the amount you must pay for your drugs first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in June. After that, you pay nothing more for covered drugs that year. Your most expensive month would be about $647.25. On this plan, semaglutide 4 MG Oral Tablet needs prior authorization, which means the plan has to approve it before it pays. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Classic (PDP) also covers all your drugs and costs about $2,100 a year, which is $1,385 more than your best match. HealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $2,100 a year, which is $1,385 more than your best match. There are 6 more plans that cover all your drugs. They cost between $2,257 and $3,041 a year. There are 3 plans that do not cover semaglutide 4 MG Oral Tablet. These plans cost between $13,389 and $14,587 a year, and you would pay full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What does my doctor need to send so the plan approves semaglutide 4 MG Oral Tablet?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 15.4
+  },
+  "MI_SYN_020": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. It costs within $60 a year of the cheapest plan, so we count it as the same cost, and it has a higher quality rating. You'd pay about $636 for the year: $0.00 a month for the premium, plus about $636 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $103.26. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Value Script (PDP) also covers all your drugs and costs about $645 a year, $10 more than your best match. Humana Value Rx Plan (PDP) also covers all your drugs and costs about $625 a year. 7 more plans cover all your drugs. They cost $628 to $1,830 a year. 2 plans don't cover levothyroxine sodium 0.025 MG Oral Tablet. They cost $1,635 to $1,975 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would NDA020983 200 ACTUAT albuterol 0.09 MG/ACTUAT Metered Dose Inhaler cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 13.0
+  },
+  "MI_SYN_021": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $40 for the year: $0.00 a month for the premium, plus about $40 for your drugs. It has a $615 deductible, but with your specific drugs, you would not have to pay any of it. Your most expensive month would be about $6.20. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) also covers all your drugs and costs about $52 a year, which is $12 more than your best match. HealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $80 a year, which is $40 more than your best match. 9 other plans cover all your drugs. They cost between $136 and $1,358 for the year. All 12 plans are listed in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 11.4
+  },
+  "MI_SYN_022": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers every one of your medicines. It costs within $60 a year of the cheapest option, so we see it as having the same price. It also has a higher quality rating. You would pay about $35 for the whole year: $0.00 each month for the premium, plus about $35 for your medicines. It has a $615 deductible, but with your specific medicines you would not have to pay any of it. Your most expensive month would cost about $5.36. Medicare gives this plan 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) also covers all your medicines and costs about $13 a year. Humana Basic Rx Plan (PDP) also covers all your medicines and costs about $44 a year, which is $9 more than your best match. 9 other plans cover all your medicines too. They cost between $38 and $1,347 a year. All 12 plans are listed in the table below.\n\n### Questions to ask before you enroll\n\n- What would rivaroxaban 1 MG/ML Oral Suspension cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my medicines still be on the plan's list next year?",
+   "seconds": 12.1
+  },
+  "MI_SYN_023": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't estimate your drug costs for the year with Extra Help yet. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Value Script (PDP) has a premium of $0.00 a month with Extra Help. Humana Value Rx Plan (PDP) has a premium of $0.00 a month with Extra Help. 9 more plans cover all your drugs. With Extra Help, their premiums are $0.00 to $97.90 a month. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would furosemide 10 MG/ML Oral Solution cost on this plan?\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 11.3
+  },
+  "MI_SYN_024": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover all your drugs. You would pay about $2,100 for the year: $0.00 a month for the premium, plus about $2,100 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in September. After that you pay nothing more for covered drugs that year. Your most expensive month would be about $908.26. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nSilverScript Choice (PDP) also covers all your drugs and costs about $3,040 a year, which is $940 more than your best match. 10 plans do not cover 24 HR donepezil hydrochloride 10 MG / memantine hydrochloride 14 MG Extended Release Oral Capsule. They cost $8,888 to $10,158 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would 0.5 ML dulaglutide 1.5 MG/ML Auto-Injector cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.0
+  },
+  "MI_SYN_025": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nNone of the plans cover all your drugs. Wellcare Value Script (PDP) comes closest. It doesn't cover PMDD fluoxetine 10 MG Oral Tablet, so you'd pay full price for it, about $69 a year. That doesn't count toward the $2,100 yearly limit. You'd pay about $137 for the year: $0.00 a month for the premium, plus about $137 for your drugs. It has a $615 deductible. Your drugs cost less than that, so you'd only pay $68 of it. Your most expensive month would be about $21.08. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Value Rx Plan (PDP) doesn't cover amlodipine 10 MG / atorvastatin 80 MG Oral Tablet and costs about $949 a year. Humana Basic Rx Plan (PDP) doesn't cover amlodipine 10 MG / atorvastatin 80 MG Oral Tablet and costs about $1,020 a year. 9 plans don't cover PMDD fluoxetine 10 MG Oral Tablet and amlodipine 10 MG / atorvastatin 80 MG Oral Tablet. They cost $1,017 to $2,271 a year, paying full price for those drugs. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would insulin lispro 100 UNT/ML Injectable Solution cost on this plan?\n- What would 60 ACTUAT fluticasone propionate 0.5 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler cost on this plan?\n- Does the plan cover a drug like PMDD fluoxetine 10 MG Oral Tablet that I could ask my doctor about?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?",
+   "seconds": 13.2
+  },
+  "MI_SYN_026": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHumana Value Rx Plan (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $967 for the year: $0.00 a month for the premium, plus about $967 for your drugs. It has a $601 deductible. You pay that much for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $365.78. Medicare gives it 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Basic Rx Plan (PDP) also covers all your drugs and costs about $1,054 a year, which is $87 more than your best match. HealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $1,087 a year, which is $120 more than your best match. 3 more plans cover all your drugs. They cost $1,540 to $1,870 a year. 6 plans do not cover dapagliflozin 5 MG Oral Tablet. They cost $2,372 to $3,669 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.7
+  },
+  "MI_SYN_027": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $32 for the year: $0.00 a month for the premium, plus about $32 for your drugs. It has a $615 deductible, but with your specific drugs, you would not have to pay any of it. Your most expensive month would be about $5.00. Medicare gives this plan 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Classic (PDP) also covers all your drugs and costs about $46 a year, which is $13 more than your best match. Humana Value Rx Plan (PDP) also covers all your drugs and costs about $52 a year, which is $20 more than your best match. There are 9 other plans that cover all your drugs. They cost between $36 and $1,293 for the whole year. All 12 plans are listed in the table below.\n\n### Questions to ask before you enroll\n\n- What would montelukast 4 MG Oral Granules cost on this plan?\n- What would 60 ACTUAT fluticasone propionate 0.1 MG/ACTUAT / salmeterol 0.05 MG/ACTUAT Dry Powder Inhaler cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.5
+  },
+  "MI_SYN_028": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHealthSpring Assurance Rx (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $488 for the year: $0.00 a month for the premium, plus about $488 for your drugs. It has a $615 deductible. Your drugs cost less than that amount, so you would only pay $488 of it. Your most expensive month would be about $75.04. Medicare gives it 2.5 out of 5 stars.\n\n### Other plans to consider\n\nHumana Basic Rx Plan (PDP) also covers all your drugs and costs about $569 a year, which is $81 more than your best match. Humana Value Rx Plan (PDP) also covers all your drugs and costs about $569 a year, which is $81 more than your best match. 9 more plans cover all your drugs. They cost $676 to $1,746 a year. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 11.8
+  },
+  "MI_SYN_029": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nHumana Value Rx Plan (PDP) covers all your drugs. You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't estimate your drug costs for the year with Extra Help yet. Medicare gives it 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Basic Rx Plan (PDP) has a premium of $0.00 a month with Extra Help. HealthSpring Assurance Rx (PDP) has a premium of $0.00 a month with Extra Help. 3 more plans cover all your drugs. With Extra Help, their premiums are $41.60 to $89.30 a month. 6 plans don't cover hydralazine hydrochloride 37.5 MG / isosorbide dinitrate 20 MG Oral Tablet and levothyroxine sodium 0.137 MG Oral Tablet. With Extra Help, their premiums are $0.00 to $97.90 a month. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would 120 ACTUAT budesonide 0.16 MG/ACTUAT / formoterol fumarate 0.0045 MG/ACTUAT Metered Dose Inhaler cost on this plan?\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 12.6
+  },
+  "MI_SYN_030": {
+   "source": "llm",
+   "tries": [
+    {
+     "source": "llm",
+     "problems": []
+    }
+   ],
+   "text": "### Your best match\n\nWellcare Value Script (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $181 for the year: $0.00 a month for the premium, plus about $181 for your drugs. It has a $615 deductible, but with your specific drugs, you would not have to pay any part of it. Your most expensive month would be about $27.92. Medicare gives this plan 3.5 out of 5 stars.\n\n### Other plans to consider\n\nHealthSpring Assurance Rx (PDP) also covers all your drugs and costs about $293 a year, which is $111 more than your best match. Humana Value Rx Plan (PDP) also covers all your drugs and costs about $622 a year, which is $440 more than your best match. 5 other plans cover all your drugs. They cost $624 to $1,807 a year. 4 plans do not cover trazodone hydrochloride 300 MG Oral Tablet. They cost $415 to $1,688 a year, and you would pay full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would latanoprost 0.05 MG/ML Ophthalmic Solution cost on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "seconds": 23.9
+  }
+ }
+}
