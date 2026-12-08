@@ -1,41 +1,38 @@
 """Sends a prompt to the llm and returns the answer. What we ask and how we check the answer is in
-utils/report.py.
-
-Settings, from environment variables or a .env file at the repo root (.env is gitignored):
-    PLANWISE_LLM     ollama (default), gemini or off
-    OLLAMA_MODEL     default qwen3.5:9b
-    OLLAMA_URL       default http://localhost:11434
-    GEMINI_API_KEY   needed for gemini, from Google AI Studio
-    GEMINI_MODEL     default gemini-3.8-flash
+utils/report.py. The settings (which llm, model, key) are in utils/settings.py.
 """
 import json
-import os
-from pathlib import Path
 
 import requests
-from dotenv import load_dotenv
 
-load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+from utils import settings
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+OFF_MESSAGE = "No llm is set up. To turn it on, add a GEMINI_API_KEY to .env at the repo root (see .env.example)."
 
 
 class LLMUnavailable(Exception):
     pass
 
 
+def turned_on():
+    return provider() in ("ollama", "gemini")
+
+
 def provider():
-    return os.getenv("PLANWISE_LLM", "ollama").strip().lower()
+    return settings.llm()
 
 
 def model():
     if provider() == "gemini":
-        return os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-    return os.getenv("OLLAMA_MODEL", "qwen3.5:9b")
+        return settings.gemini_model()
+    return settings.ollama_model()
 
 
 def ollama(system, user):
-    url = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/") + "/api/chat"
+    url = settings.ollama_url() + "/api/chat"
     body = {"model": model(), "stream": False, "think": False, "options": {"temperature": 0.2},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     try:
@@ -48,7 +45,7 @@ def ollama(system, user):
 
 
 def gemini(system, user):
-    key = os.getenv("GEMINI_API_KEY")
+    key = settings.gemini_api_key()
     if not key:
         raise LLMUnavailable("No GEMINI_API_KEY set.")
     body = {"systemInstruction": {"parts": [{"text": system}]},
@@ -65,7 +62,7 @@ def gemini(system, user):
 
 
 def stream_ollama(system, messages):
-    url = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/") + "/api/chat"
+    url = settings.ollama_url() + "/api/chat"
     body = {"model": model(), "stream": True, "think": False, "options": {"temperature": 0.3},
             "messages": [{"role": "system", "content": system}] + messages}
     try:
@@ -80,7 +77,7 @@ def stream_ollama(system, messages):
 
 
 def stream_gemini(system, messages):
-    key = os.getenv("GEMINI_API_KEY")
+    key = settings.gemini_api_key()
     if not key:
         raise LLMUnavailable("No GEMINI_API_KEY set.")
     url = GEMINI_URL.replace(":generateContent", ":streamGenerateContent?alt=sse").format(model=model())
@@ -101,12 +98,18 @@ def stream_gemini(system, messages):
 
 
 def stream_chat(system, messages):
-    """A chat answer a piece at a time, for st.write_stream. messages is [{"role", "content"}]."""
+    """A chat answer a piece at a time, for st.write_stream. messages is [{"role", "content"}].
+    A request that fails partway (like a timeout) comes out as LLMUnavailable too."""
     if provider() == "gemini":
-        return stream_gemini(system, messages)
-    if provider() == "ollama":
-        return stream_ollama(system, messages)
-    raise LLMUnavailable("The llm is turned off (PLANWISE_LLM=off).")
+        pieces = stream_gemini(system, messages)
+    elif provider() == "ollama":
+        pieces = stream_ollama(system, messages)
+    else:
+        raise LLMUnavailable(OFF_MESSAGE)
+    try:
+        yield from pieces
+    except requests.RequestException as error:
+        raise LLMUnavailable(f"The request to the llm failed: {error}")
 
 
 def complete(system, user):
@@ -117,4 +120,4 @@ def complete(system, user):
             return ollama(system, user)
     except requests.RequestException as error:
         raise LLMUnavailable(f"The request to the llm failed: {error}")
-    raise LLMUnavailable("The llm is turned off (PLANWISE_LLM=off).")
+    raise LLMUnavailable(OFF_MESSAGE)

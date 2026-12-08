@@ -4,7 +4,7 @@ Same idea as the report: our code gives the model the facts (which page they're 
 told us, their results, any drug they mention), and the model only explains them in plain words.
 It doesn't pick plans or work out costs. Dollar amounts in its answers are checked against the facts.
 
-llm_api switches between Ollama and Gemini.
+llm_api switches between Ollama and Gemini. With no llm set up, the panel only shows the page tip.
 """
 import re
 
@@ -206,7 +206,8 @@ def answer(question, page):
         stream = (piece.replace("$", "\\$") for piece in llm_api.stream_chat(system, history))
         text = st.write_stream(stream).replace("\\$", "$")
     except llm_api.LLMUnavailable as error:
-        text = "Sorry, the helper isn't available right now. " + str(error)
+        print(f"helper chat: {error}", flush=True)  # the reason goes to the terminal, people using the app only see the sorry
+        text = "Sorry, the helper isn't available right now. Please try again later."
         st.write(text)
         return text
     off = unmatched_amounts(text, system)
@@ -235,6 +236,10 @@ def panel(page):
         st.markdown("**💬 PlanWise helper**")
         if tip:
             st.caption("👉 " + tip)
+        if not llm_api.turned_on():
+            # how to turn it on is in .env.example and the README, not here. people using the app don't set it up
+            st.info("The chat isn't available right now. The tips above still apply.", icon=":material/info:")
+            return
         box = st.container(height=470)
         with box:
             if not state.copilot_messages:

@@ -1,5 +1,5 @@
 """Runs the plain-language report on a few test profiles and shows what the checks found.
-Not part of the unit tests since it needs the llm (Ollama by default). About 10 to 30 seconds a profile.
+Not part of the unit tests since it needs an llm, set up in .env at the repo root (see .env.example). About 10 to 30 seconds a profile.
 
 From app/:
     python tests/eval_report.py            all profiles, with the llm
@@ -45,6 +45,8 @@ def main():
     parser.add_argument("--show", action="store_true")
     parser.add_argument("--only", default="")
     args = parser.parse_args()
+    if not args.draft and not llm_api.turned_on():
+        sys.exit(llm_api.OFF_MESSAGE + " Or run with --draft.")
     rows = []
     for name, (profile, extra_help) in profiles().items():
         if args.only not in name:

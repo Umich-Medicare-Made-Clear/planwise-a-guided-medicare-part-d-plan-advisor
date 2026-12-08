@@ -16,7 +16,7 @@ The Streamlit app. Start it from the repo root with `python run.py` (see the [ma
 | `utils/pdf_report.py` | The pdf download |
 | `utils/drug_search.py`, `utils/pharmacy_directory.py`, `utils/db.py` | Drug and pharmacy lookups from the database |
 | `utils/intake_data.py` | Builds the intake record from the answers |
-| `utils/settings.py` | Reads `PLANWISE_DEBUG` |
+| `utils/settings.py` | All the settings (llm and debug), from `.env` at the repo root. `.env.example` lists them |
 
 Tests, from `app/`:
 

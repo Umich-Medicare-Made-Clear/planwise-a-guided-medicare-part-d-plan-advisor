@@ -13,11 +13,14 @@ git clone https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicar
 cd planwise-a-guided-medicare-part-d-plan-advisor
 
 python -m venv .venv
-# mac/linux: source .venv/bin/activate
-# windows:   .venv\Scripts\activate
+# mac/linux:          source .venv/bin/activate
+# windows powershell: .venv\Scripts\Activate.ps1
+# windows cmd:        .venv\Scripts\activate.bat
 
 python run.py
 ```
+
+On mac/linux, use `python3` in place of `python` if `python` isn't found (inside the activated `.venv`, `python` works). If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Bypass` first, or use cmd.
 
 `run.py` installs the packages, downloads our data (about 15 MB) from the [data-v4 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v4), runs the tests and starts the app at http://localhost:8501. If you already have the data, it skips the download.
 
@@ -25,22 +28,19 @@ You can also run one step at a time: `python run.py setup`, `data`, `test` or `a
 
 ### The LLM (optional)
 
-An LLM rewords the plain-language summary on the results page and answers questions in the helper chat. It doesn't pick plans or work out costs. Our code does that, and it checks the LLM's wording. If there's no LLM, the app still works and shows the summary our code wrote.
+An LLM rewords the plain-language summary on the results page and answers questions in the helper chat. It doesn't pick plans or work out costs. Our code does that, and it checks the LLM's wording.
 
-By default it uses [Ollama](https://ollama.com) on your computer:
-
-```sh
-ollama pull qwen3.5:9b
-```
-
-To use Gemini instead, make a `.env` file at the repo root (it's gitignored):
+By default there's no LLM. The app still works, it shows the summary our code wrote and the helper only shows the tip for each page. To turn it on, copy `.env.example` at the repo root to `.env` (it's gitignored) and add a Gemini key from Google AI Studio:
 
 ```
-PLANWISE_LLM=gemini
-GEMINI_API_KEY=your key from Google AI Studio
+GEMINI_API_KEY=your key
 ```
 
-Other settings: `OLLAMA_MODEL` or `GEMINI_MODEL` to change the model, `PLANWISE_LLM=off` to turn it off, and `PLANWISE_DEBUG=1` to show the testing sections in the app.
+That's all it needs. To use [Ollama](https://ollama.com) on your computer instead, run `ollama pull qwen3.5:9b` and add `PLANWISE_LLM=ollama` to `.env`.
+
+### Settings
+
+All the settings are in `.env.example`, with their defaults. You can also change the model (`GEMINI_MODEL`, `OLLAMA_MODEL`), keep the LLM off even with a key (`PLANWISE_LLM=off`) and turn on the testing sections in the app (`PLANWISE_DEBUG=1`).
 
 ## What's in the repo
 
@@ -49,7 +49,7 @@ Other settings: `OLLAMA_MODEL` or `GEMINI_MODEL` to change the model, `PLANWISE_
 | `app/` | The Streamlit app. See its [README](app/README.md). |
 | `planwise_data/` | CMS data pipeline, cost engine, tests and docs. See its [README](planwise_data/README.md). |
 | `planwise_data/data/` | The database. Not in git, `run.py` downloads it. |
-| `notebooks/` | `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `data_overview.ipynb` shows every table in the database |
+| `notebooks/` | `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `evaluation.ipynb` looks at what PlanWise adds over Medicare Plan Finder and how the plain-language report does, with one saved llm run in `evaluation_llm_run.json`. `data_overview.ipynb` shows every table in the database. The saved outputs can be read on GitHub. Rerunning them needs Jupyter or VS Code with the Python extension, using the `.venv` kernel |
 | `test_data/` | 30 synthetic intake profiles |
 | `archive/` | The repo before we reorganized it. [REORGANIZATION_MAP.md](REORGANIZATION_MAP.md) shows where everything moved. |
 
