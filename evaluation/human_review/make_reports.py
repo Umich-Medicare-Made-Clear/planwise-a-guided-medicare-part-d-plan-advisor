@@ -9,6 +9,8 @@ version, or our code's draft if the llm doesn't pass the checks, same as the app
 From the repo root:
     python evaluation/human_review/make_reports.py           run the llm and write everything (about 6 minutes with Ollama)
     python evaluation/human_review/make_reports.py --saved   only rewrite the files from run.json, no llm
+    python evaluation/human_review/make_reports.py --only MI_SYN_005 MI_SYN_007
+                                                             run the llm for these profiles only, keep the rest of run.json
 
 Needs an llm set up in .env (see .env.example) unless --saved, and pip install -r evaluation/requirements.txt
 for the workbooks. Writes, next to this file:
@@ -41,7 +43,7 @@ import duckdb  # noqa: E402
 import make_workbooks  # noqa: E402
 from intake_data import ndc_choices, select_medication  # noqa: E402
 from utils import llm_api, report, results  # noqa: E402
-from utils.estimate import EXTRA_HELP, drug_names, estimate, is_pill, med_summary, pharmacy_savings  # noqa: E402
+from utils.estimate import EXTRA_HELP, drug_names, estimate, generics_listed, is_pill, med_summary, other_forms_listed, pharmacy_savings  # noqa: E402
 from utils.pdf_report import build_pdf  # noqa: E402
 from utils.ranking import add_savings, rank_plans  # noqa: E402
 
@@ -103,7 +105,8 @@ def results_page(state):
     result = estimate(state)
     extra_help = EXTRA_HELP.get(state["assistance"]) == "Yes"
     names = drug_names(state)
-    ranking = rank_plans(result, priority=state["plan_priority"], extra_help=extra_help, names=names)
+    ranking = rank_plans(result, priority=state["plan_priority"], extra_help=extra_help, names=names,
+                         generics=generics_listed(state), other_forms=other_forms_listed(state))
     add_savings(ranking, pharmacy_savings(state))
     return ranking, names, result.get("not_included", [])
 
@@ -124,11 +127,13 @@ def profiles():
     return [(p["profile_id"], p, app_state(p, connected[p["profile_id"]])) for p in raw]
 
 
-def run_all():
+def run_all(only=None):
     if not llm_api.turned_on():
         sys.exit(llm_api.OFF_MESSAGE)
     out = {"date": str(date.today()), "provider": llm_api.provider(), "model": llm_api.model(), "profiles": {}}
-    everyone = profiles()
+    if only:  # keep the other profiles from the last run
+        out = json.loads(RUN.read_text(encoding="utf-8"))
+    everyone = [x for x in profiles() if not only or x[0] in only]
     for i, (pid, _, state) in enumerate(everyone, 1):
         ranking, names, not_included = results_page(state)
         start = time.time()
@@ -137,7 +142,8 @@ def run_all():
         except llm_api.LLMUnavailable as error:
             sys.exit(f"{pid}: {error}")
         seconds = round(time.time() - start, 1)
-        out["profiles"][pid] = {"text": written["text"], "source": written["source"], "tries": written["problems"], "seconds": seconds}
+        out["profiles"][pid] = {"text": written["text"], "source": written["source"], "tries": written["problems"], "seconds": seconds,
+                                "date": str(date.today()), "model": llm_api.model()}
         print(f"{i:2}/{len(everyone)} {pid} {written['source']} {seconds}s", flush=True)
         RUN.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")  # saved as it goes
     return out
@@ -159,5 +165,6 @@ def write_files(run):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--saved", action="store_true", help="rewrite the files from run.json without the llm")
+    parser.add_argument("--only", nargs="+", metavar="PROFILE", help="run the llm for these profiles only")
     args = parser.parse_args()
-    write_files(json.loads(RUN.read_text(encoding="utf-8")) if args.saved else run_all())
+    write_files(json.loads(RUN.read_text(encoding="utf-8")) if args.saved else run_all(args.only))

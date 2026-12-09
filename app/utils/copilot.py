@@ -158,6 +158,16 @@ def estimate_facts(state, ranking, names, not_included, unlisted):
         out.append("Drugs we priced: " + ", ".join(priced) + ".")
     if missing:
         out.append("Drugs we couldn't price, so they aren't in the totals: " + ", ".join(missing) + ".")
+    generics = [f"{p['plan_name']} doesn't cover {brand} but does cover its generic, {generic}"
+                for p in ranking["plans"] for brand, generic in p["facts"].get("generic_listed", {}).items()]
+    if generics:
+        out.append("Generics: " + "; ".join(generics) + ". PlanWise still prices and ranks the drug they picked. "
+                   "Whether the generic is right for them is up to their doctor or pharmacist, so never tell them to switch.")
+    forms = [f"{p['plan_name']} doesn't cover {drug} but does cover another version of it, {other}"
+             for p in ranking["plans"] for drug, other in p["facts"].get("other_form_listed", {}).items()]
+    if forms:
+        out.append("Other versions: " + "; ".join(forms) + ". PlanWise still prices and ranks the version they picked. "
+                   "A different version needs a new prescription, so it's up to their doctor. Never tell them to switch.")
     if ranking["extra_help"]:
         out.append("Other pharmacies: with Extra Help, PlanWise doesn't check other pharmacies.")
     elif state.get("switch_pharmacy") == "Yes":

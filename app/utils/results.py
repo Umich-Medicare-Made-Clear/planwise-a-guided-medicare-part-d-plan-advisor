@@ -64,6 +64,13 @@ def approval_steps(plan, names=None):
     return steps
 
 
+def uncovered_text(f):
+    """"Farxiga 5 mg (covers the generic), Ozempic 4 mg (covers another version)" for a plan's drugs_not_covered."""
+    generics, forms = f.get("generic_listed") or {}, f.get("other_form_listed") or {}
+    return ", ".join(d + (" (covers the generic)" if d in generics else " (covers another version)" if d in forms else "")
+                     for d in f["drugs_not_covered"])
+
+
 def checks(plan, ranking, names=None):
     """Yes/no lines for the best match card, (ok, text)."""
     f = plan["facts"]
@@ -72,7 +79,7 @@ def checks(plan, ranking, names=None):
         if f["pharmacy_status"] == "out_of_network":
             out.append((False, "Doesn't take your pharmacy"))
         elif f["drugs_not_covered"]:
-            out.append((False, "Doesn't cover " + ", ".join(f["drugs_not_covered"])))
+            out.append((False, "Doesn't cover " + uncovered_text(f)))
         elif plan["group"] == 1:
             out.append((True, "Covers all your drugs"))
         if f["pharmacy_status"] == "preferred":
@@ -107,7 +114,7 @@ def side_by_side(plans, ranking, names=None):
     if has_drugs:
         rows.append(("Covers your drugs", col(lambda f, p: "Yes" if p["group"] == 1 else
                                               "No, not your pharmacy" if f["pharmacy_status"] == "out_of_network" else
-                                              "No: " + ", ".join(f["drugs_not_covered"]) if f["drugs_not_covered"] else "—")))
+                                              "No: " + uncovered_text(f) if f["drugs_not_covered"] else "—")))
         rows.append(("Approval steps", col(lambda f, p: "; ".join(approval_steps(p, names)) or "None")))
     rows.append(("Stars", col(lambda f, p: "—" if f["star_rating"] is None else f"{f['star_rating']} out of 5")))
     return rows

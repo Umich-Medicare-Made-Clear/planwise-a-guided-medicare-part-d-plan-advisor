@@ -5,7 +5,7 @@ import altair as alt
 import streamlit as st
 
 from utils import llm_api, report, results
-from utils.estimate import EXTRA_HELP, drug_names, estimate, med_summary, pharmacy_savings, unlisted_drugs
+from utils.estimate import EXTRA_HELP, drug_names, estimate, generics_listed, med_summary, other_forms_listed, pharmacy_savings, unlisted_drugs
 from utils.intake_data import collect_intake_data
 from utils.pdf_report import make_pdf
 from utils.ranking import add_savings, rank_plans
@@ -106,7 +106,8 @@ extra_help = EXTRA_HELP.get(st.session_state.get("assistance")) == "Yes"
 names = drug_names(st.session_state)
 not_included = result.get("not_included", [])
 unlisted = unlisted_drugs(st.session_state)  # typed in, not on any plan's drug list
-ranking = rank_plans(result, priority=st.session_state.get("plan_priority", "cost"), extra_help=extra_help, names=names)
+ranking = rank_plans(result, priority=st.session_state.get("plan_priority", "cost"), extra_help=extra_help, names=names,
+                     generics=generics_listed(st.session_state), other_forms=other_forms_listed(st.session_state))
 with st.spinner("Checking pharmacies near you..."):
     add_savings(ranking, pharmacy_savings(st.session_state))
 st.session_state.ranking = ranking

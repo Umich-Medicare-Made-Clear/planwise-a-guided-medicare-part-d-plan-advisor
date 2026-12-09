@@ -54,7 +54,7 @@
    "seconds": 7.2
   },
   "MI_SYN_005": {
-   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't estimate your drug costs for the year with Extra Help yet. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nSilverScript Choice (PDP) has a premium of $69.50 a month with Extra Help. 10 plans don't cover Namzaric Xr 10-14 mg. With Extra Help, their premiums are $0.00 to $97.90 a month. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would Trulicity 1.5 mg/ml cost on this plan?\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. You get Extra Help, so we compared plans by their premium after Extra Help. This plan's premium would be $0.00 a month. With Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. We can't estimate your drug costs for the year with Extra Help yet. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nSilverScript Choice (PDP) has a premium of $69.50 a month with Extra Help. 10 plans don't cover Namzaric Xr 10-14 mg. With Extra Help, their premiums are $0.00 to $97.90 a month. 6 of them cover the generic of Namzaric Xr 10-14 mg, Donepezil/Memantine XR 10-14 mg. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What would Trulicity 1.5 mg/ml cost on this plan?\n- How much would each of my drugs cost with Extra Help on this plan?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
    "source": "llm",
    "tries": [
     {
@@ -62,7 +62,9 @@
      "problems": []
     }
    ],
-   "seconds": 6.0
+   "seconds": 6.4,
+   "date": "2026-12-09",
+   "model": "qwen3.5:9b"
   },
   "MI_SYN_006": {
    "text": "### Your best match\n\nHumana Value Rx Plan (PDP) covers every one of your medicines. It has the lowest estimated cost for the year among plans that cover all your drugs. You would pay about $805 for the year: $0.00 a month for the premium, plus about $805 for your medicines. It has a $601 deductible. You pay that much for your medicines first, and then the plan starts paying its share. Your most expensive month would be about $249.30. Medicare gives it 3.0 out of 5 stars.\n\n### Other plans to consider\n\nHumana Basic Rx Plan (PDP) also covers all your drugs and costs about $881 a year, which is $76 more than your best match. Humana Premier Rx Plan (PDP) also covers all your drugs and costs about $1,814 a year, which is $1,009 more than your best match. 9 plans do not cover Fluoxetine 10 mg. They cost $938 to $1,834 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
@@ -76,7 +78,7 @@
    "seconds": 6.5
   },
   "MI_SYN_007": {
-   "text": "### Your best match\n\nHealthSpring Assurance Rx (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $2,100 for the year: $0.00 a month for the premium, plus about $2,100 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in May. After that you pay nothing more for covered drugs that year. Your most expensive month would be about $1,052.23. On this plan, Ozempic 4 mg needs prior authorization, which means the plan has to approve it before it pays. Medicare gives it 2.5 out of 5 stars.\n\n### Other plans to consider\n\nHealthSpring Extra Rx (PDP) also covers all your drugs and costs about $2,409 a year, $309 more than your best match. SilverScript Choice (PDP) also covers all your drugs and costs about $3,040 a year, $940 more than your best match. 9 plans do not cover Farxiga 5 mg and Ozempic 4 mg. They cost $3,147 to $15,133 a year, paying full price for those drugs. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What does my doctor need to send so the plan approves Ozempic 4 mg?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
+   "text": "### Your best match\n\nHealthSpring Assurance Rx (PDP) covers all your drugs. It has the lowest estimated cost for the year among the plans that cover everything you need. You would pay about $2,100 for the year: $0.00 a month for the premium, plus about $2,100 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. You would reach the $2,100 yearly limit in May. After that you pay nothing more for covered drugs that year. Your most expensive month would be about $1,052.23. On this plan, Ozempic 4 mg needs prior authorization, which means the plan has to approve it before it pays. Medicare gives it 2.5 out of 5 stars.\n\n### Other plans to consider\n\nHealthSpring Extra Rx (PDP) also covers all your drugs and costs about $2,409 a year, $309 more than your best match. SilverScript Choice (PDP) also covers all your drugs and costs about $3,040 a year, $940 more than your best match. 9 plans do not cover Farxiga 5 mg and Ozempic 4 mg. They cost $3,147 to $15,133 a year, paying full price for those drugs. 6 of them cover the generic of Farxiga 5 mg, Dapagliflozin 5 mg. 3 of them cover another version of Ozempic 4 mg, Ozempic (injectable). All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- What does my doctor need to send so the plan approves Ozempic 4 mg?\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",
    "source": "llm",
    "tries": [
     {
@@ -84,7 +86,9 @@
      "problems": []
     }
    ],
-   "seconds": 7.6
+   "seconds": 8.1,
+   "date": "2026-12-09",
+   "model": "qwen3.5:9b"
   },
   "MI_SYN_008": {
    "text": "### Your best match\n\nWellcare Classic (PDP) covers all your drugs. It costs within $60 a year of the cheapest plan, so we count it as the same cost, and it has a higher quality rating. You'd pay about $622 for the year: $0.00 a month for the premium, plus about $622 for your drugs. It has a $615 deductible. You pay that much for your drugs first, and then the plan starts paying its share. Your most expensive month would be about $98.32. Medicare gives it 3.5 out of 5 stars.\n\n### Other plans to consider\n\nWellcare Value Script (PDP) also covers all your drugs and costs about $625 a year, $3 more than your best match. Humana Value Rx Plan (PDP) also covers all your drugs and costs about $613 a year. 7 more plans cover all your drugs. They cost $624 to $1,788 a year. 2 plans don't cover Synthroid 0.025 mg. They cost $1,606 to $1,946 a year, paying full price for that drug. All 12 plans are in the table below.\n\n### Questions to ask before you enroll\n\n- Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?\n- Will all my drugs still be on the plan's drug list next year?",

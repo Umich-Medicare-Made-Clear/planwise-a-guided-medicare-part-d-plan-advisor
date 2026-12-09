@@ -33,7 +33,7 @@ STEP_QUESTION = {
     "over_quantity_limit": "How much {drug} will the plan cover at a time?",
     "indication_coverage": "Is {drug} covered for my condition?",
 }
-TERMS = ["prior authorization", "step therapy", "quantity limit", "extra help"]
+TERMS = ["prior authorization", "step therapy", "quantity limit", "extra help", "generic"]
 BANNED = ["best choice", "you should enroll", "you should choose", "you should pick", "we recommend", "i recommend",
           "don't worry", "do not worry", "guarantee", "stop taking", "side effect", "change your medication"]
 
@@ -55,7 +55,8 @@ Rules:
   step therapy: the plan may want you to try a different drug first.
   quantity limit: the plan only pays for a certain amount at a time.
   star rating: Medicare's quality score for the plan.
-- Don't bring up prior authorization, step therapy, quantity limits or Extra Help unless the draft does.
+  generic: a version of a brand drug with the same medicine.
+- Don't bring up prior authorization, step therapy, quantity limits, Extra Help or generic drugs unless the draft does. Never tell them to switch drugs.
 - Don't say "best choice" or tell them which plan to enroll in.
 - No bold. Write only the report, nothing before or after it.
 """
@@ -110,6 +111,32 @@ def step_flags(p, names):
     return seen
 
 
+def join(parts):
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def generic_parts(d, generics):
+    return [f"the generic of {d.drug(brand)}, {d.drug(generic)}" for brand, generic in generics.items()]
+
+
+def form_parts(d, forms):
+    return [f"another version of {d.drug(drug)}, {d.drug(other)}" for drug, other in forms.items()]
+
+
+def alternative_text(d, f):
+    """For a plan that doesn't cover a drug they picked but lists its generic, or another version of it (like
+    an injection instead of a pill). It says so and sends them to their doctor or pharmacist, without telling
+    them to switch."""
+    out = []
+    if f["generic_listed"]:
+        out.append(f"It does cover {join(generic_parts(d, f['generic_listed']))}, which has the same medicine. "
+                   "Ask your doctor or pharmacist if the generic is right for you.")
+    if f.get("other_form_listed"):
+        out.append(f"It does cover {join(form_parts(d, f['other_form_listed']))}. "
+                   "A different version needs a new prescription, so ask your doctor if it would work for you.")
+    return out
+
+
 def best_match(d, ranking, best, names, unlisted=()):
     f = best["facts"]
     codes = {r["code"]: r for r in best["reasons"]}
@@ -142,6 +169,7 @@ def best_match(d, ranking, best, names, unlisted=()):
             out.append(f"None of the plans cover all your drugs. {d.name(best)} comes closest. It doesn't cover {d.drug_list(f['drugs_not_covered'])}, "
                        f"so you'd pay full price for {plural(len(f['drugs_not_covered']), 'it', 'them')}, about "
                        f"{d.plan(best, 'uncovered', yearly(f['not_covered_cost']))} a year. That doesn't count toward the {d.code('rule.cap', '$2,100')} yearly limit.")
+            out += alternative_text(d, f)
         if unlisted and best["group"] != 1:
             out.append(off_list)
 
@@ -214,6 +242,8 @@ def other_plans(d, ranking, best, shown):
             missing = (f"doesn't take your pharmacy" if f["pharmacy_status"] == "out_of_network"
                        else f"doesn't cover {d.drug_list(f['drugs_not_covered'])}")
             out.append(f"{d.name(p)} {missing} and costs about {d.plan(p, 'total', yearly(f['annual_total']))} a year.")
+            if f["pharmacy_status"] != "out_of_network":
+                out += alternative_text(d, f)
 
     rest = [p for p in ranking["plans"] if p is not best and p not in shown]
     if not has_drugs:
@@ -246,6 +276,14 @@ def other_plans(d, ranking, best, shown):
                 line += f". {plural(n, 'It costs', 'They cost')} {range_text(d, key, [p['facts']['annual_total'] for p in plans], yearly)} a year"
                 if key == "range.uncovered":
                     line += ", paying full price for " + plural(len(drugs), "that drug", "those drugs")
+            if key == "range.uncovered":
+                for field, parts, key in (("generic_listed", generic_parts, "count.generic"), ("other_form_listed", form_parts, "count.form")):
+                    having = [p for p in plans if p["facts"].get(field)]
+                    if having:
+                        listed = join(parts(d, dict(sorted({a: b for p in having for a, b in p["facts"][field].items()}.items()))))
+                        k = len(having)
+                        line += (f". {d.code(key, k)} of them {plural(k, 'covers', 'cover')} {listed}" if n > 1
+                                 else f". It does cover {listed}")
             out.append(line + ".")
         unknown = [p for p in rest if p["group"] == 3]
         if unknown:
@@ -265,7 +303,14 @@ def questions(d, ranking, best, names, not_included, unlisted=()):
     if ranking["extra_help"] and ranking["has_drugs"]:
         asks.append("How much would each of my drugs cost with Extra Help on this plan?")
     if best["group"] == 2 and best["facts"]["drugs_not_covered"] and best["facts"]["pharmacy_status"] != "out_of_network":
-        asks.append(f"Does the plan cover a drug like {d.drug_list(best['facts']['drugs_not_covered'])} that I could ask my doctor about?")
+        generics, forms = best["facts"]["generic_listed"], best["facts"].get("other_form_listed", {})
+        for brand, generic in generics.items():
+            asks.append(f"Would the generic, {d.drug(generic)}, work for me instead of {d.drug(brand)}?")
+        for drug, other in forms.items():
+            asks.append(f"Would {d.drug(other)} work for me instead of {d.drug(drug)}?")
+        others = [x for x in best["facts"]["drugs_not_covered"] if x not in generics and x not in forms]
+        if others:
+            asks.append(f"Does the plan cover a drug like {d.drug_list(others)} that I could ask my doctor about?")
     if ranking["has_drugs"]:
         asks.append("Is my pharmacy in the plan's network next year, and is it a preferred pharmacy?")
         asks.append("Will all my drugs still be on the plan's drug list next year?")

@@ -37,6 +37,21 @@ class Ranking(unittest.TestCase):
         self.assertIn("lowest_cost", codes(result, "covered"))
         self.assertIn("drugs_not_covered", codes(result, "cheap_uncovered"))
 
+    def test_generic_note_keeps_order(self):
+        # Plan cheap doesn't cover the brand but lists its generic. It gets a note, and still goes after the plan that covers the brand
+        plans = {"plans": [plan("cheap", 500, [("not_covered", "brand x")]), plan("covered", 900)]}
+        generics = {("S1", "cheap", "0"): {"brand x": "Generic X 5 mg"}, ("S1", "covered", "0"): {"brand x": "Generic X 5 mg"}}
+        result = rank_plans(plans, info={}, names={"brand x": "Brand X 5 mg"}, generics=generics)
+        self.assertEqual(order(result), ["covered", "cheap"])
+        cheap = next(p for p in result["plans"] if p["plan_id"] == "cheap")
+        self.assertEqual(cheap["facts"]["generic_listed"], {"Brand X 5 mg": "Generic X 5 mg"})
+        note = next(r["text"] for r in cheap["reasons"] if r["code"] == "generic_listed")
+        self.assertIn("Generic X 5 mg", note)
+        self.assertIn("doctor or pharmacist", note)
+        # a plan that covers the brand doesn't get the note
+        self.assertNotIn("generic_listed", codes(result, "covered"))
+        self.assertEqual(next(p for p in result["plans"] if p["plan_id"] == "covered")["facts"]["generic_listed"], {})
+
     def test_fewer_uncovered_drugs_first(self):
         plans = {"plans": [plan("two", 500, [("not_covered", "x"), ("not_covered", "y")]), plan("one", 900, [("not_covered", "x")])]}
         self.assertEqual(order(rank_plans(plans, info={})), ["one", "two"])

@@ -37,6 +37,35 @@ class Draft(unittest.TestCase):
         self.assertIn("Plan 1", filled)
         self.assertIn("don't cover drug y", filled.replace("doesn't", "don't"))
 
+    def test_generic_listed(self):
+        # no plan covers the brand, the best match lists its generic: the report says so and the question asks about it
+        plans = [plan("1", 900, flags=[("not_covered", "brand x")]), plan("2", 1200, flags=[("not_covered", "brand x")])]
+        generics = {("S1", "1", "0"): {"brand x": "Generic X 5 mg"}}
+        r = rank_plans({"plans": plans}, info=info(**{"1": 3, "2": 3}), names={"brand x": "Brand X 5 mg"}, generics=generics)
+        draft, values = report.build(r, {"brand x": "Brand X 5 mg"})
+        text = report.fill(draft, values)
+        self.assertIn("It does cover the generic of Brand X 5 mg, Generic X 5 mg", text)
+        self.assertIn("Ask your doctor or pharmacist if the generic is right for you.", text)
+        self.assertIn("Would the generic, Generic X 5 mg, work for me instead of Brand X 5 mg?", text)
+        self.assertEqual(report.check(draft, draft, values), [])
+        # the llm can't bring up generics when the draft doesn't
+        plain_draft, plain_values = report.build(ranking(), {})
+        self.assertTrue(any("generic" in x for x in report.check(plain_draft + " Ask about the generic.", plain_draft, plain_values)))
+
+    def test_other_version_listed(self):
+        # the plan doesn't list the pill they picked but lists the injection: a note and a question, no switching advice
+        plans = [plan("1", 900, flags=[("not_covered", "pill x")]), plan("2", 1200, flags=[("not_covered", "pill x")])]
+        forms = {("S1", "1", "0"): {"pill x": "Drug X (injectable)"}}
+        r = rank_plans({"plans": plans}, info=info(**{"1": 3, "2": 3}), names={"pill x": "Drug X 4 mg"}, other_forms=forms)
+        best = r["plans"][0]
+        self.assertEqual(best["facts"]["other_form_listed"], {"Drug X 4 mg": "Drug X (injectable)"})
+        self.assertIn("other_form_listed", [x["code"] for x in best["reasons"]])
+        draft, values = report.build(r, {"pill x": "Drug X 4 mg"})
+        text = report.fill(draft, values)
+        self.assertIn("It does cover another version of Drug X 4 mg, Drug X (injectable).", text)
+        self.assertIn("Would Drug X (injectable) work for me instead of Drug X 4 mg?", text)
+        self.assertEqual(report.check(draft, draft, values), [])
+
     def test_drug_not_in_our_list(self):
         # a drug they typed in: the best match says it's not covered by any plan, and there's a question about it
         draft, values = report.build(ranking(), {}, (), ["Mystery 5 mg"])

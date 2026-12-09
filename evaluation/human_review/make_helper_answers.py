@@ -7,6 +7,8 @@ question is asked on its own, as the first question in the chat.
 
 From the repo root:
     python evaluation/human_review/make_helper_answers.py           ask the llm (about 3 minutes with Ollama)
+    python evaluation/human_review/make_helper_answers.py MI_SYN_005 MI_SYN_007
+                                                                    only these profiles, keep the rest of helper_run.json
 
 Needs an llm set up in .env (see .env.example). Writes helper_run.json next to this file (the questions,
 answers and the amount check), then has make_workbooks.py remake the reviewers' workbooks in raters/,
@@ -55,12 +57,14 @@ def ask(state, question):
             "amounts_not_in_results": copilot.unmatched_amounts(text, system)}
 
 
-def run_all():
+def run_all(only=None):
     if not llm_api.turned_on():
         sys.exit(llm_api.OFF_MESSAGE)
     out = {"date": str(date.today()), "provider": llm_api.provider(), "model": llm_api.model(), "profiles": {}}
+    if only:  # keep the other profiles from the last run
+        out = json.loads(RUN.read_text(encoding="utf-8"))
     everyone = {pid: state for pid, _, state in make_reports.profiles()}
-    for pid in PICKED:
+    for pid in [p for p in PICKED if not only or p in only]:
         state = dict(everyone[pid])
         ranking, names, not_included = make_reports.results_page(state)
         state.update(ranking=ranking, not_included=not_included)  # what the results page saves for the helper
@@ -76,5 +80,5 @@ def run_all():
 
 
 if __name__ == "__main__":
-    run_all()
+    run_all(sys.argv[1:])
     make_workbooks.build_all()

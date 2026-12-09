@@ -14,6 +14,11 @@ How plans are ordered:
 
 Each plan gets reasons (a code, a plain sentence and the numbers behind it) and the result has a
 "method" list, so the llm report can explain the order to someone new to insurance.
+
+If a plan doesn't cover a brand drug they picked but does list its generic, the plan gets a note
+saying so (generic_listed). Same if it lists another version of the drug, like Ozempic as an injection
+when they picked the pill (other_form_listed). The order still goes by the drug they picked: whether the
+generic or another version is right for them is up to their doctor or pharmacist.
 """
 from decimal import Decimal
 
@@ -43,6 +48,22 @@ def dollars(x):
     return f"${x:,.0f}"
 
 
+def generic_note(generics):
+    """'It does cover the generic of Farxiga 5 mg, Dapagliflozin 5 mg. ...' for a plan's generic_listed."""
+    parts = [f"the generic of {brand}, {generic}" for brand, generic in generics.items()]
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return (f"It does cover {listed}. The generic has the same medicine. "
+            "Ask your doctor or pharmacist if it's right for you.")
+
+
+def other_form_note(forms):
+    """'It does cover another version of Ozempic 4 mg, Ozempic (injectable). ...' for a plan's other_form_listed."""
+    parts = [f"another version of {drug}, {other}" for drug, other in forms.items()]
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return (f"It does cover {listed}. A different version needs a new prescription, "
+            "so ask your doctor if it would work for you.")
+
+
 def plan_info():
     """Star rating and premium with Extra Help for each plan, from reference.plan_landscape."""
     from utils.db import records
@@ -66,14 +87,22 @@ def reason(row, code, text, **numbers):
     row["reasons"].append({"code": code, "text": text, **numbers})
 
 
-def build_row(p, info, extra_help, names):
-    extra = info.get((p["contract_id"], p["plan_id"], p["segment_id"]), {})
-    uncovered = sorted({names.get(f["medication"], f["medication"]) for f in p["flags"] if f["code"] == "not_covered"})
+def build_row(p, info, extra_help, names, generics, other_forms):
+    key = (p["contract_id"], p["plan_id"], p["segment_id"])
+    extra = info.get(key, {})
+    not_covered = {f["medication"] for f in p["flags"] if f["code"] == "not_covered"}
+    uncovered = sorted({names.get(m, m) for m in not_covered})
+    # brand drugs this plan doesn't cover but whose generic it lists: {"Farxiga 5 mg": "Dapagliflozin 5 mg"}
+    generic = {names.get(m, m): g for m, g in generics.get(key, {}).items() if m in not_covered}
+    # another version of the drug, when there's no generic note for it: {"Ozempic 4 mg": "Ozempic (injectable)"}
+    other_form = {names.get(m, m): o for m, o in other_forms.get(key, {}).items()
+                  if m in not_covered and names.get(m, m) not in generic}
     out_of_network = any(f["code"] == "pharmacy_out_of_network" for f in p["flags"])
     steps = [{"medication": names.get(f["medication"], f["medication"]), "code": f["code"], "text": STEPS[f["code"]]}
              for f in p["flags"] if f["code"] in STEPS]
     if out_of_network:
         uncovered = [names.get(d["medication_name"], d["medication_name"]) for d in p.get("medication_inputs", [])]
+        generic, other_form = {}, {}
     if p["annual_total"] is None:
         group = 3
     elif uncovered or out_of_network:
@@ -92,7 +121,7 @@ def build_row(p, info, extra_help, names):
             "annual_total": p["annual_total"], "annual_premium": p["annual_premium"], "monthly_premium": p["premium"],
             "annual_drug_cost": p["annual_medication_cost"], "deductible": p["deductible"], "deductible_paid": p.get("deductible_paid"),
             "highest_month": p.get("peak_monthly_total"), "cap_reached_on": p.get("cap_reached_on"),
-            "not_covered_cost": p.get("not_covered_cost"), "drugs_not_covered": uncovered,
+            "not_covered_cost": p.get("not_covered_cost"), "drugs_not_covered": uncovered, "generic_listed": generic, "other_form_listed": other_form,
             "pharmacy_status": p.get("pharmacy_status"), "extra_steps": steps,
             "star_rating": extra.get("star_rating"), "extra_help_monthly_premium": lis,
             "why_no_estimate": p["unavailable_reasons"],
@@ -154,16 +183,19 @@ def order_covered(rows, priority, extra_help):
     return near + tie_order(rest)
 
 
-def rank_plans(result, priority="cost", extra_help=False, info=None, names=None):
+def rank_plans(result, priority="cost", extra_help=False, info=None, names=None, generics=None, other_forms=None):
     """Ranked plans with reasons. result is what compare_plans() returns. names maps the engine's drug
-    names to the ones the person picked ("Farxiga 10 mg"), for the reason sentences."""
+    names to the ones the person picked ("Farxiga 10 mg"), for the reason sentences. generics is
+    estimate.generics_listed(), for the note on plans that list the generic of a brand they don't cover, and
+    other_forms is estimate.other_forms_listed(), for plans that list another version of the drug."""
     info = plan_info() if info is None else info
     names = names or {}
+    generics, other_forms = generics or {}, other_forms or {}
     priority = PRIORITIES.get(priority, priority)  # page 4 answer or the short code
     has_drugs = any(p.get("medication_inputs") or p["flags"] or p.get("annual_medication_cost") for p in result["plans"])
     if priority not in PRIORITY_TEXT or not has_drugs:  # with no drugs it's premium only
         priority = "cost"
-    rows = [build_row(p, info, extra_help, names) for p in result["plans"]]
+    rows = [build_row(p, info, extra_help, names, generics, other_forms) for p in result["plans"]]
     covered = order_covered([r for r in rows if r["group"] == 1], priority, extra_help)
     partial = sorted([r for r in rows if r["group"] == 2],
                      key=lambda r: (len(r["facts"]["drugs_not_covered"]), r["cost_used_for_ranking"]))
@@ -200,6 +232,10 @@ def rank_plans(result, priority="cost", extra_help=False, info=None, names=None)
                 names = ", ".join(f["drugs_not_covered"])
                 reason(r, "drugs_not_covered", f"Doesn't cover {names}. You'd pay full price, about {dollars(f['not_covered_cost'])} a year, "
                        "and it doesn't count toward the $2,100 yearly limit.", drugs=f["drugs_not_covered"], amount=f["not_covered_cost"])
+                if f["generic_listed"]:
+                    reason(r, "generic_listed", generic_note(f["generic_listed"]), generics=f["generic_listed"])
+                if f["other_form_listed"]:
+                    reason(r, "other_form_listed", other_form_note(f["other_form_listed"]), forms=f["other_form_listed"])
         else:
             reason(r, "no_estimate", "We couldn't estimate this plan.", details=f["why_no_estimate"])
         r["reasons"] += ordering
