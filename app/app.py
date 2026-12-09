@@ -64,15 +64,21 @@ page = st.navigation(
 # you scroll
 st.html("""<style>
 html { font-size: 18px; }
-[data-testid="stMainBlockContainer"] { max-width: 1650px; margin: 0 auto; padding-top: 2.5rem; padding-left: 3rem; padding-right: 3rem; }
+[data-testid="stMainBlockContainer"] { max-width: 1650px; margin: 0 auto; padding-top: 4.5rem; padding-left: 3rem; padding-right: 3rem; }
 [data-testid="stCaptionContainer"] { font-size: 0.95rem; }
 .stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button { min-height: 2.8rem; }
 /* the helper: smaller text and buttons around the chat, the chat itself stays full size */
 .st-key-copilot_side [data-testid="stCaptionContainer"], .st-key-copilot_side .stButton button,
 .st-key-copilot_side [data-testid="stButtonGroup"] button { font-size: 0.8rem; }
 .st-key-copilot_side .stButton button { min-height: 2rem; padding-top: 0.1rem; padding-bottom: 0.1rem; }
+/* pinned just under Streamlit's header bar (3.75rem), and the chat box sized to the window so the
+   whole helper fits on screen, from the hide button down to where you type */
 div[data-testid="stColumn"]:has(.st-key-copilot_side) {
-    position: sticky; top: 3.5rem; align-self: flex-start; max-height: calc(100vh - 4.5rem); overflow-y: auto;
+    position: sticky; top: 4.25rem; align-self: flex-start; max-height: calc(100vh - 4.75rem); overflow-y: auto;
+}
+[data-testid="stLayoutWrapper"]:has(> .st-key-copilot_chat), .st-key-copilot_chat {
+    height: clamp(10rem, calc(100vh - 26.5rem), 40rem) !important;
+    flex: 0 0 auto !important; min-height: 0 !important; max-height: none !important;
 }
 </style>""")
 

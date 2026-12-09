@@ -49,9 +49,17 @@ All the settings are in `.env.example`, with their defaults. You can also change
 | `app/` | The Streamlit app. See its [README](app/README.md). |
 | `planwise_data/` | CMS data pipeline, cost engine, tests and docs. See its [README](planwise_data/README.md). |
 | `planwise_data/data/` | The database. Not in git, `run.py` downloads it. |
-| `evaluation/` | Everything for evaluating PlanWise. `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `evaluation.ipynb` looks at what PlanWise adds over Medicare Plan Finder and how the plain-language report does, with one saved llm run in `evaluation_llm_run.json`. `data_overview.ipynb` shows every table in the database. The saved outputs can be read on GitHub. Rerunning them needs Jupyter or VS Code with the Python extension, using the `.venv` kernel. `human_review/` has PlanWise's final report for each of the 30 test profiles and the guide for rating them by hand next to Medicare Plan Finder |
+| `evaluation/` | Everything for evaluating PlanWise. `verification.ipynb` is how we checked the results (data checks, hand-worked cost cases, the 30 test profiles, the ranking, the tests). `evaluation.ipynb` looks at what PlanWise adds over Medicare Plan Finder and how the plain-language report does, with one saved llm run in `evaluation_llm_run.json`. `data_overview.ipynb` shows every table in the database. The saved outputs can be read on GitHub. Rerunning them needs Jupyter or VS Code with the Python extension, using the `.venv` kernel. `human_review/` has PlanWise's final report for each of the 30 test profiles, the rating guide (`rubric.md`) and one Excel workbook per reviewer in `raters/` (see [Human review](#human-review) below). Remaking the workbooks or reading them in the notebook also needs `pip install -r evaluation/requirements.txt` |
 | `test_data/` | 30 synthetic intake profiles |
 | `archive/` | The repo before we reorganized it. [REORGANIZATION_MAP.md](REORGANIZATION_MAP.md) shows where everything moved. |
+
+## Human review
+
+The 4 of us rated PlanWise's final report (the "Download this report" pdf) for the same 5 test profiles, picked to cover different situations. We rated it with **PEMAT-P only**, the Patient Education Materials Assessment Tool for Printable Materials from AHRQ, and not with items we made up. Our first draft had items like "shows the yearly cost" and "says which drugs are covered", but those check what we built the app to do, so we'd mostly be grading ourselves. PEMAT-P is a standard checklist for how understandable and actionable patient materials are: 24 items (word choice, numbers, organization, layout, visual aids, and whether it says what to do next), each Agree or Disagree (or N/A where allowed). The scores are the % of items rated Agree, one for understandability and one for actionability.
+
+We also rated the helper chat's answers to 5 questions per profile with our own 1 to 5 items (correct, plain words, answers the question, stays in its lane), since PEMAT doesn't cover a chat. How we rated is in `evaluation/human_review/rubric.md`, and section 5 of `evaluation/evaluation.ipynb` has the numbers.
+
+PEMAT-P: Shoemaker SJ, Wolf MS, Brach C. *Patient Education Materials Assessment Tool for Printable Materials (PEMAT-P)*. Rockville, MD: Agency for Healthcare Research and Quality; October 2013. AHRQ Publication No. 14-0002-EF. [ahrq.gov/health-literacy/patient-education/pemat-p.html](https://www.ahrq.gov/health-literacy/patient-education/pemat-p.html)
 
 ## Data
 

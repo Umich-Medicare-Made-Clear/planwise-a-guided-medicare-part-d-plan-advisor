@@ -9,8 +9,8 @@ From the repo root:
     python evaluation/human_review/make_helper_answers.py           ask the llm (about 3 minutes with Ollama)
 
 Needs an llm set up in .env (see .env.example). Writes helper_run.json next to this file (the questions,
-answers and the amount check), then has make_reports.py remake review/ and rating_sheet.csv, which put
-the answers on a last page of these 10 profiles' pdfs and add the helper columns to the sheet.
+answers and the amount check), then has make_workbooks.py remake the reviewers' workbooks in raters/,
+which show the answers next to these 10 profiles' reports.
 """
 import json
 import sys
@@ -21,9 +21,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import make_reports  # noqa: E402  same profiles and results page code as the reports
+import make_workbooks  # noqa: E402
 from utils import copilot, llm_api  # noqa: E402
 
-RUN = make_reports.HELPER_RUN
+RUN = make_workbooks.HELPER_RUN
 PAGE = "Your recommendations"
 
 # picked to cover the different situations: pharmacy savings, a $0 plan, Extra Help, approval steps,
@@ -76,4 +77,4 @@ def run_all():
 
 if __name__ == "__main__":
     run_all()
-    make_reports.write_files(json.loads(make_reports.RUN.read_text(encoding="utf-8")))
+    make_workbooks.build_all()

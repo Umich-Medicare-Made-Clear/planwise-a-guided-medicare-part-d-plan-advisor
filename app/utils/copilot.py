@@ -285,7 +285,7 @@ def panel(page):
             # how to turn it on is in .env.example and the README, not here. people using the app don't set it up
             st.info("The chat isn't available right now. The tips above still apply.", icon=":material/info:")
             return
-        box = st.container(height=470)
+        box = st.container(height=470, key="copilot_chat")  # app.py sizes it to the window
         with box:
             if not state.copilot_messages:
                 st.chat_message("assistant").write("Hi! I can explain words like premium or deductible, "
