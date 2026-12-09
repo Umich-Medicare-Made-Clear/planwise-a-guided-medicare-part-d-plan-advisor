@@ -125,7 +125,8 @@ def plan_key(p):
 
 
 def compare_rows(ranking, current=None):
-    """One row per plan for the comparison bar chart. With Extra Help or no drugs it's the monthly premium."""
+    """One row per plan for the comparison bar chart. With Extra Help or no drugs it's the monthly premium.
+    "premium" is the monthly premium for the tooltip when the bars show the yearly total."""
     extra_help, has_drugs = ranking["extra_help"], ranking["has_drugs"]
     if extra_help:
         field, title, money = "extra_help_monthly_premium", "Monthly premium with Extra Help", monthly
@@ -147,6 +148,7 @@ def compare_rows(ranking, current=None):
             "value": float(value or 0), "label": money(value) if value is not None else "No estimate",
             "group": p["group_label"], "color": GROUP_COLORS[p["group"]], "best": p is best,
             "stars": "—" if p["facts"]["star_rating"] is None else str(p["facts"]["star_rating"]),
+            "premium": "No premium listed" if p["facts"]["monthly_premium"] is None else monthly(p["facts"]["monthly_premium"]),
         })
     return rows, title
 

@@ -52,6 +52,19 @@ class Draft(unittest.TestCase):
         plain_draft, plain_values = report.build(ranking(), {})
         self.assertTrue(any("generic" in x for x in report.check(plain_draft + " Ask about the generic.", plain_draft, plain_values)))
 
+    def test_plans_with_generic_named(self):
+        # the "N plans don't cover" line names the plans that cover the generic, or says all of them do
+        plans = [plan(str(i), 1000 + 100 * i) for i in range(3)]
+        plans += [plan(str(i), 2000 + 100 * i, flags=[("not_covered", "brand x")]) for i in (5, 6, 7)]
+        names = {"brand x": "Brand X 5 mg"}
+        for having, expected in (("67", "Plan 6 and Plan 7 cover the generic of Brand X 5 mg, Generic X 5 mg"),
+                                 ("567", "All of them cover the generic of Brand X 5 mg, Generic X 5 mg")):
+            generics = {("S1", pid, "0"): {"brand x": "Generic X 5 mg"} for pid in having}
+            r = rank_plans({"plans": plans}, info=info(**{p["plan_id"]: 3 for p in plans}), names=names, generics=generics)
+            draft, values = report.build(r, names)
+            self.assertIn(expected, report.fill(draft, values))
+            self.assertEqual(report.check(draft, draft, values), [])
+
     def test_other_version_listed(self):
         # the plan doesn't list the pill they picked but lists the injection: a note and a question, no switching advice
         plans = [plan("1", 900, flags=[("not_covered", "pill x")]), plan("2", 1200, flags=[("not_covered", "pill x")])]

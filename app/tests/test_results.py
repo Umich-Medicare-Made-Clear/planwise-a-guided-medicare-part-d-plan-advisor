@@ -73,6 +73,7 @@ class Results(unittest.TestCase):
         self.assertTrue(rows[0]["best"] and rows[0]["plan"].endswith("(best match)"))
         self.assertEqual(title, "Estimated total for the year")
         self.assertEqual(rows[-1]["color"], results.ORANGE)  # doesn't cover drug y
+        self.assertTrue(all(r["premium"].startswith("$") for r in rows))  # for the tooltip
 
     def test_versus_current_plan(self):
         r = ranking()

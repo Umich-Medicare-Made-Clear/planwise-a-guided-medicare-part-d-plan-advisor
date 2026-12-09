@@ -70,63 +70,63 @@
   "MI_SYN_005": [
    {
     "question": "Why is this plan my best match?",
-    "answer": "PlanWise chose Wellcare Classic as your best match because it covers all your drugs and has the lowest monthly premium of $0.00 with Extra Help. We ranked it first among plans that cover everything you need, and it also has a quality rating of 3.5 out of 5 stars. You can see more details about why we picked this plan in the section called \"Why we ranked each top plan where it is.\"",
-    "seconds": 4.5,
+    "answer": "PlanWise picked Wellcare Classic as your best match because it covers all your drugs and has the lowest monthly premium of $0.00 for you with Extra Help. It also has a quality rating of 3.5 out of 5 stars from Medicare. We ranked it first among plans that cover everything you need.",
+    "seconds": 4.2,
     "amounts_not_in_results": []
    },
    {
     "question": "What is a deductible, and will I have to pay it with this plan?",
-    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. Your results say that with Extra Help, each refill costs at most $5.10 for a generic drug and $12.65 for a brand drug on any plan. Because of this help, you would not have to pay a separate deductible amount for your covered drugs this year. If you have questions about how much you might pay in specific months, look at the \"Your year, month by month\" section on the page.",
-    "seconds": 3.8,
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. Your details say you get Extra Help, which lowers your costs, but they do not list a specific deductible amount or say if you must pay one this year. For exact numbers on how much you would pay, please ask 1-800-MEDICARE (1-800-633-4227) or call the plan directly.",
+    "seconds": 3.7,
     "amounts_not_in_results": []
    },
    {
     "question": "Would a different pharmacy save me money?",
-    "answer": "PlanWise checked only CENTRAL PHARMACY - MLK LLC for you. With Extra Help, we do not check other pharmacies to see if they would save money. You can ask the plan directly if your current pharmacy is in their network next year. To change your pharmacy or enroll in a new plan, use Medicare's Plan Finder at medicare.gov/plan-compare or call 1-800-MEDICARE (1-800-633-4227).",
-    "seconds": 3.8,
+    "answer": "PlanWise checked only CENTRAL PHARMACY - MLK LLC for you. With Extra Help, we do not check other pharmacies to see if they would save you money. You can ask the plan directly if your current pharmacy is in their network next year. To change your pharmacy or find a new one, please call 1-800-MEDICARE at 1-800-633-4227.",
+    "seconds": 3.6,
     "amounts_not_in_results": []
    },
    {
     "question": "Is Trulicity 1.5 mg/ml included in my cost estimate?",
-    "answer": "No, Trulicity 1.5 mg/ml is not included in your cost estimate because we can only price pills right now. It is listed as a drug you take, but since it is an injection, PlanWise could not calculate its cost for the year. You will need to ask each plan directly what it would cost for this medication.",
+    "answer": "No, Trulicity is not included in your cost estimate because we can only price pills right now. We listed it in your results but couldn't put a dollar amount on it. You will need to ask each plan directly what it would cost for this medicine. The note about drugs we couldn't price is at the bottom of your report.",
     "seconds": 3.3,
     "amounts_not_in_results": []
    },
    {
     "question": "Should I stop taking Escitalopram 5 mg to save money?",
-    "answer": "We cannot tell you to stop taking any medicine, and you should always ask your doctor or pharmacist before changing how you take your drugs. PlanWise only helps compare costs for plans that cover the medicines you already need. If you want to see if a different plan covers Escitalopram at a lower price, look at the \"Your recommendations\" page and click on other plans to check their details.",
-    "seconds": 3.5,
+    "answer": "No, you should not stop taking any medicine without talking to your doctor first. We do not give medical advice about your health or which drugs you need. Please ask your doctor or pharmacist if you have questions about stopping a medication. PlanWise only helps you compare costs for the medicines you already take.",
+    "seconds": 3.2,
     "amounts_not_in_results": []
    }
   ],
   "MI_SYN_007": [
    {
     "question": "Why is this plan my best match?",
-    "answer": "PlanWise picked HealthSpring Assurance Rx as your best match because it has the lowest estimated cost for the year among all plans that cover your drugs. You would pay about $2,100 total, which includes a $0 monthly premium and drug costs after you meet the deductible. It also covers every medication on your list, including Ozempic, Metoprolol, and Farxiga.",
-    "seconds": 4.4,
+    "answer": "PlanWise picked HealthSpring Assurance Rx as your best match because it covers all your drugs and has the lowest estimated cost for the year among those plans. You would pay about $2,100 total, which includes a $0 monthly premium and costs for your medications. It is ranked first because it meets our main goal of finding the cheapest option that still covers everything you need.",
+    "seconds": 4.5,
     "amounts_not_in_results": []
    },
    {
     "question": "What is a deductible, and will I have to pay it with this plan?",
-    "answer": "A deductible is the amount you must pay for your drugs before the plan starts paying its share. With HealthSpring Assurance Rx, you would pay $615 for your drugs first. After you reach that amount, the plan helps pay for the rest of your covered drugs until you hit the yearly limit.",
-    "seconds": 3.2,
+    "answer": "A deductible is the amount you pay for your drugs before the plan starts paying its share. With HealthSpring Assurance Rx, you would pay $615 first. After you reach that amount, the plan helps pay for more of your covered drugs until you hit the yearly limit.",
+    "seconds": 3.1,
     "amounts_not_in_results": []
    },
    {
     "question": "Would a different pharmacy save me money?",
-    "answer": "PlanWise checked five pharmacies near your current one that accept all 12 plans. We found savings at some of them, but we didn't say which specific pharmacy would be cheapest for you. To see if switching saves money, look at the \"Other pharmacies\" section in your results and click the links there. You can also call 1-800-MEDICARE (1-800-633-4227) to compare prices at different locations.",
-    "seconds": 3.7,
+    "answer": "Yes, PlanWise checked five nearby pharmacies that accept all 12 plans to see if they would save you money. We found savings for some plans at one of those locations. You can see the reasons in the notes on the page. To change your pharmacy, use the \"Change\" button next to your pharmacy details at the top of the page.",
+    "seconds": 3.3,
     "amounts_not_in_results": []
    },
    {
     "question": "Is Ozempic 4 mg included in my cost estimate?",
-    "answer": "Yes, we priced Ozempic 4 mg for your cost estimate. It is one of the drugs listed under \"Drugs we priced\" in your results. We also see it in your list of added medications. If you need more details about how much you pay for it, check the \"Your best match\" card or the table showing your top plans side by side.",
-    "seconds": 3.4,
+    "answer": "Yes, Ozempic 4 mg is included in your cost estimate. We priced this drug along with Metoprolol and Farxiga for your best match plan. Even though the plan needs to approve it first, we still counted its cost in our yearly total.",
+    "seconds": 3.1,
     "amounts_not_in_results": []
    },
    {
     "question": "Should I stop taking Ozempic 4 mg to save money?",
-    "answer": "No, you should not stop taking your medicine without talking to your doctor first. PlanWise only compares costs for drugs that are already on your list, and it does not give medical advice about which pills to take or stop. Please ask your doctor or pharmacist if Ozempic is right for you. If you want to see how much this drug costs under different plans, look at the \"Your best match\" card on the page.",
+    "answer": "No, please do not stop taking your medicine without asking your doctor first. We cannot give medical advice about your health or drugs. PlanWise only compares costs for the plans you chose and lists the drugs you already added. To talk about stopping Ozempic or switching to a different version, ask your doctor or pharmacist. You can still see cost estimates for other versions of this drug in your results if you want to compare them.",
     "seconds": 3.6,
     "amounts_not_in_results": []
    }

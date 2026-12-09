@@ -211,7 +211,9 @@ def facts(state, page):
         out += estimate_facts(state, ranking, names, not_included, unlisted)
         rows, title = results.compare_rows(ranking)
         out.append(f"All plans in rank order ({title}):\n" + "\n".join(
-            f"{r['rank']}. {r['plan']}: {r['label']}, {r['group']}, {r['stars']} stars" for r in rows))
+            f"{r['rank']}. {r['plan']}: {r['label']}"
+            + ("" if "premium" in title.lower() else f", premium {r['premium']} a month")
+            + f", {r['group']}, {r['stars']} stars" for r in rows))
         table = results.side_by_side(results.top_plans(ranking), ranking, names)
         out.append("Top plans side by side:\n" + "\n".join(f"{label}: {' | '.join(values)}" for label, values in table))
         out.append("Why we ranked each top plan where it is:\n" + "\n".join(

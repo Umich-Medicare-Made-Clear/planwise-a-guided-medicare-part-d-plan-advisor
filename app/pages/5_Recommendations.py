@@ -37,14 +37,17 @@ def compare_chart(rows, title):
     groups = list(dict.fromkeys(r["group"] for r in rows))
     colors = [next(r["color"] for r in rows if r["group"] == g) for g in groups]
     top = shown(rows, "value")
+    tips = [alt.Tooltip("plan:N", title="Plan"), alt.Tooltip("label:N", title=title)]
+    if "premium" not in title.lower():  # bars show the yearly total, so add the premium
+        tips.append(alt.Tooltip("premium:N", title="Monthly premium"))
+    tips += [alt.Tooltip("group:N", title="Coverage"), alt.Tooltip("stars:N", title="Stars")]
     base = alt.Chart(alt.Data(values=rows)).encode(
         y=alt.Y("plan:N", sort=[r["plan"] for r in rows], title=None, axis=alt.Axis(labelLimit=340, labelFontSize=13)))
     bars = base.mark_bar(cornerRadiusEnd=4, size=18).encode(
         x=alt.X("shown:Q", title=title, scale=alt.Scale(domain=[0, top * 1.2]), axis=alt.Axis(format="$,.0f", tickCount=5)),
         color=alt.Color("group:N", scale=alt.Scale(domain=groups, range=colors),
                         legend=alt.Legend(title=None, orient="top", labelFontSize=13)),
-        tooltip=[alt.Tooltip("plan:N", title="Plan"), alt.Tooltip("label:N", title=title),
-                 alt.Tooltip("group:N", title="Coverage"), alt.Tooltip("stars:N", title="Stars")])
+        tooltip=tips)
     labels = base.mark_text(align="left", dx=6, fontSize=14, color=text_color()).encode(x="shown:Q", text="label:N")
     st.altair_chart((bars + labels).properties(height=34 * len(rows) + 40), width="stretch")
 

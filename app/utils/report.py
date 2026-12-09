@@ -277,13 +277,20 @@ def other_plans(d, ranking, best, shown):
                 if key == "range.uncovered":
                     line += ", paying full price for " + plural(len(drugs), "that drug", "those drugs")
             if key == "range.uncovered":
-                for field, parts, key in (("generic_listed", generic_parts, "count.generic"), ("other_form_listed", form_parts, "count.form")):
-                    having = [p for p in plans if p["facts"].get(field)]
-                    if having:
-                        listed = join(parts(d, dict(sorted({a: b for p in having for a, b in p["facts"][field].items()}.items()))))
-                        k = len(having)
-                        line += (f". {d.code(key, k)} of them {plural(k, 'covers', 'cover')} {listed}" if n > 1
-                                 else f". It does cover {listed}")
+                # name the plans that cover the generic or another version, one sentence per drug
+                for field, parts in (("generic_listed", generic_parts), ("other_form_listed", form_parts)):
+                    by_drug = {}
+                    for p in plans:
+                        for pair in (p["facts"].get(field) or {}).items():
+                            by_drug.setdefault(pair, []).append(p)
+                    for (drug, other), having in sorted(by_drug.items()):
+                        if n == 1:
+                            who = "It does cover"
+                        elif len(having) == n:
+                            who = "All of them cover"
+                        else:
+                            who = join([d.name(p) for p in having]) + plural(len(having), " covers", " cover")
+                        line += f". {who} {join(parts(d, {drug: other}))}"
             out.append(line + ".")
         unknown = [p for p in rest if p["group"] == 3]
         if unknown:
