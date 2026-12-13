@@ -9,6 +9,9 @@
     python run.py references       rebuild the reference tables in the database
     python run.py rebuild --yes    rebuild the whole database from CMS/NLM/NPPES (2.5 GB download)
 
+If no virtual environment is active, it makes .venv/ the first time and runs everything inside it, so
+nothing gets installed into (or uninstalled from) your system Python.
+
 Before testing or starting the app it checks the database has every table. Missing reference tables
 get built, anything else missing means you need python run.py data --update.
 """
@@ -19,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+import venv
 import zipfile
 from pathlib import Path
 
@@ -28,6 +32,8 @@ DATABASE = DATA_DIR / "data" / "planwise.duckdb"
 RELEASE_FILE = DATA_DIR / "data" / "release.txt"  # which release the data came from, written after unzipping
 REQUIREMENTS = [ROOT / "requirements.txt", DATA_DIR / "requirements.txt"]
 APP = ROOT / "app" / "app.py"
+VENV_DIR = ROOT / ".venv"
+INSTALLED_MARKER = "planwise-requirements.sha256"  # in the environment, so a new .venv reinstalls
 
 # update these 3 when we publish a new data release
 RELEASE_TAG = "data-v4"
@@ -76,18 +82,57 @@ def check_python():
     if sys.version_info < MIN_PYTHON:
         fail(f"Needs Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or newer (3.12 works best), "
              f"you have {sys.version.split()[0]}.")
-    if sys.prefix == sys.base_prefix:
-        print("No virtual environment active, packages will go into this Python. "
-              "The README shows how to make one.")
+
+
+def venv_python():
+    if sys.platform == "win32":
+        return VENV_DIR / "Scripts" / "python.exe"
+    return VENV_DIR / "bin" / "python"
+
+
+def ensure_venv():
+    """Runs this script again inside .venv, making it the first time, so packages never go into the
+    system Python. Does nothing if a virtual environment is already active."""
+    if sys.prefix != sys.base_prefix:
+        return
+    python = venv_python()
+    if not python.exists():
+        if VENV_DIR.exists():
+            fail(f"{VENV_DIR.name}/ exists but has no Python in it. Delete it and run python run.py again.")
+        step(f"Creating a virtual environment in {VENV_DIR.name}/ (first run only)")
+        try:
+            venv.create(VENV_DIR, with_pip=True)
+        except Exception as error:
+            fail(f"Couldn't create {VENV_DIR.name}/ ({error}). On Debian/Ubuntu install python3-venv first.")
+    print(f"   Using {python.relative_to(ROOT)}", flush=True)
+    process = subprocess.Popen([str(python), str(Path(__file__).resolve()), *sys.argv[1:]])
+    while True:
+        try:
+            sys.exit(process.wait())
+        except KeyboardInterrupt:
+            pass  # the child gets Ctrl+C too, wait for it to finish
+
+
+def requirements_hash():
+    digest = hashlib.sha256()
+    for requirements in REQUIREMENTS:
+        digest.update(requirements.read_bytes())
+    return digest.hexdigest()
 
 
 def install_packages():
     step("Installing Python packages")
+    marker = Path(sys.prefix) / INSTALLED_MARKER
+    current = requirements_hash()
+    if marker.exists() and marker.read_text(encoding="utf-8").strip() == current:
+        print("   Already installed, requirements haven't changed")
+        return
     args = [sys.executable, "-m", "pip", "install"]
     for requirements in REQUIREMENTS:
         args += ["-r", requirements]
     if run(args) != 0:
         fail("pip install failed, check the output above.")
+    marker.write_text(current + "\n", encoding="utf-8")
 
 
 def sha256(path):
@@ -140,7 +185,10 @@ def get_data(zip_path=None, update=False):
         check_release()
         return
     if zip_path is not None:
-        extract(Path(zip_path).resolve())
+        zip_path = Path(zip_path).resolve()
+        if not zip_path.is_file():
+            fail(f"Can't find {zip_path}")
+        extract(zip_path)
         return
     with tempfile.TemporaryDirectory() as temp:
         destination = Path(temp) / RELEASE_ASSET
@@ -235,6 +283,7 @@ def main():
     args = parser.parse_args()
 
     check_python()
+    ensure_venv()
     if args.command == "references":
         build_references()
         return

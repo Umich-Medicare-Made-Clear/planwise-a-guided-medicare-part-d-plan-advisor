@@ -11,18 +11,14 @@ You need Python 3.11 or newer (we used 3.12) and an internet connection the firs
 ```sh
 git clone https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor.git
 cd planwise-a-guided-medicare-part-d-plan-advisor
-
-python -m venv .venv
-# mac/linux:          source .venv/bin/activate
-# windows powershell: .venv\Scripts\Activate.ps1
-# windows cmd:        .venv\Scripts\activate.bat
-
 python run.py
 ```
 
-On mac/linux, use `python3` in place of `python` if `python` isn't found (inside the activated `.venv`, `python` works). If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Bypass` first, or use cmd.
+On mac/linux, use `python3` in place of `python` if `python` isn't found.
 
-`run.py` installs the packages, downloads our data (about 15 MB) from the [data-v4 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v4), runs the tests and starts the app at http://localhost:8501. If you already have the data, it skips the download.
+The first time, `run.py` makes a virtual environment in `.venv/` and installs the packages there, so it never changes the packages in your system Python. After that it reuses `.venv/` and only reinstalls when a requirements file changes. You don't need to activate it. If you already have a virtual environment active, `run.py` uses that one instead. On Debian/Ubuntu you may need `sudo apt install python3-venv` first.
+
+`run.py` then downloads our data (about 15 MB) from the [data-v4 release](https://github.com/Umich-Medicare-Made-Clear/planwise-a-guided-medicare-part-d-plan-advisor/releases/tag/data-v4), runs the tests and starts the app at http://localhost:8501. If you already have the data, it skips the download.
 
 You can also run one step at a time: `python run.py setup`, `data`, `test` or `app`. If you have data from an older release, `python run.py data --update` gets the new one. If the download fails, get `planwise_data_v4.zip` from the release page and run `python run.py data --zip path/to/planwise_data_v4.zip`.
 
