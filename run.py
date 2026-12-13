@@ -8,6 +8,7 @@
     python run.py app              start the app
     python run.py references       rebuild the reference tables in the database
     python run.py rebuild --yes    rebuild the whole database from CMS/NLM/NPPES (2.5 GB download)
+    python run.py shell            open a terminal with .venv active (type exit to leave)
 
 If no virtual environment is active, it makes .venv/ the first time and runs everything inside it, so
 nothing gets installed into (or uninstalled from) your system Python.
@@ -18,6 +19,7 @@ get built, anything else missing means you need python run.py data --update.
 import argparse
 import hashlib
 import importlib
+import os
 import subprocess
 import sys
 import tempfile
@@ -30,10 +32,11 @@ ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "planwise_data"
 DATABASE = DATA_DIR / "data" / "planwise.duckdb"
 RELEASE_FILE = DATA_DIR / "data" / "release.txt"  # which release the data came from, written after unzipping
-REQUIREMENTS = [ROOT / "requirements.txt", DATA_DIR / "requirements.txt"]
+REQUIREMENTS = [ROOT / "requirements.txt", DATA_DIR / "requirements.txt", ROOT / "evaluation" / "requirements.txt"]
 APP = ROOT / "app" / "app.py"
 VENV_DIR = ROOT / ".venv"
 INSTALLED_MARKER = "planwise-requirements.sha256"  # in the environment, so a new .venv reinstalls
+REEXEC_FLAG = "PLANWISE_IN_VENV"  # set when run.py starts itself again inside .venv
 
 # update these 3 when we publish a new data release
 RELEASE_TAG = "data-v4"
@@ -105,12 +108,37 @@ def ensure_venv():
         except Exception as error:
             fail(f"Couldn't create {VENV_DIR.name}/ ({error}). On Debian/Ubuntu install python3-venv first.")
     print(f"   Using {python.relative_to(ROOT)}", flush=True)
-    process = subprocess.Popen([str(python), str(Path(__file__).resolve()), *sys.argv[1:]])
+    env = dict(os.environ, **{REEXEC_FLAG: "1"})
+    sys.exit(wait_for(subprocess.Popen([str(python), str(Path(__file__).resolve()), *sys.argv[1:]], env=env)))
+
+
+def wait_for(process):
+    """Waits for a child process, ignoring Ctrl+C here since the child gets it too and handles it."""
     while True:
         try:
-            sys.exit(process.wait())
+            return process.wait()
         except KeyboardInterrupt:
-            pass  # the child gets Ctrl+C too, wait for it to finish
+            pass
+
+
+def open_shell(was_active):
+    """A new terminal with the virtual environment active. A script can't activate it in the terminal
+    that started it, since a child process can't change its parent's environment."""
+    if was_active:
+        print(f"A virtual environment is already active in this terminal ({sys.prefix}).")
+        return
+    step(f"Opening a terminal with {VENV_DIR.name}/ active, type exit to go back")
+    scripts = Path(sys.prefix) / ("Scripts" if sys.platform == "win32" else "bin")
+    env = {k: v for k, v in os.environ.items() if k != REEXEC_FLAG}
+    if sys.platform == "win32":
+        # -ExecutionPolicy Bypass only applies to this one PowerShell, so Activate.ps1 can run
+        command = ["powershell", "-NoLogo", "-NoExit", "-ExecutionPolicy", "Bypass",
+                   "-Command", "& '" + str(scripts / "Activate.ps1").replace("'", "''") + "'"]
+    else:
+        command = [os.environ.get("SHELL", "/bin/sh"), "-i"]
+        env.update(VIRTUAL_ENV=sys.prefix, PATH=f"{scripts}{os.pathsep}{env.get('PATH', '')}")
+        env.pop("PYTHONHOME", None)
+    wait_for(subprocess.Popen(command, cwd=ROOT, env=env))
 
 
 def requirements_hash():
@@ -276,14 +304,18 @@ def launch_app():
 def main():
     parser = argparse.ArgumentParser(description="Set up, test and run PlanWise.")
     parser.add_argument("command", nargs="?", default="all",
-                        choices=["all", "setup", "data", "test", "app", "references", "rebuild"])
+                        choices=["all", "setup", "data", "test", "app", "references", "rebuild", "shell"])
     parser.add_argument("--zip", help="use a release zip you already downloaded")
     parser.add_argument("--yes", action="store_true", help="confirm the big download for rebuild")
     parser.add_argument("--update", action="store_true", help="download the data again even if you have it")
     args = parser.parse_args()
 
     check_python()
+    was_active = sys.prefix != sys.base_prefix and os.environ.get(REEXEC_FLAG) != "1"
     ensure_venv()
+    if args.command == "shell":
+        open_shell(was_active)
+        return
     if args.command == "references":
         build_references()
         return
